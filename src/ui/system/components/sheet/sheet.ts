@@ -8,7 +8,8 @@ import { IconName } from '../icon/icon-shapes';
 
 /**
  * A sheet over the screen: from the bottom with a handle on a phone, a centred dialog from 600 px.
- * Its body scrolls and its footer, the content marked `sheetFooter`, stays fixed. It keeps focus
+ * Its body scrolls, with any picture marked `sheetMedia` above the heading, and its footer, the
+ * content marked `sheetFooter`, stays fixed. It keeps focus
  * inside while open and gives it back after, and closes on Escape, the scrim, or its close button.
  */
 @Component({

@@ -10,6 +10,7 @@ import { testFakeBackend } from '../system/fake-backend/fake-backend.testing';
 import { noteV1, notesStore } from '../system/fake-backend/store-definition.testing';
 import { SimulatedClock } from '../system/time/simulated-clock';
 import type { DemoAccountHooks } from './demo-account-hooks';
+import type { DemoCartHooks } from './demo-cart-hooks';
 import type { DemoOrderHooks } from './demo-order-hooks';
 import type { DemoSupportHooks } from './demo-support-hooks';
 import type { DemoTrackingHooks } from './demo-tracking-hooks';
@@ -27,6 +28,7 @@ function recordingHooks(): {
     tracking: DemoTrackingHooks;
     support: DemoSupportHooks;
     account: DemoAccountHooks;
+    cart: DemoCartHooks;
 } {
     const done = (): Promise<DemoOutcome> => Promise.resolve(DONE);
     return {
@@ -35,10 +37,16 @@ function recordingHooks(): {
             advanceOrder: vi.fn(done),
             cancelAsSupport: vi.fn(done),
             declineNextOrder: vi.fn(done),
+            placeSampleOrder: vi.fn(done),
         },
         tracking: { moveDriverOn: vi.fn(done) },
         support: { sendReplyNow: vi.fn(done) },
-        account: { lastSmsCode: vi.fn(() => CODE), endSession: vi.fn(done) },
+        account: {
+            lastSmsCode: vi.fn(() => CODE),
+            signInAsDemoCustomer: vi.fn(done),
+            endSession: vi.fn(done),
+        },
+        cart: { fillSampleCart: vi.fn(done), emptyCart: vi.fn(done) },
     };
 }
 
@@ -115,6 +123,10 @@ describe('the fake demo controls', () => {
         ['declineNextOrder', 'orders', 'declineNextOrder'],
         ['sendSupportReplyNow', 'support', 'sendReplyNow'],
         ['endSession', 'account', 'endSession'],
+        ['placeSampleOrder', 'orders', 'placeSampleOrder'],
+        ['signInAsDemoCustomer', 'account', 'signInAsDemoCustomer'],
+        ['fillSampleCart', 'cart', 'fillSampleCart'],
+        ['emptyCart', 'cart', 'emptyCart'],
     ] as const)('%s acts through the %s fake', async (control, part, hook) => {
         const test = testControls();
         const hooks = test[part] as unknown as Record<string, unknown>;

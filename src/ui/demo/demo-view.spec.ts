@@ -8,7 +8,7 @@ import type { OrderId } from '../../domain/system/ids/order-id';
 import { toOrderId } from '../../domain/system/ids/order-id';
 import { fail, succeed } from '../../domain/system/results/result';
 import type { IDemoState } from './demo-view';
-import { chosenAfter, demoView, outcomeMessage } from './demo-view';
+import { chosenAfter, demoView, outcomeMessage, sampleOrderMessage } from './demo-view';
 
 const FIRST = toOrderId('order-1');
 const SECOND = toOrderId('order-2');
@@ -105,6 +105,33 @@ describe('the message after a control', () => {
         [fail('order.notFound'), 'Advance failed (order.notFound).'],
     ])('says what %o came to', (outcome, message) => {
         const said = outcomeMessage('Advance', outcome);
+
+        expect(said).toBe(message);
+    });
+
+    it.each([
+        [succeed(undefined), 'The cart is empty.'],
+        [fail('storage.full'), 'Empty the cart failed (storage.full).'],
+    ])('says what %o came to in the control’s own words', (outcome, message) => {
+        const said = outcomeMessage('Empty the cart', outcome, 'The cart is empty.');
+
+        expect(said).toBe(message);
+    });
+});
+
+describe('the message after placing the sample order', () => {
+    it.each([
+        [
+            succeed(undefined),
+            'Placed a sample order from Pizzeria Vesa. It moves on with the clock.',
+        ],
+        [
+            fail('restaurant.closed'),
+            'Pizzeria Vesa is closed now, so no sample order was placed. Try again while it is open.',
+        ],
+        [fail('network.unavailable'), 'Place a sample order failed (network.unavailable).'],
+    ])('says what %o came to', (outcome, message) => {
+        const said = sampleOrderMessage(outcome);
 
         expect(said).toBe(message);
     });

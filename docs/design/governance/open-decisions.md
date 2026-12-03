@@ -9,7 +9,7 @@ architecture.
 - **Design version:** `D0.2.0`.
 - **Status:** Known gaps based on the
   [project foundation decisions](../decisions/project-foundation.md) as of 2026-12-03, up to
-  FND-49. Each row links the record or page that will settle it. The builder's calls first
+  FND-52. Each row links the record or page that will settle it. The builder's calls first
   settled in the I02 code are listed [below](#builders-calls-pending-the-i02-stage-gate) until
   the I02 stage gate, as [document governance](document-governance.md#decision-records) asks.
 - **After the I01 stage gate:** the user approved the key screen mockups
@@ -79,6 +79,24 @@ at the I02 stage gate.
 | "Cancelled by you" | The words for an order the customer cancelled, beside the approved "Cancelled by support" | [UI](../ui/README.md#accessibility-and-text) |
 | Checkbox corner | `--radius-xs`, 4 px, where the mockups draw 6 px | [Design system](../ui/design-system.md#radii) |
 | SMS-code input | One one-time-code field drawn as six boxes | [Design system](../ui/design-system.md#core-components) |
+| Delivery place on the routes | The routes of Home, search, a restaurant and the cart resolve the place (FND-52) with `resolveDeliveryPlace` and give it to the page as its `place` input; `null` when neither an address nor the device's location is known | [UI](../ui/README.md#delivery-place), [Restaurants](../modules/restaurants.md#key-business-rules), [Cart](../modules/cart.md#key-business-rules), [Addresses](../modules/addresses.md#key-business-rules) |
+| Parts from other modules | A screen gets a part drawn by a module it may not use from its route: `OrderParts` brings Tracking's panel and Ratings' form into Orders' order page; `PROFILE_SECTIONS` brings Addresses' saved addresses and Notifications' settings into Account's profile | [UI](../ui/README.md#parts-from-other-modules), [Orders](../modules/orders.md#key-business-rules), [Account](../modules/account.md#key-business-rules) |
+| Home bell marker | The home bell has no unread marker, since Restaurants may not use Notifications. The other choice: move the marker into the shell | [UI](../ui/README.md#shell-and-navigation), [Restaurants](../modules/restaurants.md#key-business-rules) |
+| How the read-only screens are built | Screens read the ports themselves through pure view functions, with no application services until I03, except Support's chat list | [UI](../ui/README.md#read-only-screens) |
+| Inactive actions on cart and checkout | Shown but doing nothing until I03, not drawn disabled, to keep the mockups' look | [Cart](../modules/cart.md#key-business-rules), [Orders](../modules/orders.md#key-business-rules) |
+| Discovery and menu against the mockups | No tablet "Sign in" or "See all" on Home; no "Search the menu"; no tablet cart panel beside the menu; "320 ratings", not "320+"; one illustration per dish key | [Restaurants](../modules/restaurants.md#key-business-rules), [UI](../ui/README.md#shell-and-navigation) |
+| Cart against the mockup | The stepper shows a trash icon at quantity 1, where the mockup draws a minus; line thumbnails are tinted squares | [Cart](../modules/cart.md#key-business-rules), [Design system](../ui/design-system.md#core-components) |
+| Checkout without a map | No map above the address, as the mockup has, since Orders may not use Maps | [Orders](../modules/orders.md#key-business-rules) |
+| Orders list, receipt and rating layouts | 20 orders at a time with "Show more orders"; the list rows, the receipt and the rating form are the builder's design, with no mockup; an inactive "Order again" button | [Orders](../modules/orders.md#key-business-rules), [Ratings](../modules/ratings.md#key-business-rules) |
+| Tracking screen details | "Expected around" on the Delivered step until delivery; not built yet: smooth driver movement (it jumps about every 2 seconds), the dotted route travelled, Demo's "Next step" button | [Tracking](../modules/tracking.md#key-business-rules) |
+| Sign-in step from the address | `/sign-in?step=code&phone=…` shows the code step, so each step can be previewed | [Account](../modules/account.md#key-business-rules), [UI](../ui/README.md#routes) |
+| Screens with no mockup | The profile, the support chat and the notifications list are built from the design system's cards and list rows; the profile and the chat show a sign-in prompt to a signed-out customer until the guard comes in I03 | [UI](../ui/README.md#read-only-screens), [Account](../modules/account.md#key-business-rules), [Support](../modules/support.md#key-business-rules), [Notifications](../modules/notifications.md#key-business-rules) |
+| Listing the support chats | With no port call to list them, `SupportConversations` opens the general chat and one for each of the 20 latest orders, starting any not started, and hides empty order chats | [Support](../modules/support.md#key-business-rules) |
+| Opening a listed notification | Opens its order or chat but does not mark it read until I03 | [Notifications](../modules/notifications.md#key-business-rules) |
+| An address's floor | Shown as the customer typed it | [Addresses](../modules/addresses.md#key-business-rules) |
+| Demo preview controls | The sample order is placed for whoever is signed in, signing the demo customer in only when nobody is; sign-in and placing use fake-only calls; the cart controls go through `DemoCartHooks`, with no Demo ──> Cart edge | [Demo](../modules/demo.md#key-business-rules) |
+| Per-module text files | Each module's screen words in a file of their own in `src/ui/system/text/`, gathered by `TEXT` | [UI](../ui/README.md#accessibility-and-text) |
+| New design-system pieces | 6 illustrations drawn for the app beside the mockups' 13, and `<app-food-art>`; the switch; `flow-page.css`; the sheet's media slot; the Phone and Cash icons | [Design system](../ui/design-system.md#icons-and-imagery), [Design system](../ui/design-system.md#core-components) |
 
 ## Rule for resolving an unknown
 

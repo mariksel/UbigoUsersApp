@@ -6,8 +6,10 @@ and notes, kept on the device.
 ## Version and status
 
 - **Design version:** `D0.2.0`.
-- **Status:** The cart's domain and its store are Implemented in I02; the use cases and screens
-  are Planned for I03. The step is approved in
+- **Status:** The cart's domain, its store and the cart page, read-only, are Implemented in I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  [I02-E06-002](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-002-cart-and-checkout-screens.md));
+  the use cases, and the page's actions, are Planned for I03. The step is approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) step 5);
   the module's boundary is approved in the [module map](README.md). Its store is built in the
@@ -41,6 +43,11 @@ Serves [cart](../requirements.md#cart).
   ([FND-39](../decisions/project-foundation.md#fnd-39--cart-totals), REQ-CART-5). The fee is the
   restaurant's fee to the current address's position, which [Restaurants](restaurants.md) returns;
   checkout shows the same breakdown and confirms it before placing.
+- Until the customer chooses a delivery address, the cart's fee is to the device's location, as
+  the map names it; checkout still asks for a full address
+  ([FND-52](../decisions/project-foundation.md#fnd-52--with-no-address-chosen-browse-at-the-devices-location)).
+  Cart may not use Addresses, so the shell resolves the place and gives it to the cart page
+  ([UI](../ui/README.md#delivery-place)).
 - **Approved (FND-44):**
   - Adding an item from another restaurant asks whether to empty the cart and start a new one
     (REQ-CART-2).
@@ -58,6 +65,16 @@ Serves [cart](../requirements.md#cart).
   database through System's fake-backend engine, which also holds the fakes' database. When the
   fakes go in I04, the part of the engine that serves `ubigo-device` stays
   ([persistence](../data/persistence.md#current-design)).
+- **Proposed (builder's call)**, the read-only cart page of I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)),
+  where it differs from the approved cart mockup or the mockup leaves it open:
+  - The quantity stepper shows a trash icon at quantity 1, since a tap there removes the line;
+    the mockup draws a minus.
+  - Each line's thumbnail is a tinted square, not the dish's illustration.
+  - The actions (the steppers, the note, "Go to checkout") are shown but do nothing until I03;
+    they are not drawn disabled, so the page keeps the mockup's look.
+  - The page reads the cart store and Restaurants' port itself and shapes what it shows with pure
+    view functions; there is no application service until I03's use cases.
 
 ## Dependencies
 
@@ -91,4 +108,5 @@ abstract class CartStore {
 | `src/application-core/cart/` | The `CartStore` port | Implemented |
 | `src/application/cart/` | Use cases: add, change, remove, empty; the cart service | Planned for I03 |
 | `src/infrastructure/cart/` | `IndexedDbCartStore`, its persisted record and its mapping | Implemented |
-| `src/ui/cart/` | The cart page; a placeholder until I03. The "view cart" bar is a design-system component in `src/ui/system/components/cart-bar/` | Planned for I03; the bar is Implemented |
+| `src/ui/cart/` | The cart page at `/cart`, read-only, and its view functions. The "view cart" bar is a design-system component in `src/ui/system/components/cart-bar/` | Implemented read-only; actions Planned for I03 |
+| `src/ui/system/text/cart-text.ts` | The cart page's words, one of the text catalogue's per-module files | Implemented |

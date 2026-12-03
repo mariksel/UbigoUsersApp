@@ -8,12 +8,13 @@ import { ClockSpeed } from '../../application-core/system/time/clock-speed';
 import { SignInCode } from '../../domain/account/sign-in-code';
 import { toOrderId } from '../../domain/system/ids/order-id';
 import { Instant } from '../../domain/system/time/instant';
-import { succeed } from '../../domain/system/results/result';
+import { fail, succeed } from '../../domain/system/results/result';
 import { DemoService } from './demo-service';
 
 const ORDER = toOrderId('order-1');
 const DONE: DemoOutcome = succeed(undefined);
 const CODE = SignInCode.create({ digits: '123456' });
+const NO_SESSION: DemoOutcome = fail('session.ended');
 
 /** An order snapshot with only what the service reads: when it was placed, and if it is active. */
 function snapshot(placedAtMs: number, isActive: boolean): IOrderSnapshot {
@@ -42,6 +43,10 @@ function recordingMocks(orders: readonly IOrderSnapshot[] = []): RecordedControl
         sendSupportReplyNow: vi.fn(done),
         lastSmsCode: vi.fn(() => CODE),
         endSession: vi.fn(done),
+        placeSampleOrder: vi.fn(done),
+        signInAsDemoCustomer: vi.fn(done),
+        fillSampleCart: vi.fn(done),
+        emptyCart: vi.fn(done),
         failNextCall: vi.fn(),
         isNextCallFailing: vi.fn(() => true),
     };
@@ -82,17 +87,65 @@ describe('the demo service', () => {
         },
     );
 
-    it.each([['declineNextOrder'], ['sendSupportReplyNow'], ['endSession']] as const)(
-        '%s acts through the controls',
-        async (control) => {
-            const { service, mocks } = testService();
+    it.each([
+        ['declineNextOrder'],
+        ['sendSupportReplyNow'],
+        ['endSession'],
+        ['signInAsDemoCustomer'],
+        ['fillSampleCart'],
+        ['emptyCart'],
+    ] as const)('%s acts through the controls', async (control) => {
+        const { service, mocks } = testService();
 
-            const outcome = await service[control]();
+        const outcome = await service[control]();
 
-            expect(outcome).toBe(DONE);
-            expect(mocks[control]).toHaveBeenCalledOnce();
-        },
-    );
+        expect(outcome).toBe(DONE);
+        expect(mocks[control]).toHaveBeenCalledOnce();
+    });
+
+    it('places the sample order for whoever is signed in', async () => {
+        const { service, mocks } = testService();
+
+        const outcome = await service.placeSampleOrder();
+
+        expect(outcome).toBe(DONE);
+        expect(mocks.placeSampleOrder).toHaveBeenCalledOnce();
+        expect(mocks.signInAsDemoCustomer).not.toHaveBeenCalled();
+    });
+
+    it('signs the demo customer in first when no one is signed in', async () => {
+        const { service, mocks } = testService();
+        mocks.placeSampleOrder.mockResolvedValueOnce(NO_SESSION);
+
+        const outcome = await service.placeSampleOrder();
+
+        expect(outcome).toBe(DONE);
+        expect(mocks.signInAsDemoCustomer).toHaveBeenCalledOnce();
+        expect(mocks.placeSampleOrder).toHaveBeenCalledTimes(2);
+    });
+
+    it('says why the sample order failed, other than for no session', async () => {
+        const { service, mocks } = testService();
+        const closed: DemoOutcome = fail('restaurant.closed');
+        mocks.placeSampleOrder.mockResolvedValueOnce(closed);
+
+        const outcome = await service.placeSampleOrder();
+
+        expect(outcome).toBe(closed);
+        expect(mocks.signInAsDemoCustomer).not.toHaveBeenCalled();
+    });
+
+    it('does not place the sample order when the sign-in fails', async () => {
+        const { service, mocks } = testService();
+        const offline: DemoOutcome = fail('network.unavailable');
+        mocks.placeSampleOrder.mockResolvedValueOnce(NO_SESSION);
+        mocks.signInAsDemoCustomer.mockResolvedValueOnce(offline);
+
+        const outcome = await service.placeSampleOrder();
+
+        expect(outcome).toBe(offline);
+        expect(mocks.placeSampleOrder).toHaveBeenCalledOnce();
+    });
 
     it('resets the demo data', async () => {
         const { service, mocks } = testService();

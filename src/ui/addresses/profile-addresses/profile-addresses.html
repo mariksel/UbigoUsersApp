@@ -1,0 +1,18 @@
+@if (view().isShown) {
+<section aria-labelledby="profile-addresses">
+    <h2 class="group-title" id="profile-addresses">{{ text.addresses }}</h2>
+    <div class="card">
+        @for (row of view().rows; track row.id) {
+        <div class="list-row">
+            <span class="lead"><app-icon [name]="pin" [size]="small" /></span>
+            <span class="lines">
+                <span class="strong">{{ row.street }}</span>
+                <span class="muted">{{ row.details }}</span>
+            </span>
+        </div>
+        } @empty {
+        <p class="muted empty">{{ text.noAddresses }}</p>
+        }
+    </div>
+</section>
+}

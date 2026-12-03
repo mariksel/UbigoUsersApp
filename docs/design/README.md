@@ -48,25 +48,28 @@ New module pages start from the [module template](modules/_module-template.md).
 
 | Version type | Recorded baseline | Meaning |
 |---|---|---|
-| Design (`D`) | `D0.2.0` | `D0.1.0` was the first design baseline from the design and requirements initiative (`I01`): requirements, architecture, modules, UI shell, fake backend, design system and key screens, approved at the `I01` stage gate on 2026-12-03 (FND-36 to FND-44). `D0.2.0` adds what the foundations initiative (`I02`) built: code maps, the ports' methods, FND-45 to FND-49, and the builder's calls first settled in the I02 code, Proposed until the `I02` stage gate. Pages changed only to correct their status are at `D0.1.1`. |
+| Design (`D`) | `D0.2.0` | `D0.1.0` was the first design baseline from the design and requirements initiative (`I01`): requirements, architecture, modules, UI shell, fake backend, design system and key screens, approved at the `I01` stage gate on 2026-12-03 (FND-36 to FND-44). `D0.2.0` adds what the foundations initiative (`I02`) built: code maps, the ports' methods, FND-45 to FND-52, the read-only key screens, and the builder's calls first settled in the I02 code, Proposed until the `I02` stage gate. Pages changed only to correct their status are at `D0.1.1`. |
 | Architecture (`A`) | `A0.2.0` | Clean architecture as in DeliveriesSimulator: framework-free core, five layers plus a composition root, every outside service behind a port with an in-app fake. Planned as `A0.1.0`; Implemented in `I02`, with the restaurant rating tally moved from System to Restaurants through a Ratings ──> Restaurants edge, Proposed until the `I02` stage gate. |
 
 These are independent labels. See [versioning](governance/versioning.md).
 
 ## Current state and evidence
 
-- **Approved:** the decisions `FND-1` to `FND-49` in the
+- **Approved:** the decisions `FND-1` to `FND-52` in the
   [decision record](decisions/project-foundation.md#approved-decisions). At the `I01` stage gate
   on 2026-12-03 the user approved the key screen mockups (`FND-36`), settled where they differed
   from the requirements (`FND-37` to `FND-41`), approved the brand colours and the backlog shape
   (`FND-42`, `FND-43`), and approved every builder's call in these pages as written (`FND-44`);
   those are marked "Approved (FND-44)". `FND-45` to `FND-49` followed during `I02`: local
   checkpoint commits, the demo decline and advance controls, real Tirana street names on the
-  synthetic map, and the failure code names the code uses.
+  synthetic map, and the failure code names the code uses. `FND-50` to `FND-52` added the
+  read-only key screens to `I02`, kept the demo sample order to the opening hours, and let the
+  customer browse at the device's location before choosing an address.
 - **Open:** the topics on the [open-decisions page](governance/open-decisions.md), each settled in
   the initiative it names, and the builder's calls first settled in the `I02` code, marked
   "Proposed (builder's call)" until the `I02` stage gate.
 - **Implemented:** the foundations initiative (`I02`): the tooling and `npm run check`, the layers
   and composition root, the System module, the app shell with the design tokens, core components
-  and text catalogue, and every port with its fake, the demo controls and the sample data. Each
-  page's status and code map say what exists. The customer's screens come in `I03`.
+  and text catalogue, and every port with its fake, the demo controls and the sample data, and the
+  key screens, read-only, on live fake data (FND-50). Each page's status and code map say what
+  exists. The customer's actions on the screens come in `I03`.

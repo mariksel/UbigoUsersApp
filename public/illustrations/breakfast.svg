@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet">
+<rect x="-400" y="-300" width="960" height="720" fill="#fff5d6"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <circle cx="80" cy="62" r="36" fill="#fff" stroke="#d7cbb8" stroke-width="1.5"/>
+  <path d="M60 52c4-10 20-12 26-4s-2 20-14 20-16-6-12-16z" fill="#fbfbf5"/>
+  <circle cx="72" cy="56" r="7" fill="#f7c53a"/>
+  <rect x="88" y="52" width="22" height="7" rx="3.5" fill="#c8552f"/><rect x="88" y="63" width="22" height="7" rx="3.5" fill="#c8552f"/>
+  <path d="M64 78h32l-3 6H67z" fill="#e7b25e"/>
+</svg>

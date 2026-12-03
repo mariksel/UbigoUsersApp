@@ -1,0 +1,27 @@
+:host {
+    display: block;
+}
+
+.notice {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-primary-soft);
+}
+
+.lead {
+    color: var(--color-primary);
+}
+
+.title {
+    font-weight: var(--font-weight-semibold);
+}
+
+.text {
+    color: var(--color-text-muted);
+}
+
+.action {
+    margin-top: var(--space-4);
+}

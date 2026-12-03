@@ -13,13 +13,14 @@ import { ButtonVariant } from '../../system/components/button/button-look';
 import { AppReload } from '../../system/app-reload';
 import { Chip } from '../../system/components/chip/chip';
 import { TEXT } from '../../system/text/text';
-import { chosenAfter, demoView, outcomeMessage } from '../demo-view';
+import { chosenAfter, demoView, outcomeMessage, sampleOrderMessage } from '../demo-view';
 
 /**
  * The demo controls of the fake backend, at `/demo` (docs/design/modules/demo.md,
  * docs/design/ui/README.md#demo-controls): reset the demo data, the clock's speed, the order
- * controls, the support reply, the last SMS code, ending the session, and failing the next call.
- * It exists only while the fakes are bound.
+ * controls and a sample order, the support reply, signing the demo customer in, the last SMS code,
+ * ending the session, filling and emptying the sample cart, and failing the next call. It exists
+ * only while the fakes are bound.
  */
 @Component({
     selector: 'app-demo-page',
@@ -104,8 +105,43 @@ export class DemoPage implements OnInit {
         await this.act(TEXT.demo.orders.declineNext, () => this.demo.declineNextOrder());
     }
 
+    protected async placeSampleOrder(): Promise<void> {
+        await this.whileBusy(async () => {
+            const outcome = await this.demo.placeSampleOrder();
+            const message = sampleOrderMessage(outcome);
+            this.message.set(message);
+        });
+        this.chosenOrderId.set(undefined);
+        await this.refreshOrders();
+    }
+
     protected async sendSupportReplyNow(): Promise<void> {
         await this.act(TEXT.demo.support.sendReplyNow, () => this.demo.sendSupportReplyNow());
+    }
+
+    protected async signInAsDemoCustomer(): Promise<void> {
+        await this.act(
+            TEXT.demo.account.signInAsDemo,
+            () => this.demo.signInAsDemoCustomer(),
+            TEXT.demo.outcome.signedIn,
+        );
+        await this.refreshOrders();
+    }
+
+    protected async fillSampleCart(): Promise<void> {
+        await this.act(
+            TEXT.demo.cart.fillSample,
+            () => this.demo.fillSampleCart(),
+            TEXT.demo.outcome.cartFilled,
+        );
+    }
+
+    protected async emptyCart(): Promise<void> {
+        await this.act(
+            TEXT.demo.cart.empty,
+            () => this.demo.emptyCart(),
+            TEXT.demo.outcome.cartEmptied,
+        );
     }
 
     protected async endSession(): Promise<void> {
@@ -155,12 +191,23 @@ export class DemoPage implements OnInit {
         await this.refreshOrders();
     }
 
-    private async act(control: string, action: () => Promise<DemoOutcome>): Promise<void> {
+    private async act(
+        control: string,
+        action: () => Promise<DemoOutcome>,
+        done?: string,
+    ): Promise<void> {
+        await this.whileBusy(async () => {
+            const outcome = await action();
+            const message = outcomeMessage(control, outcome, done);
+            this.message.set(message);
+        });
+    }
+
+    /** Does some work with the controls disabled until it ends. */
+    private async whileBusy(work: () => Promise<void>): Promise<void> {
         this.isBusy.set(true);
         try {
-            const outcome = await action();
-            const message = outcomeMessage(control, outcome);
-            this.message.set(message);
+            await work();
         } finally {
             this.isBusy.set(false);
         }

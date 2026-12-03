@@ -8,7 +8,11 @@ status, and the history, receipt and reorder after it.
 - **Design version:** `D0.2.0`.
 - **Status:** The port, its fake with the simulated progress, and reorder are Implemented in I02
   ([I02-E04-008](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-008-orders-fake.md));
-  the other use cases and the screens are Planned for I03. The steps are approved in
+  checkout, the orders list, the order page and the receipt are Implemented read-only in I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  [I02-E06-002](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-002-cart-and-checkout-screens.md),
+  [I02-E06-003](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-003-orders-and-tracking-screens.md));
+  the other use cases, and the screens' actions, are Planned for I03. The steps are approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) steps 6 to
   8), payment in [FND-8](../decisions/project-foundation.md#fnd-8--payment), sign-in at checkout in
@@ -115,6 +119,24 @@ Serves [checkout](../requirements.md#checkout), [order tracking](../requirements
     `restaurant.outOfRange` for the restaurant; and Account's `session.ended`. They keep the names
     the code uses
     ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
+- Checkout asks for a full delivery address even while the other screens browse at the device's
+  location
+  ([FND-52](../decisions/project-foundation.md#fnd-52--with-no-address-chosen-browse-at-the-devices-location)).
+- **Proposed (builder's call)**, the read-only screens of I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)),
+  where they differ from the approved mockups or the mockups leave them open:
+  - Checkout shows no map above the address, as the mockup does, since Orders may not use Maps.
+  - Checkout's actions, such as "Place order", are shown but do nothing until I03; they are not
+    drawn disabled, so the page keeps the mockup's look.
+  - The screens read Orders' and the other modules' ports themselves and shape what they show
+    with pure view functions; there are no application services until I03's use cases.
+  - The orders list loads 20 orders at a time, with a "Show more orders" button for the next 20.
+    The list rows, the receipt and the order page around the tracking panel and the rating are
+    the builder's design, since no mockup draws them. A delivered order also shows an "Order
+    again" button, inactive until reorder is built in I03.
+  - The order page is Orders', and draws its tracking panel and its rating form from Tracking
+    and Ratings through `OrderParts`, which the route binds
+    ([UI](../ui/README.md#parts-from-other-modules)), since Orders may use neither.
 
 ## Dependencies
 
@@ -159,4 +181,5 @@ abstract class OrdersApi {
 | `src/application-core/orders/` | The `OrdersApi` port, its requests and results, and `reorderCart` | Implemented |
 | `src/application/orders/` | Use cases: quote, place, cancel, history, receipt, reorder | Planned for I03 |
 | `src/infrastructure/orders/` | `FakeOrdersApi`, the timeline and pricing rules, `RidePlanner`, the sample past order, the `orders` store and the persisted order | Implemented |
-| `src/ui/orders/` | Checkout, the order page while it waits or is declined, the history and the receipt; placeholders until I03 | Planned for I03 |
+| `src/ui/orders/` | Read-only: checkout, the orders list, the order page with its `OrderParts` slot for the tracking panel and the rating form, the receipt, their view functions, and `OrderStripFeed`, which fills the shell's order strip with the newest order in progress | Implemented read-only; actions Planned for I03 |
+| `src/ui/system/text/checkout-text.ts`, `order-screens-text.ts` | The checkout's and the order screens' words, two of the text catalogue's per-module files | Implemented |

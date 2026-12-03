@@ -1,0 +1,37 @@
+@if (view(); as shown) {
+<section class="card">
+    <h2 class="heading">{{ shown.heading }}</h2>
+    @if (!shown.isRated) {
+    <p class="muted">{{ text.intro }}</p>
+    } @for (row of [shown.food, shown.delivery]; track row.aspect) {
+    <div class="aspect">
+        <p class="strong">{{ row.aspect }}</p>
+        @if (shown.isRated) {
+        <p class="stars" role="img" [attr.aria-label]="row.scoreLabel">
+            @for (one of row.stars; track one.stars) {
+            <app-icon class="star" [class.is-filled]="one.isFilled" [name]="star" />
+            }
+        </p>
+        } @else {
+        <div class="stars">
+            @for (one of row.stars; track one.stars) {
+            <button class="star-button" type="button" disabled [attr.aria-label]="one.label">
+                <app-icon class="star" [name]="star" />
+            </button>
+            }
+        </div>
+        }
+    </div>
+    } @if (shown.isRated) { @if (shown.comment !== '') {
+    <p class="comment">{{ shown.comment }}</p>
+    } } @else {
+    <app-text-field
+        class="field"
+        [label]="text.comment"
+        [help]="text.commentHelp"
+        [isMultiline]="true"
+    />
+    <button appButton type="button" [width]="block" disabled>{{ text.send }}</button>
+    }
+</section>
+}

@@ -13,7 +13,7 @@ import { SignInCode } from '../../../domain/account/sign-in-code';
 import { OrderStatus } from '../../../domain/orders/order-status';
 import type { OrderId } from '../../../domain/system/ids/order-id';
 import { toOrderId } from '../../../domain/system/ids/order-id';
-import { succeed } from '../../../domain/system/results/result';
+import { fail, succeed } from '../../../domain/system/results/result';
 import { AppReload } from '../../system/app-reload';
 import { DemoPage } from './demo-page';
 
@@ -49,6 +49,10 @@ interface IRecorded {
     readonly declineNextOrder: Mock<() => Promise<DemoOutcome>>;
     readonly sendSupportReplyNow: Mock<() => Promise<DemoOutcome>>;
     readonly endSession: Mock<() => Promise<DemoOutcome>>;
+    readonly placeSampleOrder: Mock<() => Promise<DemoOutcome>>;
+    readonly signInAsDemoCustomer: Mock<() => Promise<DemoOutcome>>;
+    readonly fillSampleCart: Mock<() => Promise<DemoOutcome>>;
+    readonly emptyCart: Mock<() => Promise<DemoOutcome>>;
     readonly failNextCall: Mock<() => void>;
 }
 
@@ -69,6 +73,10 @@ function recordingControls(): { controls: DemoControls; recorded: IRecorded } {
         moveDriverOn: vi.fn(done),
         sendSupportReplyNow: vi.fn(done),
         endSession: vi.fn(done),
+        placeSampleOrder: vi.fn(done),
+        signInAsDemoCustomer: vi.fn(done),
+        fillSampleCart: vi.fn(done),
+        emptyCart: vi.fn(done),
         failNextCall: vi.fn(() => {
             isFailing = true;
         }),
@@ -186,6 +194,46 @@ describe('the demo page', () => {
         await click(fixture, element, text);
 
         expect(recorded[control]).toHaveBeenCalledOnce();
+    });
+
+    it.each([
+        [
+            'Place a sample order',
+            'placeSampleOrder',
+            'Placed a sample order from Pizzeria Vesa. It moves on with the clock.',
+        ],
+        [
+            'Sign in as the demo customer',
+            'signInAsDemoCustomer',
+            'Signed in as the demo customer, +355 69 000 0001.',
+        ],
+        [
+            'Fill the sample cart',
+            'fillSampleCart',
+            'The cart holds the sample cart from Pizzeria Vesa.',
+        ],
+        ['Empty the cart', 'emptyCart', 'The cart is empty.'],
+    ] as const)('"%s" acts and says what it did', async (text, control, message) => {
+        const { element, recorded, fixture } = await renderPage();
+
+        await click(fixture, element, text);
+
+        const status = statusOf(element);
+        expect(recorded[control]).toHaveBeenCalledOnce();
+        expect(status).toBe(message);
+    });
+
+    it('says the sample order was not placed while Pizzeria Vesa is closed', async () => {
+        const { element, recorded, fixture } = await renderPage();
+        const closed: DemoOutcome = fail('restaurant.closed');
+        recorded.placeSampleOrder.mockResolvedValueOnce(closed);
+
+        await click(fixture, element, 'Place a sample order');
+
+        const status = statusOf(element);
+        expect(status).toBe(
+            'Pizzeria Vesa is closed now, so no sample order was placed. Try again while it is open.',
+        );
     });
 
     it('shows the last SMS code', async () => {

@@ -1,0 +1,38 @@
+<header class="head">
+    <a appIconButton [label]="text.back" [routerLink]="home">
+        <app-icon [name]="icons.Back" [size]="smallIcon" />
+    </a>
+    <h1 class="title">{{ title }}</h1>
+</header>
+@if (view(); as view) {
+<app-map-view
+    class="map"
+    [content]="view.map"
+    [label]="view.mapLabel"
+    [isPickable]="true"
+    (picked)="placePin($event)"
+/>
+<section class="panel">
+    <p class="hint">{{ text.hint }}</p>
+    <div class="found" [class.is-outside]="view.isOutside" role="status">
+        <span class="pin" aria-hidden="true"
+            ><app-icon [name]="icons.Pin" [size]="smallIcon"
+        /></span>
+        <span class="lines">
+            <span class="label">{{ text.deliverTo }}</span>
+            <span class="value">{{ view.status }}</span>
+        </span>
+    </div>
+    @if (notice() !== '') {
+    <p class="notice" role="alert">{{ notice() }}</p>
+    }
+    <div class="actions">
+        <button appButton type="button" [variant]="outline" (click)="useLocation()">
+            <app-icon [name]="icons.Pin" [size]="smallIcon" />{{ text.useLocation }}
+        </button>
+        <button appButton type="button" [width]="block" [disabled]="true">{{ text.save }}</button>
+    </div>
+</section>
+} @else {
+<p class="notice" role="status">{{ waiting() }}</p>
+}

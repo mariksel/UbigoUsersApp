@@ -1,0 +1,44 @@
+:host {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 52px;
+    height: 32px;
+    padding: var(--space-0);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-border-strong);
+    cursor: pointer;
+    transition: background var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+:host::after {
+    position: absolute;
+    inset: -8px -2px;
+    content: '';
+}
+
+.thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-1);
+    transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+:host(.is-on) {
+    background: var(--color-primary);
+}
+
+:host(.is-on) .thumb {
+    transform: translateX(20px);
+}
+
+:host(:disabled) {
+    cursor: default;
+    opacity: 0.6;
+}

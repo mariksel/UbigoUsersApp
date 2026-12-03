@@ -8,7 +8,10 @@ restaurant's public rating.
 - **Design version:** `D0.2.0`.
 - **Status:** The port and its fake are Implemented in I02
   ([I02-E04-010](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-010-ratings-fake.md));
-  the use case and the rating sheet are Planned for I03. Rating is in the first release,
+  the rating form, read-only, is Implemented in I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  [I02-E06-003](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-003-orders-and-tracking-screens.md));
+  the use case and sending a rating are Planned for I03. Rating is in the first release,
   approved in [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) step 8);
   what a rating holds is Approved (FND-44). The port and its fake are built in the foundations
@@ -66,6 +69,13 @@ Serves [after delivery](../requirements.md#after-delivery) (rate).
   ([Account](account.md#key-business-rules)). Ratings does not use Account, so the composition
   root adapts the Ratings fake to Account's deletion hook; Ratings' hook runs after Orders' and
   Addresses' and before Support's, and never stops the deletion.
+- **Proposed (builder's call)**, the read-only rating form of I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
+  the form shows on a delivered order's page, from Orders' order page through `OrderParts`,
+  bound by the route ([UI](../ui/README.md#parts-from-other-modules)), since Orders may not use
+  Ratings. It shows the stars and the comment, or the rating already given. Its layout is the
+  builder's design, since no mockup draws it; the stars and sending are shown but do nothing
+  until I03.
 
 ## Dependencies
 
@@ -102,4 +112,4 @@ abstract class RatingsApi {
 | `src/application-core/ratings/` | The `RatingsApi` port and `IRateOrderRequest` | Implemented |
 | `src/application/ratings/` | Use case: rate an order | Planned for I03 |
 | `src/infrastructure/ratings/` | `FakeRatingsApi`, the rule for what can be rated, the `ratings` store and its persisted record | Implemented |
-| `src/ui/ratings/` | The rating sheet | Planned for I03 |
+| `src/ui/ratings/` | The rating form, `rating-form/`, which the order page loads through `OrderParts` | Implemented read-only; sending Planned for I03 |

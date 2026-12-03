@@ -1,7 +1,9 @@
 import type { EnvironmentProviders, Provider } from '@angular/core';
 import { inject, provideAppInitializer } from '@angular/core';
 
+import { SessionStore } from '../application-core/account/session-store';
 import { SmsInbox } from '../application-core/account/sms-inbox';
+import { CartStore } from '../application-core/cart/cart-store';
 import { DemoControls } from '../application-core/demo/demo-controls';
 import { FakeBackendData } from '../application-core/system/fake-backend/fake-backend-data';
 import { RandomSource } from '../application-core/system/randomness/random-source';
@@ -12,6 +14,7 @@ import { NotificationCentre } from '../application/notifications/notification-ce
 import { FakeAuthApi } from '../infrastructure/account/fake-auth-api';
 import { AccountDemoHooks } from '../infrastructure/demo/account-demo-hooks';
 import { DemoAccountHooks } from '../infrastructure/demo/demo-account-hooks';
+import { DemoCartHooks } from '../infrastructure/demo/demo-cart-hooks';
 import { DemoOrderHooks } from '../infrastructure/demo/demo-order-hooks';
 import { DemoSupportHooks } from '../infrastructure/demo/demo-support-hooks';
 import { DemoTrackingHooks } from '../infrastructure/demo/demo-tracking-hooks';
@@ -30,6 +33,7 @@ import { SimulatedScheduler } from '../infrastructure/system/time/simulated-sche
 import { FakeTrackingApi } from '../infrastructure/tracking/fake-tracking-api';
 import { ShellSlots } from '../ui/shell/shell-slots';
 import { ACCOUNT_PROVIDERS } from './fakes/account.providers';
+import { CartDemoHooks } from './fakes/cart-demo-hooks';
 import { ADDRESSES_PROVIDERS } from './fakes/addresses.providers';
 import { CART_PROVIDERS } from './fakes/cart.providers';
 import { MAPS_PROVIDERS } from './fakes/maps.providers';
@@ -79,14 +83,18 @@ const SYSTEM_PROVIDERS: readonly Provider[] = [
 
 /**
  * Demo's controls (docs/design/modules/demo.md), bound only here, with the fakes, so a build
- * against the real backend has none. Each module's demo hooks call its fake.
+ * against the real backend has none. Each module's demo hooks call its fake; the cart's call the
+ * CartStore, bound here because Demo may not use Cart.
  */
 const DEMO_PROVIDERS: readonly Provider[] = [
     {
         provide: DemoOrderHooks,
-        useFactory: (orders: FakeOrdersApi, backend: IndexedDbFakeBackendData): DemoOrderHooks =>
-            new OrdersDemoHooks(orders, backend),
-        deps: [FakeOrdersApi, IndexedDbFakeBackendData],
+        useFactory: (
+            orders: FakeOrdersApi,
+            backend: IndexedDbFakeBackendData,
+            random: RandomSource,
+        ): DemoOrderHooks => new OrdersDemoHooks(orders, backend, random),
+        deps: [FakeOrdersApi, IndexedDbFakeBackendData, RandomSource],
     },
     {
         provide: DemoTrackingHooks,
@@ -102,9 +110,17 @@ const DEMO_PROVIDERS: readonly Provider[] = [
     },
     {
         provide: DemoAccountHooks,
-        useFactory: (smsInbox: SmsInbox, auth: FakeAuthApi): DemoAccountHooks =>
-            new AccountDemoHooks(smsInbox, auth),
-        deps: [SmsInbox, FakeAuthApi],
+        useFactory: (
+            smsInbox: SmsInbox,
+            auth: FakeAuthApi,
+            sessions: SessionStore,
+        ): DemoAccountHooks => new AccountDemoHooks(smsInbox, auth, sessions),
+        deps: [SmsInbox, FakeAuthApi, SessionStore],
+    },
+    {
+        provide: DemoCartHooks,
+        useFactory: (store: CartStore): DemoCartHooks => new CartDemoHooks(store),
+        deps: [CartStore],
     },
     {
         provide: DemoControls,
@@ -115,8 +131,9 @@ const DEMO_PROVIDERS: readonly Provider[] = [
             tracking: DemoTrackingHooks,
             support: DemoSupportHooks,
             account: DemoAccountHooks,
+            cart: DemoCartHooks,
         ): DemoControls =>
-            new FakeDemoControls({ backend, clock, orders, tracking, support, account }),
+            new FakeDemoControls({ backend, clock, orders, tracking, support, account, cart }),
         deps: [
             IndexedDbFakeBackendData,
             SimulatedClock,
@@ -124,6 +141,7 @@ const DEMO_PROVIDERS: readonly Provider[] = [
             DemoTrackingHooks,
             DemoSupportHooks,
             DemoAccountHooks,
+            DemoCartHooks,
         ],
     },
     {

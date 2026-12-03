@@ -10,7 +10,12 @@ behind the home bell.
 - **Status:** The ports, the fake, the list's store and the notification centre are Implemented in
   I02
   ([I02-E04-012](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-012-notifications-as-in-app-banners.md));
-  the shell's banner and the list's screen are Planned for I03. Push notifications are in the
+  the shell shows the banners ([UI](../ui/README.md#notification-banners)), and the list's screen
+  and the profile's notification settings are Implemented read-only in I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  [I02-E06-004](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-004-account-support-and-notifications-screens.md));
+  marking a notification read from the list and changing the settings are Planned for I03.
+  Push notifications are in the
   first release, approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) step 7),
@@ -90,6 +95,16 @@ Serves [notifications](../requirements.md#notifications).
   - A notification's ID is made from the order and the event, or from the message, so the same
     change is never listed twice. The list is emptied, and the banners taken away, at sign-out,
     account deletion and reset.
+- **Proposed (builder's call)**, the read-only screens of I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
+  - The notifications list has no mockup. It is built from the design system's cards and list
+    rows, newest first, with the unread ones marked; signed out, it is empty.
+  - Opening a notification from the list opens its order or chat but does not mark it read yet;
+    that comes in I03. Tapping a banner does mark it read.
+  - The two settings are a section in `src/ui/notifications/notification-settings-section/`,
+    which the profile route gives the profile page
+    ([UI](../ui/README.md#parts-from-other-modules)), since Account may not use Notifications.
+    Each setting is a switch, shown but inactive until I03.
 
 ## Dependencies
 
@@ -160,4 +175,5 @@ class NotificationCentre {
 | `src/application/notifications/` | `NotificationCentre`: receives notifications, decides which to show, and keeps the list | Implemented |
 | `src/infrastructure/notifications/` | `FakePushNotifications` and its rules, `IndexedDbNotificationSettingsStore`, `IndexedDbNotificationListStore`, and their persisted records | Implemented |
 | `src/ui/system/components/notification-banner/` | The banner, with swipe to dismiss | Implemented |
-| `src/ui/notifications/` | The notifications list behind the bell, and the notification settings; a placeholder until I03 | Planned for I03 |
+| `src/ui/notifications/` | Read-only: the notifications list behind the bell at `/notifications`, and the profile's notification settings section | Implemented read-only; marking read and changing settings Planned for I03 |
+| `src/ui/system/text/notification-list-text.ts` | The notifications list's words, one of the text catalogue's per-module files | Implemented |

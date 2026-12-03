@@ -111,6 +111,15 @@ export class FakeAuthApi extends AuthApi {
         await Promise.all(ended);
     }
 
+    /**
+     * Signs a number in at once, with no SMS code, as Demo's "Sign in as the demo customer"
+     * control does: to its account, or a new one, with a new session. It does not ask the "fail
+     * the next call" switch, so the control never uses up a failure meant for the screens.
+     */
+    signInWithoutCode(phoneNumber: PhoneNumber): Promise<ISignIn> {
+        return this.signIn(phoneNumber);
+    }
+
     private sendCode(phoneNumber: PhoneNumber): Result<ICodeRequest, RequestCodeFailure> {
         const networkFailure = this.backend.takeNetworkFailure();
         if (networkFailure !== undefined) {

@@ -1,0 +1,40 @@
+<header class="head">
+    <h1 class="title">{{ text.heading }}</h1>
+    <app-search-field [value]="typed()" (valueChange)="search($event)" />
+</header>
+@if (hasFailed()) {
+<p class="message" role="alert">{{ text.failed }}</p>
+} @else if (view(); as view) { @if (view.isEmpty) {
+<p class="message" role="status">{{ view.emptyMessage }}</p>
+} @else { @if (view.restaurants.length > 0) {
+<section class="section">
+    <h2 class="heading">{{ text.restaurants }}</h2>
+    <div class="grid">
+        @for (listing of view.restaurants; track listing.id) {
+        <app-restaurant-card [restaurant]="listing.card">
+            <app-food-art [art]="listing.art" />
+        </app-restaurant-card>
+        }
+    </div>
+</section>
+} @if (view.dishes.length > 0) {
+<section class="section">
+    <h2 class="heading">{{ text.dishes }}</h2>
+    <ul class="dishes">
+        @for (dish of view.dishes; track dish.id) {
+        <li>
+            <a class="dish" [routerLink]="dish.link">
+                <span class="thumb"><app-food-art [art]="dish.art" [isCropped]="true" /></span>
+                <span class="dish-text">
+                    <span class="dish-name">{{ dish.name }}</span>
+                    <span class="dish-restaurant">{{ dish.restaurant }}</span>
+                </span>
+                <span class="dish-price">{{ dish.price }}</span>
+            </a>
+        </li>
+        }
+    </ul>
+</section>
+} } } @else {
+<p class="message">{{ text.prompt }}</p>
+}

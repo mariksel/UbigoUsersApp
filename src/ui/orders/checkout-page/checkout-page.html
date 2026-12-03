@@ -1,0 +1,146 @@
+<header class="topbar">
+    <a appIconButton [look]="muted" [label]="text.backToCart" [routerLink]="cartLink">
+        <app-icon [name]="back" [size]="small" />
+    </a>
+    <div class="title">
+        <h1 class="heading">{{ text.title }}</h1>
+        @if (view(); as checkout) {
+        <p class="subtitle">{{ checkout.restaurantName }}</p>
+        }
+    </div>
+</header>
+
+@if (isLoading()) {
+<p class="status" role="status">{{ text.loading }}</p>
+} @else if (view(); as checkout) {
+<div class="cols">
+    <div class="col">
+        <section class="section" aria-labelledby="checkout-deliver-to">
+            <h2 class="group-title" id="checkout-deliver-to">{{ text.deliverTo }}</h2>
+            <div class="card">
+                <div class="list-row">
+                    <span class="lead"><app-icon [name]="pin" [size]="small" /></span>
+                    @if (checkout.address; as address) {
+                    <span class="text">
+                        <span class="strong">{{ address.street }}</span>
+                        <span class="muted caption">{{ address.details }}</span>
+                        @if (address.instructions !== '') {
+                        <span class="muted caption">{{ address.instructions }}</span>
+                        }
+                    </span>
+                    <a
+                        class="link"
+                        [routerLink]="addressPickerLink"
+                        [attr.aria-label]="text.changeAddress"
+                    >
+                        {{ text.change }}
+                    </a>
+                    } @else {
+                    <span class="text">
+                        <span class="strong">{{ text.noAddress }}</span>
+                        <span class="muted caption">{{ text.noAddressText }}</span>
+                    </span>
+                    <a class="link" [routerLink]="addressPickerLink">{{ text.chooseAddress }}</a>
+                    }
+                </div>
+            </div>
+        </section>
+        @if (checkout.estimate; as estimate) {
+        <section class="section follow" aria-labelledby="checkout-time">
+            <h2 class="group-title" id="checkout-time">{{ text.deliveryTime }}</h2>
+            <div class="card">
+                <div class="list-row">
+                    <span class="lead"><app-icon [name]="clock" [size]="small" /></span>
+                    <span class="text">
+                        <span class="strong">{{ text.asSoonAsPossible }}</span>
+                        <span class="muted caption">{{ estimate }}</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+        }
+        <section class="section follow" aria-labelledby="checkout-payment">
+            <h2 class="group-title" id="checkout-payment">{{ text.payment }}</h2>
+            <div class="card">
+                <div class="list-row pay-row">
+                    <span class="lead"><app-icon [name]="cash" [size]="small" /></span>
+                    <span class="text">
+                        <span class="strong">{{ text.cashOnDelivery }}</span>
+                        <span class="muted caption">{{ checkout.payInCash }}</span>
+                    </span>
+                    <span class="check-mark"><app-icon [name]="check" [size]="extraSmall" /></span>
+                </div>
+                <app-text-field
+                    class="pay-with"
+                    [label]="text.payWithLabel"
+                    [placeholder]="text.payWithPlaceholder"
+                    [help]="text.payWithHelp"
+                />
+            </div>
+        </section>
+    </div>
+    <div class="col side">
+        <section class="section follow" aria-labelledby="checkout-summary">
+            <h2 class="group-title" id="checkout-summary">{{ text.orderSummary }}</h2>
+            <div class="card">
+                @for (line of checkout.lines; track line.key) {
+                <div class="summary-row">
+                    <span>{{ line.label }}</span><span>{{ line.price }}</span>
+                </div>
+                }
+                <hr class="hr" />
+                <div class="summary-row">
+                    <span class="muted">{{ checkout.itemsLabel }}</span
+                    ><span>{{ checkout.subtotal }}</span>
+                </div>
+                @if (checkout.fee; as fee) {
+                <div class="summary-row">
+                    <span class="muted">{{ text.deliveryFee }}</span><span>{{ fee }}</span>
+                </div>
+                } @if (checkout.total; as total) {
+                <div class="summary-row total">
+                    <span>{{ text.total }}</span><span>{{ total }}</span>
+                </div>
+                } @if (checkout.note !== '') {
+                <p class="note caption">
+                    <span class="strong">{{ text.noteForRestaurant }}</span>
+                    <span class="muted">{{ checkout.note }}</span>
+                </p>
+                }
+            </div>
+        </section>
+        <section class="section follow">
+            @if (checkout.failure; as failure) {
+            <div class="notice is-error" role="alert">
+                <app-icon [name]="info" />
+                <p>{{ failure }}</p>
+            </div>
+            } @if (!checkout.isSignedIn) {
+            <div class="notice">
+                <app-icon [name]="phone" />
+                <div>
+                    <p class="strong">{{ text.signInTitle }}</p>
+                    <p class="muted">{{ text.signInText }}</p>
+                </div>
+            </div>
+            }
+            <div class="only-tablet place">
+                <button type="button" appButton [width]="split">
+                    <span>{{ checkout.placeLabel }}</span><span>{{ checkout.placePrice }}</span>
+                </button>
+            </div>
+        </section>
+    </div>
+</div>
+<div class="action-bar">
+    <button type="button" appButton [width]="split">
+        <span>{{ checkout.placeLabel }}</span><span>{{ checkout.placePrice }}</span>
+    </button>
+</div>
+} @else {
+<section class="empty">
+    <h2 class="empty-title">{{ text.empty.title }}</h2>
+    <p class="muted">{{ text.empty.text }}</p>
+    <a appButton [routerLink]="homeLink">{{ text.empty.browse }}</a>
+</section>
+}

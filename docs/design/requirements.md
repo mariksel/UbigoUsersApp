@@ -11,9 +11,10 @@ integration pages.
   [I01-E01 — Requirements and decisions](../backlogs/I01-design-and-requirements/I01-E01-requirements-and-decisions/I01-E01-requirements-and-decisions-backlog.md).
   Approved at the I01 stage gate on 2026-12-03
   ([FND-44](decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)),
-  as amended by FND-37 to FND-41, and by FND-46 and FND-47 for the demo controls. The
-  foundations initiative (I02) Implemented the fakes and the demo controls behind REQ-DEMO; the
-  customer's screens come in I03.
+  as amended by FND-37 to FND-41, by FND-46 and FND-47 for the demo controls, and by FND-52 for
+  browsing before an address is chosen. The foundations initiative (I02) Implemented the fakes
+  and the demo controls behind REQ-DEMO, and the key screens read-only (FND-50); the customer's
+  actions on them come in I03.
 - **Evidence:** Each requirement cites the record it comes from in the
   [project foundation decisions](decisions/project-foundation.md) (FND-n Approved, O-n Observed,
   P-n proposals). A requirement that was the builder's call is marked **Approved (FND-44)**: the
@@ -56,8 +57,11 @@ record wins.
 
 ## Delivery address
 
-1. **REQ-ADDR-1** — The customer sets a delivery address before seeing restaurants, without
-   signing in. (FND-7, P-1, FND-14)
+1. **REQ-ADDR-1** — The customer sets a delivery address without signing in. Until they choose
+   one, Home, search, the restaurant page and the cart use the device's location, named by the
+   map, and the header shows that place; checkout still asks for a full address. (FND-7, P-1,
+   FND-14; browsing before an address is chosen is FND-52, which replaces "before seeing
+   restaurants")
 2. **REQ-ADDR-2** — The customer can set the address from the device location or by placing a pin
    on a map. (FND-7, P-1)
 3. **REQ-ADDR-3** — Device location and the map are fakes for now: location is picked on a
@@ -73,7 +77,8 @@ record wins.
    floor and apartment, optional instructions for the driver, and an optional label such as Home
    or Work. **Approved (FND-44)**, as similar apps do (FND-6).
 7. **REQ-ADDR-7** — A customer can save several addresses and choose which one is current; the
-   current address drives discovery, delivery fees and times, and checkout. (FND-7, P-1)
+   current address drives discovery, delivery fees and times, and checkout. Before one is
+   chosen, the device's location drives all but checkout (REQ-ADDR-1). (FND-7, P-1, FND-52)
 8. **REQ-ADDR-8** — The customer can edit and delete saved addresses. **Approved (FND-44)**.
 9. **REQ-ADDR-9** — Addresses added before sign-in are kept on the device and join the account
    when the customer signs in. **Approved (FND-44)**.
@@ -125,8 +130,9 @@ record wins.
 3. **REQ-CART-3** — The customer can change quantities, remove items, and see each line's chosen
    options and add-ons. (FND-7, P-1)
 4. **REQ-CART-4** — The customer can add a note for the restaurant. (FND-7, P-1)
-5. **REQ-CART-5** — The cart shows the items subtotal, the delivery fee to the current address,
-   and the total, all in ALL; checkout shows the same breakdown. (FND-39, FND-11)
+5. **REQ-CART-5** — The cart shows the items subtotal, the delivery fee to the current address
+   (or, before one is chosen, to the device's location), and the total, all in ALL; checkout
+   shows the same breakdown. (FND-39, FND-11, FND-52)
 6. **REQ-CART-6** — The cart is kept on the device, also without sign-in, and survives closing
    and reopening the app. (FND-14 allows filling it without sign-in; keeping it across restarts
    is **Approved (FND-44)**)

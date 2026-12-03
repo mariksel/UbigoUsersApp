@@ -1,0 +1,46 @@
+@switch (state()) { @case (states.Ready) { @if (view(); as shown) { @if (shown.isTracking) {
+<ng-container [ngComponentOutlet]="tracking()" [ngComponentOutletInputs]="shown.partInputs" />
+} @else if (shown.receipt; as receipt) {
+<div class="page">
+    <header class="bar">
+        <a appIconButton [routerLink]="ordersLink" [label]="text.back">
+            <app-icon [name]="icons.Back" />
+        </a>
+        <h1 class="title">{{ receipt.title }}</h1>
+    </header>
+    <div class="columns">
+        <app-receipt class="receipt" [receipt]="receipt" />
+        <div class="side">
+            <ng-container
+                [ngComponentOutlet]="rating()"
+                [ngComponentOutletInputs]="shown.partInputs"
+            />
+            @if (receipt.isDelivered) {
+            <button appButton type="button" [variant]="secondary" disabled>{{ reorder }}</button>
+            }
+        </div>
+    </div>
+</div>
+} } } @default {
+<div class="page">
+    <header class="bar">
+        <a appIconButton [routerLink]="ordersLink" [label]="text.back">
+            <app-icon [name]="icons.Back" />
+        </a>
+        <h1 class="title">{{ heading }}</h1>
+    </header>
+    @switch (state()) { @case (states.Loading) {
+    <p class="note" role="status">{{ text.loading }}</p>
+    } @case (states.SignedOut) {
+    <p class="note">{{ text.signedOut }}</p>
+    <a appButton [routerLink]="signInLink">{{ signIn }}</a>
+    } @case (states.NotFound) {
+    <p class="note" role="alert">{{ text.notFound }}</p>
+    } @default {
+    <p class="note" role="alert">{{ text.failed }}</p>
+    <button appButton type="button" [variant]="secondary" (click)="retry()">
+        {{ retryText }}
+    </button>
+    } }
+</div>
+} }

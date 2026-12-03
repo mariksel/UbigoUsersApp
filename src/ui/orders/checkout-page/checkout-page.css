@@ -1,0 +1,52 @@
+.follow {
+    padding-top: var(--space-0);
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch-target);
+    color: var(--color-text-link);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+}
+
+.pay-row .lead {
+    background: var(--color-primary-soft);
+}
+
+.check-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.pay-with {
+    margin-top: var(--space-3);
+}
+
+.hr {
+    height: 1px;
+    margin: var(--space-2) var(--space-0);
+    border: 0;
+    background: var(--color-border);
+}
+
+.note {
+    display: flex;
+    flex-direction: column;
+    margin: var(--space-3) var(--space-0) var(--space-0);
+}
+
+.notice + .notice {
+    margin-top: var(--space-3);
+}
+
+.place {
+    margin-top: var(--space-4);
+}

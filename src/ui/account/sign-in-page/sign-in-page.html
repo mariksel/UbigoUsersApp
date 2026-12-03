@@ -1,0 +1,51 @@
+<section class="panel" aria-labelledby="sign-in-title">
+    @if (view().isCodeStep) {
+    <div class="body">
+        <a
+            appIconButton
+            [look]="muted"
+            [label]="common.back"
+            [routerLink]="signInLink"
+            [queryParams]="phoneStepParams()"
+        >
+            <app-icon [name]="icons.Back" [size]="small" />
+        </a>
+        <h1 class="title" id="sign-in-title">{{ text.codeTitle }}</h1>
+        <p class="intro">
+            {{ view().sentTo }} ·
+            <a class="link" [routerLink]="signInLink" [queryParams]="phoneStepParams()">
+                {{ text.change }}
+            </a>
+        </p>
+        <app-code-input [label]="text.codeLabel" [code]="code()" (codeChange)="code.set($event)" />
+        <p class="resend">{{ view().resend }}</p>
+    </div>
+    <div class="footer">
+        <button appButton type="button" [width]="block" disabled>{{ text.verify }}</button>
+    </div>
+    } @else {
+    <div class="body">
+        <a
+            appIconButton
+            class="close"
+            [look]="muted"
+            [label]="common.close"
+            [routerLink]="homeLink"
+        >
+            <app-icon [name]="icons.Close" [size]="small" />
+        </a>
+        <span class="pin-dot"><app-icon [name]="icons.Phone" /></span>
+        <h1 class="title" id="sign-in-title">{{ text.phoneTitle }}</h1>
+        <p class="intro">{{ text.phoneIntro }}</p>
+        <app-phone-input
+            [label]="text.phoneLabel"
+            [help]="text.phoneHelp"
+            [digits]="digits()"
+            (digitsChange)="digits.set($event)"
+        />
+    </div>
+    <div class="footer">
+        <button appButton type="button" [width]="block" disabled>{{ text.sendCode }}</button>
+    </div>
+    }
+</section>

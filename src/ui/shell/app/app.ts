@@ -7,6 +7,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import type { Event } from '@angular/router';
 import { filter, map } from 'rxjs';
 
+import { OrderStripFeed } from '../../orders/order-strip-feed';
 import { NotificationBanner } from '../../system/components/notification-banner/notification-banner';
 import { TEXT } from '../../system/text/text';
 import { BannerFeed } from '../banner-feed';
@@ -22,7 +23,8 @@ import { SideNav } from '../side-nav/side-nav';
 /**
  * The app's shell: the bottom bar on a phone or the side navigation from 600 px, capped and
  * centred at 1440 px; the banner area at the top, which the banner feed fills; the
- * order-in-progress strip; the demo badge; and the current screen.
+ * order-in-progress strip, which the order strip feed fills from the start; the demo badge; and
+ * the current screen.
  */
 @Component({
     selector: 'app-root',
@@ -51,6 +53,7 @@ export class App {
     });
 
     constructor() {
+        inject(OrderStripFeed).start();
         effect(() => {
             const url = this.url();
             this.feed.follow(url);

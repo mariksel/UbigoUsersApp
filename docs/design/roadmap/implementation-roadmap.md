@@ -5,12 +5,14 @@ dependencies between them. Work lifecycle and item status belong in the backlog.
 
 ## Version and status
 
-- **Design version:** `D0.1.1`.
+- **Design version:** `D0.2.0`.
 - **Scope:** The five initiatives of
   [FND-18](../decisions/project-foundation.md#fnd-18--five-initiatives), decided by the user on
   2026-12-03. The epics of `I01` and `I02` are approved in
   [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives), as amended by
-  [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative).
+  [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative);
+  `I02-E06` is added by
+  [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations).
   The epics of `I03`, `I04` and `I05` are **Approved (FND-44)**. Source exists from `I02` on.
 - **Rule:** Do not infer any roadmap beyond this scope. See
   [open decisions](../governance/open-decisions.md).
@@ -30,7 +32,7 @@ a date ([FND-19](../decisions/project-foundation.md#fnd-19--dates-and-urgency)).
 | Phase | Scope | Approved-plan status | Current evidence |
 |---|---|---|---|
 | `I01` | Design and requirements: decisions, requirements, design docs, visual design, backlog | Approved (FND-18), epics approved (P-4), done; due 2026-12-03 (FND-19) | Docs written and approved at the I01 stage gate on 2026-12-03 (FND-36 to FND-44); no source |
-| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend | Approved (FND-18), epics approved (P-4, amended by FND-33), in progress; due 2026-12-03 (FND-19) | Implemented: the tooling, the layers, the shell and design system in code, and the fake backend; its stage gate is next |
+| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend, read-only key screens | Approved (FND-18), epics approved (P-4, amended by FND-33; I02-E06 by FND-50), in progress; due 2026-12-03 (FND-19) | Implemented: the tooling, the layers, the shell and design system in code, the fake backend, and the read-only key screens; its stage gate is next |
 | `I03` | Features on the mock: every journey step built on the fakes | Approved (FND-18), epics approved (FND-44), not started | No source |
 | `I04` | Backend integration: HTTP adapters for Ubigo.BackendV0 in place of the fakes | Approved (FND-18), epics approved (FND-44), not started | No source |
 | `I05` | Production readiness: native apps, real providers, release | Approved (FND-18), epics approved (FND-44), not started | No source |
@@ -96,6 +98,16 @@ No Capacitor or native work
   ([FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device)).
 - `I02-E05` Stage gate.
 
+**Epic added by
+[FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations):**
+
+- `I02-E06` Read-only key screens: every key mockup screen on its real route with the real
+  components and live fake data (home, search, restaurant and menu, item options, address
+  picker, cart, checkout, orders, tracking with the moving map, receipt, sign-in, profile,
+  support chat, notifications list), and demo controls that put the fakes into states the
+  screens can show. Actions are shown but come alive in `I03`, which adds the behaviour to these
+  screens rather than replacing them. It is done before the `I02` stage gate.
+
 The Capacitor shell that P-4 placed in `I02` moves to `I05`.
 
 ### I03 — Features on the mock
@@ -104,6 +116,9 @@ Full implementation of every feature of the first release against the fakes, wit
 backend: the screens and use cases on top of the `I02` ports
 ([FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope),
 [FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)).
+For the key screens, `I03` adds the behaviour to the read-only screens of `I02-E06` rather than
+replacing them
+([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)).
 Screens beyond the `I01` key mockups are designed inside each epic
 ([FND-23](../decisions/project-foundation.md#fnd-23--visual-design-in-the-design-initiative)).
 [Backlog](../../backlogs/I03-features-on-the-mock/I03-features-on-the-mock-backlog.md).

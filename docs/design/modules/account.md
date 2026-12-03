@@ -8,7 +8,10 @@ signing out, and deleting the account.
 - **Design version:** `D0.2.0`.
 - **Status:** The ports and fakes are Implemented in I02
   ([I02-E04-004](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-004-account-fake.md));
-  the use cases and screens are Planned for I03. The sign-in method is approved in
+  the sign-in screen and the profile are Implemented read-only in I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  [I02-E06-004](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-004-account-support-and-notifications-screens.md));
+  the use cases, and the screens' actions, are Planned for I03. The sign-in method is approved in
   [FND-9](../decisions/project-foundation.md#fnd-9--sign-up-and-sign-in-method) and when it is
   required in [FND-14](../decisions/project-foundation.md#fnd-14--when-sign-in-is-required); the
   module's boundary is approved in the [module map](README.md). The ports and fakes are built in
@@ -80,6 +83,20 @@ Serves [sign-in and account](../requirements.md#sign-in-and-account) and
   says. The hooks are asked in the order Orders, Addresses, Ratings, Support: first whether an
   order is active, then to erase. Ratings does not use Account, so the composition root joins it
   through an adapter, `RatingsDeletionHook` in `src/composition/fakes/ratings.providers.ts`.
+- **Proposed (builder's call)**, the read-only screens of I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
+  - The sign-in screen's step comes from its address, so each step can be previewed:
+    `/sign-in` shows the phone step and `/sign-in?step=code&phone=…` the code step for that
+    number. Sending the number and verifying the code are shown but do nothing until I03.
+  - The profile has no mockup. It is built from the design system's cards and list rows: the
+    customer's name and number, the saved addresses, the notification settings, help, sign out
+    and delete account (shown but inactive), and the link to the demo page.
+  - The saved addresses and the notification settings are sections from Addresses and
+    Notifications, which the profile route gives the profile page
+    ([UI](../ui/README.md#parts-from-other-modules)), since Account may use neither.
+  - The sign-in prompt, `src/ui/account/sign-in-prompt/`, tells a signed-out customer why they
+    need to sign in and has a button to sign in. The profile and the support chat show it until
+    the sign-in guard comes in I03.
 
 ## Dependencies
 
@@ -137,4 +154,5 @@ abstract class SmsInbox {
 | `src/application-core/account/` | The `AuthApi`, `ProfileApi`, `SmsInbox` and `SessionStore` ports, and their failure codes | Implemented |
 | `src/application/account/` | Use cases: request a code, verify it, update the profile, sign out, delete the account; the session service | Planned for I03 |
 | `src/infrastructure/account/` | `FakeAuthApi`, `FakeProfileApi`, `FakeSmsInbox`, `IndexedDbSessionStore`, the code rules, the account-deletion hook, and their persisted records | Implemented |
-| `src/ui/account/` | The sign-in flow (phone number, code, first and last name) and the profile pages; placeholders until I03, the profile's with its link to the demo controls | Planned for I03 |
+| `src/ui/account/` | Read-only: the sign-in screen's phone and code steps, the profile with its link to the demo controls and its slot for other modules' sections (`profile-sections.ts`), and the shared sign-in prompt. The first and last name step comes in I03 | Implemented read-only; actions and the name step Planned for I03 |
+| `src/ui/system/text/account-text.ts` | The sign-in and profile screens' words, one of the text catalogue's per-module files | Implemented |

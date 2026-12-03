@@ -378,6 +378,34 @@ Undecided, Superseded.
   `auth.signedOut` and `auth.codeInvalid` examples in the I01 failure contract. The backend's own
   codes are mapped onto them in I04.
 
+### FND-50 — Read-only key screens in the foundations
+
+- **Approved:** 2026-12-03, by the user, answering U46.
+- **Decision:** Before I02 closes, every key mockup screen is built on its real route with the
+  real components, showing live data from the fake backend: home, search, restaurant and menu,
+  item options, address picker, cart, checkout, orders, tracking with the moving map, receipt,
+  sign-in, profile, support chat and the notifications list. Browsing works; actions such as
+  adding to the cart, placing an order or sending a message are shown but come alive in I03,
+  which adds the behaviour to these screens rather than replacing them. The work is epic
+  I02-E06.
+
+### FND-51 — The demo sample order keeps the opening-hours rule
+
+- **Approved:** 2026-12-03, by the user, answering U47.
+- **Decision:** The demo page's "Place a sample order" places the mockups' Pizzeria Vesa order
+  through the normal rules, so it is refused with `restaurant.closed` while Pizzeria Vesa is
+  closed (outside 11:00 to 23:00 Tirana time). It does not bypass opening hours or fall back to
+  another restaurant; the clock-speed control is the way to reach opening time.
+
+### FND-52 — With no address chosen, browse at the device's location
+
+- **Approved:** 2026-12-03, by the user, answering U48.
+- **Decision:** Until the customer chooses a delivery address, Home, search, the restaurant page
+  and the cart use the device's location, named by the map (in the fake, central Tirana by
+  Skanderbeg Square), and the header shows that place. Checkout still asks for a full address.
+  The shell resolves the place for these screens, since Restaurants and Cart may not use
+  Addresses.
+
 ## Proposals
 
 All proposals below are settled; each says which record approved it.
@@ -576,6 +604,9 @@ repository):
 | U43 | Does the demo advance control move an order to its next step or its next status? | The fake-backend design said step; REQ-DEMO-6 and the demo page said status | Answered 2026-12-03 — the next status; FND-47 |
 | U44 | Does the synthetic map use real Tirana street names or made-up ones? | The mockups and demo address used real names; the maps page said made-up | Answered 2026-12-03 — real Tirana names; FND-48 |
 | U45 | Which failure code names does the app use: the I01 contract's or the I02 code's? | The contract named `auth.signedOut`, `auth.codeInvalid`; the code returns `session.ended`, `signIn.wrongCode` | Answered 2026-12-03 — the code's; FND-49 |
+| U46 | How should the foundations show what the app will look like? | Most routes were placeholders after I02-E01 to E04 | Answered 2026-12-03 — real screens, read-only, on live fake data; FND-50 |
+| U47 | What does the demo sample order do while Pizzeria Vesa is closed? | The order uses the mockups' Vesa order; Vesa is open 11:00 to 23:00 | Answered 2026-12-03 — keep the rule and refuse; FND-51 |
+| U48 | What does Home show before the customer has chosen an address? | Saving an address only works from I03; Restaurants may not use Addresses | Answered 2026-12-03 — use the device's location; FND-52 |
 | U36 | Do restaurants show a public star rating (as in the mockups), or are ratings private (as proposed in the requirements)? | Decides whether ratings feed a public score on cards and restaurant pages | Answered 2026-12-03 — public rating; FND-37 |
 | U37 | After sign-in at checkout, is the order placed in the same tap, or does the customer return to checkout first? | The mockup does both in one tap; the requirements propose returning to checkout | Answered 2026-12-03 — return to checkout; FND-38 |
 | U38 | Does the cart show only the subtotal, or also the delivery fee and total (as in the mockup)? | The requirements propose subtotal only in the cart | Answered 2026-12-03 — items, fee and total; FND-39 |

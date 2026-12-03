@@ -8,7 +8,8 @@ import type { DemoOutcome } from './demo-outcome';
  * The developer controls of the fake backend (docs/design/modules/demo.md,
  * docs/design/integrations/fake-backend.md#developer-controls). It exists only while the fakes
  * are bound. Reset and "fail the next call" go through System's fake backend; the other controls
- * act on the Orders, Tracking, Support and Account fakes. The fake is `FakeDemoControls`.
+ * act on the Orders, Tracking, Support and Account fakes, and on the cart kept on the device. The
+ * fake is `FakeDemoControls`.
  */
 export abstract class DemoControls {
     /**
@@ -32,6 +33,13 @@ export abstract class DemoControls {
      */
     abstract advanceOrder(orderId: OrderId): Promise<DemoOutcome>;
 
+    /**
+     * Places the mockups' sample order for the signed-in customer: from Pizzeria Vesa, to the
+     * demo Home address, paid in cash. It then progresses on the simulated clock. Without a
+     * session, `session.ended`.
+     */
+    abstract placeSampleOrder(): Promise<DemoOutcome>;
+
     /** Cancels an accepted order, preparing or on the way, as support would. */
     abstract cancelAsSupport(orderId: OrderId): Promise<DemoOutcome>;
 
@@ -47,8 +55,17 @@ export abstract class DemoControls {
     /** The last sign-in code sent by SMS since the app started, or undefined for none. */
     abstract lastSmsCode(): SignInCode | undefined;
 
+    /** Signs the demo customer, +355 69 000 0001, in with no SMS code. */
+    abstract signInAsDemoCustomer(): Promise<DemoOutcome>;
+
     /** Signs the customer out, as an expired session would. */
     abstract endSession(): Promise<DemoOutcome>;
+
+    /** Keeps the mockups' sample cart on the device, replacing the cart there. */
+    abstract fillSampleCart(): Promise<DemoOutcome>;
+
+    /** Empties the cart kept on the device. */
+    abstract emptyCart(): Promise<DemoOutcome>;
 
     /** Makes the next backend call fail with `network.unavailable`, to see the error screens. */
     abstract failNextCall(): void;

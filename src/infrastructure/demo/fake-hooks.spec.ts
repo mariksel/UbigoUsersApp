@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import type { SessionStore } from '../../application-core/account/session-store';
 import type { IOrderSnapshot } from '../../application-core/orders/order-snapshot';
+import type { RandomSource } from '../../application-core/system/randomness/random-source';
 import { toOrderId } from '../../domain/system/ids/order-id';
 import { fail, succeed } from '../../domain/system/results/result';
 import type { FakeOrdersApi } from '../orders/fake-orders-api';
@@ -52,7 +54,8 @@ function testHooks(): {
 } {
     const orders = fakeOrders();
     const { backend } = testFakeBackend();
-    const hooks = new OrdersDemoHooks(orders as unknown as FakeOrdersApi, backend);
+    const random = {} as RandomSource;
+    const hooks = new OrdersDemoHooks(orders as unknown as FakeOrdersApi, backend, random);
     return { hooks, orders, backend };
 }
 
@@ -153,7 +156,8 @@ describe('the Account demo hooks', () => {
         const inbox = { lastMessage: () => message } as unknown as SmsInbox;
         const endAllSessions = vi.fn(() => Promise.resolve());
         const auth = { endAllSessions } as unknown as FakeAuthApi;
-        const hooks = new AccountDemoHooks(inbox, auth);
+        const sessions = {} as SessionStore;
+        const hooks = new AccountDemoHooks(inbox, auth, sessions);
         return { hooks, endAllSessions };
     }
 

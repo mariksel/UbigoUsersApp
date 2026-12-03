@@ -102,9 +102,9 @@ This is the layout built in I02, as in DeliveriesSimulator
 |---|---|---|
 | `src/domain/` | Domain layer | Implemented |
 | `src/application-core/` | Application.Core layer: pure records and steps, and the ports as abstract classes | Implemented |
-| `src/application/` | Application layer: use cases and the services that coordinate them; Demo's and Notifications' now, the others in I03 | Implemented |
+| `src/application/` | Application layer: use cases and the services that coordinate them; Demo's, Notifications' and Support's chat list now, the others in I03 | Implemented |
 | `src/infrastructure/` | Infrastructure layer: the fakes now, the HTTP and native adapters later | Implemented |
-| `src/ui/` | UI layer: the shell, the sections, the design system's components and the text catalogue | Implemented |
+| `src/ui/` | UI layer: the shell, the sections, the design system's components, the text catalogue, and each module's screens, read-only until I03 ([UI](../ui/README.md#read-only-screens)) | Implemented |
 | `src/composition/` | Composition root, outside the layers: `main.ts`; `app.config.ts`, with the routes, the browser's `AppReload` and the fakes' providers; `fake-backend.providers.ts`, with the one app initializer that starts the fakes; and one providers file per module in `fakes/` | Implemented |
 | `index.html`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json` | Entry page and build | Implemented |
 | `.dependency-cruiser.cjs`, `tsconfig.core.json` | [Architecture check](layers.md#checking-the-rules), reading the [dependency graph](../modules/README.md#dependency-graph) | Implemented |
@@ -113,6 +113,7 @@ This is the layout built in I02, as in DeliveriesSimulator
 | `.editorconfig`, `.gitattributes`, `.prettierrc.json`, `.prettierignore`, `eslint.config.mjs`, `.stylelintrc.json` | Code style | Implemented |
 | `public/fonts/poppins/` | Poppins font files and their licence, bundled so the app works offline (**Approved (FND-44)**); served from `public/` rather than `src/ui/assets/fonts/`, a **Proposed (builder's call)** | Implemented |
 | `public/brand/` | The logos the app shows | Implemented |
+| `public/illustrations/` | The flat food illustrations ([design system](../ui/design-system.md#icons-and-imagery)) | Implemented |
 | `*.spec.ts`, beside the code they test | Unit and component tests | Implemented |
 | `*.testing.ts`, beside the code they stand in for | Helpers for those tests, such as a manual clock | Implemented |
 | `e2e/` | End-to-end tests | Implemented |

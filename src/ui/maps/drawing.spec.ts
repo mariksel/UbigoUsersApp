@@ -32,15 +32,22 @@ describe('the drawing of a map', () => {
 
     it.each([
         ['an element the shape of the view', 800, 400, { x: 400, y: 200 }, { x: 100, y: 50 }],
-        ['a taller element, the sides cut off', 400, 400, { x: 200, y: 200 }, { x: 100, y: 50 }],
         [
-            'a wider element, top and bottom cut off',
+            'a taller element, more shown above and below',
+            400,
+            400,
+            { x: 200, y: 200 },
+            { x: 100, y: 50 },
+        ],
+        [
+            'a wider element, more shown at the sides',
             800,
             200,
             { x: 400, y: 100 },
             { x: 100, y: 50 },
         ],
-        ['a corner of a taller element', 400, 400, { x: 0, y: 0 }, { x: 0, y: -50 }],
+        ['a corner of a taller element', 400, 400, { x: 0, y: 0 }, { x: -100, y: -150 }],
+        ['a corner of a wider element', 800, 200, { x: 0, y: 0 }, { x: -300, y: -50 }],
     ])('finds the drawing point under a tap on %s', (_case, width, height, screen, expected) => {
         const point = drawingPointAt(VIEW, width, height, screen);
 

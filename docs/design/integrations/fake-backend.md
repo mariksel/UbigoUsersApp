@@ -308,6 +308,9 @@ bound ([UI](../ui/README.md#demo-controls)).
 | Send the support reply now | Delivers the pending auto-reply | Approved (FND-44) |
 | Show the last SMS code | Shows it again | Approved (FND-44) |
 | End the session | Signs the customer out as an expired session would | Approved (FND-44) |
+| Sign in as the demo customer | Signs +355 69 000 0001 in with no SMS code | [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations) |
+| Place a sample order | Places the mockups' Pizzeria Vesa order, which then progresses on the simulated clock; refused with `restaurant.closed` while the restaurant is closed | [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations), [FND-51](../decisions/project-foundation.md#fnd-51--the-demo-sample-order-keeps-the-opening-hours-rule) |
+| Fill the sample cart, empty the cart | Keeps the mockups' sample cart on the device, or empties the cart there | [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations) |
 | Fail the next call | The next backend call returns `network.unavailable`; set in System's fake-backend registry, which every fake asks before answering | Approved (FND-44) |
 
 ## Alignment with the backend

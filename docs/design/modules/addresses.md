@@ -8,7 +8,12 @@ picking a location.
 - **Design version:** `D0.2.0`.
 - **Status:** The ports and fakes are Implemented in I02
   ([I02-E04-006](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-006-addresses-and-location-fake.md));
-  the use cases and screens are Planned for I03. The step is approved in
+  the address picker and the profile's saved addresses are Implemented read-only in I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  [I02-E06-001](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-001-discovery-and-menu-screens.md),
+  [I02-E06-004](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-004-account-support-and-notifications-screens.md));
+  the use cases, the address form and the screens' actions are Planned for I03. The step is
+  approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) step 2),
   the synthetic map in [FND-25](../decisions/project-foundation.md#fnd-25--maps) and the faked
@@ -69,6 +74,21 @@ Serves [delivery address](../requirements.md#delivery-address).
     ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
   - Adding a saved address carries an `idempotencyKey`, and the addresses added before sign-in
     join the account in one call, `joinAddresses`, each place once.
+- Until the customer chooses a delivery address, Home, search, the restaurant page and the cart
+  use the device's location, named by the map (in the fake, central Tirana by Skanderbeg
+  Square); checkout still asks for a full address
+  ([FND-52](../decisions/project-foundation.md#fnd-52--with-no-address-chosen-browse-at-the-devices-location)).
+  `CurrentAddress`, in `src/ui/addresses/`, gives the current address, or the place at the
+  device's location before one is chosen, or nothing when neither is known; the shell asks it
+  for those screens ([UI](../ui/README.md#delivery-place)).
+- **Proposed (builder's call)**, the read-only screens of I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
+  - The profile's saved addresses are a section in `src/ui/addresses/profile-addresses/`, which
+    the profile route gives the profile page
+    ([UI](../ui/README.md#parts-from-other-modules)), since Account may not use Addresses. It
+    shows only for a signed-in customer.
+  - An address's floor is shown as the customer typed it, such as "2nd floor", after the label
+    and the apartment.
 
 ## Dependencies
 
@@ -120,4 +140,5 @@ abstract class DeviceLocation {
 | `src/application-core/addresses/` | The `AddressesApi`, `CurrentAddressStore` and `DeviceLocation` ports, and their failure codes | Implemented |
 | `src/application/addresses/` | Use cases: set the current address, save, edit and remove addresses, use the device's location | Planned for I03 |
 | `src/infrastructure/addresses/` | `FakeAddressesApi`, `IndexedDbCurrentAddressStore`, `FakeDeviceLocation`, the joining rules, and their persisted records | Implemented |
-| `src/ui/addresses/` | The address picker with the map pin, the address form, and the saved addresses; placeholders until I03 | Planned for I03 |
+| `src/ui/addresses/` | Read-only: the address picker with the map pin at `/addresses/pick`, the profile's saved-addresses section, `profile-addresses/`, and `CurrentAddress`. The address form comes in I03 | Implemented read-only; actions and the form Planned for I03 |
+| `src/ui/system/text/addresses-text.ts` | The address screens' words, one of the text catalogue's per-module files | Implemented |

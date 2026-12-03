@@ -1,0 +1,121 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 64px;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--font-line-height-lg);
+}
+
+.map {
+    height: 56vh;
+    min-height: 280px;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+}
+
+.hint {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--font-line-height-sm);
+}
+
+.found {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.pin {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.lines {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: var(--font-line-height-xs);
+}
+
+.value {
+    font-weight: var(--font-weight-semibold);
+}
+
+.found.is-outside .value {
+    color: var(--color-error);
+}
+
+.notice {
+    padding: var(--space-0) var(--space-4);
+    color: var(--color-text-muted);
+}
+
+.panel .notice {
+    padding: var(--space-0);
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+@media (min-width: 600px) {
+    /* The map beside the panel, nearly square, so it is not zoomed in across the wide screen. */
+    :host {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        grid-template-rows: auto 1fr;
+    }
+
+    .head {
+        grid-column: 1 / -1;
+        padding: var(--space-3) var(--space-8);
+    }
+
+    .map {
+        height: calc(100vh - 64px - var(--space-12));
+        margin: var(--space-6) var(--space-0) var(--space-6) var(--space-8);
+        overflow: hidden;
+        border-radius: var(--radius-xl);
+    }
+
+    .panel {
+        padding: var(--space-6);
+    }
+
+    .notice {
+        grid-column: 1 / -1;
+        padding: var(--space-6) var(--space-8);
+    }
+}

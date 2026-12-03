@@ -1,9 +1,44 @@
+import type { Type } from '@angular/core';
 import type { Routes } from '@angular/router';
 
+import { OrderPart, OrderParts } from '../orders/order-page/order-parts';
+import { PROFILE_SECTIONS } from '../account/profile-page/profile-sections';
+import type { ProfileSectionLoader } from '../account/profile-page/profile-sections';
 import { TEXT } from '../system/text/text';
+import { resolveDeliveryPlace } from './delivery-place';
 import { AppPath } from './paths';
 
 const title = TEXT.app.pageTitle;
+
+/**
+ * The profile's sections from Addresses and Notifications, which Account may not use, in the
+ * order the profile shows them, each loaded with its own chunk when the profile opens.
+ */
+const PROFILE_SECTION_LOADERS: readonly ProfileSectionLoader[] = [
+    (): Promise<Type<unknown>> =>
+        import('../addresses/profile-addresses/profile-addresses').then(
+            (section) => section.ProfileAddresses,
+        ),
+    (): Promise<Type<unknown>> =>
+        import('../notifications/notification-settings-section/notification-settings-section').then(
+            (section) => section.NotificationSettingsSection,
+        ),
+];
+
+/**
+ * The parts of an order's screen that Tracking and Ratings draw, which Orders may not use, each
+ * loaded with its own chunk when first shown.
+ */
+const ORDER_PARTS: OrderParts = {
+    load: (part: OrderPart): Promise<Type<unknown>> =>
+        part === OrderPart.Tracking
+            ? import('../tracking/tracking-panel/tracking-panel').then(
+                  (panel): Type<unknown> => panel.TrackingPanel,
+              )
+            : import('../ratings/rating-form/rating-form').then(
+                  (form): Type<unknown> => form.RatingForm,
+              ),
+};
 
 /**
  * The routes of the UI page's route table. Each loads its screen only when it is opened, so each
@@ -15,18 +50,21 @@ export const ROUTES: Routes = [
         path: AppPath.Home,
         pathMatch: 'full',
         title: title(TEXT.pages.home),
+        resolve: { place: resolveDeliveryPlace },
         loadComponent: () =>
             import('../restaurants/home-page/home-page').then((page) => page.HomePage),
     },
     {
         path: AppPath.Search,
         title: title(TEXT.pages.search),
+        resolve: { place: resolveDeliveryPlace },
         loadComponent: () =>
             import('../restaurants/search-page/search-page').then((page) => page.SearchPage),
     },
     {
         path: AppPath.Restaurant,
         title: title(TEXT.pages.restaurant),
+        resolve: { place: resolveDeliveryPlace },
         loadComponent: () =>
             import('../restaurants/restaurant-page/restaurant-page').then(
                 (page) => page.RestaurantPage,
@@ -51,6 +89,7 @@ export const ROUTES: Routes = [
     {
         path: AppPath.Cart,
         title: title(TEXT.pages.cart),
+        resolve: { place: resolveDeliveryPlace },
         loadComponent: () => import('../cart/cart-page/cart-page').then((page) => page.CartPage),
     },
     {
@@ -74,6 +113,7 @@ export const ROUTES: Routes = [
     {
         path: AppPath.Order,
         title: title(TEXT.pages.order),
+        providers: [{ provide: OrderParts, useValue: ORDER_PARTS }],
         loadComponent: () =>
             import('../orders/order-page/order-page').then((page) => page.OrderPage),
     },
@@ -92,6 +132,7 @@ export const ROUTES: Routes = [
     {
         path: AppPath.Profile,
         title: title(TEXT.pages.profile),
+        providers: [{ provide: PROFILE_SECTIONS, useValue: PROFILE_SECTION_LOADERS }],
         loadComponent: () =>
             import('../account/profile-page/profile-page').then((page) => page.ProfilePage),
     },

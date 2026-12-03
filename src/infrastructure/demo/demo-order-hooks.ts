@@ -18,6 +18,12 @@ export abstract class DemoOrderHooks {
      */
     abstract advanceOrder(orderId: OrderId): Promise<DemoOutcome>;
 
+    /**
+     * Places the mockups' sample order for the signed-in customer, from Pizzeria Vesa to the demo
+     * Home address, paid in cash; `session.ended` when no one is signed in.
+     */
+    abstract placeSampleOrder(): Promise<DemoOutcome>;
+
     /** Cancels an order in `preparing` or `onTheWay`, "Cancelled by support". */
     abstract cancelAsSupport(orderId: OrderId): Promise<DemoOutcome>;
 

@@ -32,6 +32,9 @@ export interface IPersistedAccount extends IPersistedRecord {
 /** The demo customer's ID, seeded with the sample data. */
 export const DEMO_CUSTOMER_ID: CustomerId = toCustomerId('demo-customer');
 
+/** The demo customer's phone number, in international form: +355 69 000 0001. */
+export const DEMO_PHONE_NUMBER = '+355690000001';
+
 /**
  * The demo customer (docs/design/integrations/fake-backend.md#sample-data): +355 69 000 0001,
  * Demo Customer, with no session.
@@ -39,7 +42,7 @@ export const DEMO_CUSTOMER_ID: CustomerId = toCustomerId('demo-customer');
 const DEMO_ACCOUNT: IPersistedAccount = {
     schemaVersion: ACCOUNT_SCHEMA_VERSION,
     customerId: DEMO_CUSTOMER_ID,
-    phoneNumber: '+355690000001',
+    phoneNumber: DEMO_PHONE_NUMBER,
     firstName: 'Demo',
     lastName: 'Customer',
     createdAt: '2026-11-01T09:00:00.000Z',

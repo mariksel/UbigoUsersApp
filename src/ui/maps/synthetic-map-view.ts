@@ -18,14 +18,15 @@ import { MapView } from './map-view';
 import type { ISyntheticScene } from './synthetic-scene';
 import { labelTransform, sceneOf, translate, viewBoxAttribute } from './synthetic-scene';
 
-/** Drawing units the land reaches past the view on every side, so no edge shows. */
+/** Drawing units the land reaches past the drawn area on every side, so no edge shows. */
 const BLEED = 20;
 
 /**
  * The synthetic map (FND-25), drawn in SVG as in the mockups: the city's street grid from the
  * `MapProvider`, with blocks, parks, the river, main roads and the roundabout, the route solid
  * green ahead and dotted behind, the restaurant white with a green ring, the delivery address a
- * green pin, and the driver orange with a halo. It fills its holder, which sets its size. It is
+ * green pin, and the driver orange with a halo. It fills its holder, which sets its size, and fits
+ * everything it shows inside it, whatever the holder's shape, with more map around. It is
  * the one drawing surface allowed to read its own element, to turn a tap into a position.
  */
 @Component({

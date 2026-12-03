@@ -1,0 +1,53 @@
+@let shown = receipt();
+<div class="head">
+    <div>
+        <p class="restaurant">{{ shown.restaurant }}</p>
+        <p class="muted">{{ shown.placed }}</p>
+    </div>
+    <app-badge [tone]="shown.tone">{{ shown.status }}</app-badge>
+</div>
+@if (shown.outcome; as outcome) {
+<div class="outcome" role="note">
+    <app-icon [name]="icons.Info" />
+    <div>
+        <p class="strong">{{ outcome.title }}</p>
+        <p>{{ outcome.text }}</p>
+    </div>
+</div>
+}
+<section class="card">
+    <h2 class="card-title">{{ text.items }}</h2>
+    <ul class="lines">
+        @for (line of shown.lines; track line.index) {
+        <li class="line">
+            <span class="quantity">{{ line.quantity }}</span>
+            <span class="item">
+                <span class="strong">{{ line.name }}</span>
+                @if (line.options !== '') {
+                <span class="muted small">{{ line.options }}</span>
+                }
+            </span>
+            <span class="price">{{ line.price }}</span>
+        </li>
+        }
+    </ul>
+    <div class="sum"><span>{{ text.subtotal }}</span><span>{{ shown.subtotal }}</span></div>
+    <div class="sum"><span>{{ text.deliveryFee }}</span><span>{{ shown.deliveryFee }}</span></div>
+    <div class="sum total"><span>{{ text.total }}</span><span>{{ shown.total }}</span></div>
+    <p class="muted small">{{ shown.payment }}</p>
+    @if (shown.change !== '') {
+    <p class="muted small">{{ shown.change }}</p>
+    }
+</section>
+<section class="card">
+    <h2 class="card-title">{{ text.address }}</h2>
+    <p class="with-icon"><app-icon [name]="icons.Pin" />{{ shown.address }}</p>
+</section>
+<section class="card">
+    <h2 class="card-title">{{ text.times }}</h2>
+    <ul class="times">
+        @for (time of shown.times; track $index) {
+        <li class="sum"><span>{{ time.label }}</span><span>{{ time.time }}</span></li>
+        }
+    </ul>
+</section>

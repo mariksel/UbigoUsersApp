@@ -1,0 +1,76 @@
+<h1 class="title">{{ heading }}</h1>
+@switch (state()) { @case (states.Loading) {
+<p class="note" role="status">{{ text.loading }}</p>
+} @case (states.SignedOut) {
+<section class="empty">
+    <span class="empty-icon"><app-icon [name]="icons.Orders" /></span>
+    <h2 class="empty-title">{{ text.signedOut }}</h2>
+    <p class="note">{{ text.signedOutText }}</p>
+    <a appButton [routerLink]="signInLink">{{ text.signIn }}</a>
+</section>
+} @case (states.Ready) { @if (view().isEmpty) {
+<section class="empty">
+    <span class="empty-icon"><app-icon [name]="icons.Orders" /></span>
+    <h2 class="empty-title">{{ text.empty }}</h2>
+    <p class="note">{{ text.emptyText }}</p>
+    <a appButton [routerLink]="homeLink">{{ text.browse }}</a>
+</section>
+} @if (view().inProgress.length > 0) {
+<section class="group">
+    <h2 class="group-title">{{ text.inProgress }}</h2>
+    <ul class="list">
+        @for (row of view().inProgress; track row.id) {
+        <li>
+            <a class="row is-active" [routerLink]="row.link" [attr.aria-label]="row.label">
+                <span class="lead"><app-icon [name]="icons.Clock" /></span>
+                <span class="text">
+                    <span class="name">{{ row.restaurant }}</span>
+                    <span class="meta">{{ row.placed }}</span>
+                    <span class="meta">{{ row.summary }}</span>
+                    <app-badge class="status" [tone]="row.tone">{{ row.status }}</app-badge>
+                </span>
+                <app-icon class="chevron" [name]="icons.ChevronRight" />
+            </a>
+        </li>
+        }
+    </ul>
+</section>
+} @if (view().past.length > 0) {
+<section class="group">
+    <h2 class="group-title">{{ text.past }}</h2>
+    <ul class="list">
+        @for (row of view().past; track row.id) {
+        <li>
+            <a class="row" [routerLink]="row.link" [attr.aria-label]="row.label">
+                <span class="lead"><app-icon [name]="icons.Orders" /></span>
+                <span class="text">
+                    <span class="name">{{ row.restaurant }}</span>
+                    <span class="meta">{{ row.placed }}</span>
+                    <span class="meta">{{ row.summary }}</span>
+                    <app-badge class="status" [tone]="row.tone">{{ row.status }}</app-badge>
+                </span>
+                <app-icon class="chevron" [name]="icons.ChevronRight" />
+            </a>
+        </li>
+        }
+    </ul>
+</section>
+} @if (view().hasMore) {
+<button
+    appButton
+    class="more"
+    type="button"
+    [variant]="secondary"
+    [disabled]="isLoadingMore()"
+    (click)="showMore()"
+>
+    {{ text.more }}
+</button>
+} } @default {
+<section class="empty">
+    <p class="note" role="alert">{{ text.failed }}</p>
+    <button appButton type="button" [variant]="secondary" (click)="reload()">
+        {{ text.retry }}
+    </button>
+</section>
+} }

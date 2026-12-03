@@ -16,6 +16,13 @@ the clock's speed.
   ([FND-46](../decisions/project-foundation.md#fnd-46--the-demo-decline-control-arms-the-next-order)),
   and the advance control moves an order to its next status
   ([FND-47](../decisions/project-foundation.md#fnd-47--the-demo-advance-control-moves-to-the-next-status)).
+  The preview controls that put the fakes into states the read-only key screens can show (sign
+  in as the demo customer, place the sample order, fill and empty the cart) come with those
+  screens
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  [I02-E06-005](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-005-demo-preview-controls.md))
+  and are Implemented; the sample order keeps the opening-hours rule
+  ([FND-51](../decisions/project-foundation.md#fnd-51--the-demo-sample-order-keeps-the-opening-hours-rule)).
   Built in the foundations initiative (I02)
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
   [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
@@ -50,6 +57,15 @@ Serves [demo and fake backend](../requirements.md#demo-and-fake-backend).
 - The fakes' progress runs on a simulated clock
   ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)); its speed is
   a control here, as the module list says.
+- The preview controls
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
+  sign in as the demo customer, +355 69 000 0001, with no SMS code; place the mockups' sample
+  order; keep the mockups' sample cart on the device; empty the cart. The sample order is 2×
+  Pepperoni pizza (Medium, Extra mozzarella) and a Caesar salad from Pizzeria Vesa, 3,400 ALL, to
+  the demo Home address, paid in cash. It goes through the normal rules, so it is refused with
+  `restaurant.closed` while Pizzeria Vesa is closed; the clock-speed control is the way to reach
+  opening time
+  ([FND-51](../decisions/project-foundation.md#fnd-51--the-demo-sample-order-keeps-the-opening-hours-rule)).
 - **Approved (FND-44):**
   - The controls exist only while the fakes are bound: a build against the real backend has no Demo
     module ([layers](../architecture/layers.md#composition-root)).
@@ -61,7 +77,7 @@ Serves [demo and fake backend](../requirements.md#demo-and-fake-backend).
   - Reset asks for confirmation, restores the sample data of every fake, and also clears the device
     data ([persistence](../data/persistence.md)), so the app starts as on first launch.
   - The controls are reached from the profile and from a small "Demo" badge in the shell
-    ([UI](../ui/README.md#demo-controls)). The profile, a placeholder until I03, already links
+    ([UI](../ui/README.md#demo-controls)). The profile's read-only screen, built in I02, links
     to `/demo`.
 - **Proposed (builder's call):**
   - The "decline the next order" request is kept in memory only: a reset, or closing and
@@ -79,6 +95,14 @@ Serves [demo and fake backend](../requirements.md#demo-and-fake-backend).
     to the shell, or leave it without a map is open at the I02 stage gate.
   - After a reset, the page goes to Home and loads the app again (`AppReload`), so nothing the
     app held in memory, such as the session or the cart, outlives the reset.
+  - The sample order is placed for whoever is signed in; only when nobody is does the page sign
+    the demo customer in first.
+  - Signing in as the demo customer and placing the sample order use fake-only calls,
+    `FakeAuthApi.signInWithoutCode` and `FakeOrdersApi.placeOrderWithoutFailure`, so neither
+    sends an SMS or uses up the "fail the next call" switch.
+  - The cart controls reach the cart kept on the device through `DemoCartHooks`, an abstract
+    class in `src/infrastructure/demo/` that the composition root binds with `CartDemoHooks`
+    (`src/composition/fakes/`), so Demo needs no Demo ──> Cart edge.
 
 ## Dependencies
 
@@ -106,12 +130,16 @@ abstract class DemoControls {
     setClockSpeed(speed: ClockSpeed): Promise<void>;
     ordersInProgress(): Promise<readonly IOrderSnapshot[]>;
     advanceOrder(orderId: OrderId): Promise<DemoOutcome>;
+    placeSampleOrder(): Promise<DemoOutcome>; // session.ended when nobody is signed in
     cancelAsSupport(orderId: OrderId): Promise<DemoOutcome>;
     declineNextOrder(): Promise<DemoOutcome>;
     moveDriverOn(orderId: OrderId): Promise<DemoOutcome>;
     sendSupportReplyNow(): Promise<DemoOutcome>;
     lastSmsCode(): SignInCode | undefined;
+    signInAsDemoCustomer(): Promise<DemoOutcome>;
     endSession(): Promise<DemoOutcome>;
+    fillSampleCart(): Promise<DemoOutcome>;
+    emptyCart(): Promise<DemoOutcome>;
     failNextCall(): void;
     isNextCallFailing(): boolean;
 }
@@ -123,7 +151,9 @@ abstract class DemoControls {
 | Path | Purpose | Status |
 |---|---|---|
 | `src/application-core/demo/` | The `DemoControls` port and `DemoOutcome` | Implemented |
-| `src/application/demo/` | `DemoService`: each control's use case | Implemented |
-| `src/infrastructure/demo/` | `FakeDemoControls`, and the demo hooks on the Orders, Tracking, Support and Account fakes | Implemented |
+| `src/application/demo/` | `DemoService`: each control's use case, including signing the demo customer in before the sample order when nobody is | Implemented |
+| `src/infrastructure/demo/` | `FakeDemoControls`, the demo hooks on the Orders, Tracking, Support and Account fakes, and `DemoCartHooks` for the cart on the device | Implemented |
+| `src/composition/fakes/cart-demo-hooks.ts` | `CartDemoHooks`, which binds `DemoCartHooks` to the cart store | Implemented |
 | `src/ui/demo/` | The demo controls page at `/demo`, and the component gallery at `/demo/components` | Implemented |
+| `src/ui/system/text/demo-text.ts` | The demo page's words, one of the text catalogue's per-module files ([UI](../ui/README.md#accessibility-and-text)) | Implemented |
 | `src/ui/shell/demo-badge/` | The shell's "Demo" badge | Implemented |

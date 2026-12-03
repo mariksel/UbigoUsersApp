@@ -1,3 +1,4 @@
+import { AccountFailure } from '../../application-core/account/account-failure';
 import type { DemoControls } from '../../application-core/demo/demo-controls';
 import type { DemoOutcome } from '../../application-core/demo/demo-outcome';
 import type { IOrderSnapshot } from '../../application-core/orders/order-snapshot';
@@ -43,6 +44,22 @@ export class DemoService {
         return this.controls.advanceOrder(orderId);
     }
 
+    /**
+     * Places the mockups' sample order, which then progresses on the simulated clock. With no
+     * session, it signs the demo customer in first, then places it.
+     */
+    async placeSampleOrder(): Promise<DemoOutcome> {
+        const placed = await this.controls.placeSampleOrder();
+        if (placed.isOk || placed.code !== AccountFailure.SessionEnded) {
+            return placed;
+        }
+        const signedIn = await this.controls.signInAsDemoCustomer();
+        if (!signedIn.isOk) {
+            return signedIn;
+        }
+        return this.controls.placeSampleOrder();
+    }
+
     /** Cancels an accepted order as support would. */
     cancelAsSupport(orderId: OrderId): Promise<DemoOutcome> {
         return this.controls.cancelAsSupport(orderId);
@@ -68,9 +85,24 @@ export class DemoService {
         return this.controls.lastSmsCode();
     }
 
+    /** Signs the demo customer in, with no SMS code. */
+    signInAsDemoCustomer(): Promise<DemoOutcome> {
+        return this.controls.signInAsDemoCustomer();
+    }
+
     /** Signs the customer out as an expired session would. */
     endSession(): Promise<DemoOutcome> {
         return this.controls.endSession();
+    }
+
+    /** Keeps the mockups' sample cart on the device. */
+    fillSampleCart(): Promise<DemoOutcome> {
+        return this.controls.fillSampleCart();
+    }
+
+    /** Empties the cart kept on the device. */
+    emptyCart(): Promise<DemoOutcome> {
+        return this.controls.emptyCart();
     }
 
     /** Makes the next backend call fail. */

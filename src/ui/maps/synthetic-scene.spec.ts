@@ -52,6 +52,12 @@ describe('the synthetic scene', () => {
         expect(y + height).toBeGreaterThan(97.5 + 80);
     });
 
+    it('draws the map around the view, to fill an element three times as wide or as tall', () => {
+        const scene = sceneOf(MAP, NOTHING);
+
+        expect(scene.drawnArea).toEqual({ x: -660, y: -585, width: 1320, height: 1170 });
+    });
+
     it('draws the plots in view, parks apart, and leaves out those far away', () => {
         const scene = sceneOf(MAP, NOTHING);
 

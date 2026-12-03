@@ -1,0 +1,101 @@
+<header class="topbar">
+    <a
+        appIconButton
+        [look]="muted"
+        [label]="text.backToRestaurant"
+        [routerLink]="view()?.restaurantLink ?? homeLink"
+    >
+        <app-icon [name]="back" [size]="small" />
+    </a>
+    <div class="title">
+        <h1 class="heading">{{ text.title }}</h1>
+        @if (view(); as cart) {
+        <p class="subtitle">{{ cart.restaurantName }}</p>
+        }
+    </div>
+</header>
+
+@if (isLoading()) {
+<p class="status" role="status">{{ text.loading }}</p>
+} @else if (view(); as cart) {
+<div class="cols">
+    <div class="col">
+        <section class="section lines" [attr.aria-label]="text.lines">
+            @for (line of cart.lines; track line.key) {
+            <div class="cart-line">
+                <div class="thumb" aria-hidden="true"></div>
+                <div class="text">
+                    <span class="strong">{{ line.name }}</span>
+                    @if (line.options !== '') {
+                    <span class="muted caption">{{ line.options }}</span>
+                    }
+                    <div class="bottom">
+                        <span class="strong">{{ line.price }}</span>
+                        <app-quantity-stepper
+                            [value]="line.quantity"
+                            [canRemoveAtMin]="true"
+                            [isSmall]="true"
+                        />
+                    </div>
+                </div>
+            </div>
+            }
+            <a
+                class="add-more"
+                appButton
+                [variant]="textButton"
+                [routerLink]="cart.restaurantLink"
+            >
+                <app-icon [name]="plus" [size]="small" />{{ text.addMore }}
+            </a>
+        </section>
+        <section class="section note">
+            <app-text-field
+                [label]="text.noteLabel"
+                [value]="cart.note"
+                [placeholder]="text.notePlaceholder"
+                [help]="text.noteHelp"
+                [isMultiline]="true"
+            />
+        </section>
+    </div>
+    <div class="col side">
+        <section class="section">
+            <div class="card">
+                <h2 class="card-title">{{ text.summary }}</h2>
+                <div class="summary-row">
+                    <span class="muted">{{ cart.itemsLabel }}</span
+                    ><span>{{ cart.subtotal }}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="muted">{{ text.deliveryFee }}</span><span>{{ cart.fee }}</span>
+                </div>
+                @if (cart.total; as total) {
+                <div class="summary-row total">
+                    <span>{{ text.total }}</span><span>{{ total }}</span>
+                </div>
+                }
+                <p class="muted caption cash">
+                    <app-icon [name]="cash" [size]="extraSmall" />{{ text.payInCash }}
+                </p>
+                <div class="only-tablet checkout">
+                    <button type="button" appButton [width]="split">
+                        <span>{{ text.goToCheckout }}</span><span>{{ cart.checkoutPrice }}</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+<div class="action-bar">
+    <button type="button" appButton [width]="split">
+        <span>{{ text.goToCheckout }}</span><span>{{ cart.checkoutPrice }}</span>
+    </button>
+</div>
+} @else {
+<section class="empty">
+    <h2 class="empty-title">{{ text.empty.title }}</h2>
+    <p class="muted">{{ text.empty.text }}</p>
+    <a appButton [routerLink]="homeLink">{{ text.empty.browse }}</a>
+</section>
+}

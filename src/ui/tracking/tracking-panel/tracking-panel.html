@@ -1,0 +1,55 @@
+@let shown = view();
+<div class="map-area">
+    @if (shown.map; as content) {
+    <app-map-view class="map" [content]="content" [label]="shown.mapLabel" />
+    } @else {
+    <div class="map is-empty"></div>
+    }
+    <div class="overlay">
+        <a appIconButton [look]="floating" [routerLink]="ordersLink" [label]="back">
+            <app-icon [name]="icons.Back" [size]="small" />
+        </a>
+        <span class="spacer"></span>
+        <a class="help-pill" [routerLink]="supportLink">
+            <app-icon [name]="icons.Chat" [size]="small" />{{ text.support }}
+        </a>
+    </div>
+</div>
+<section class="panel">
+    <div class="grab"></div>
+    <p class="caption">{{ shown.caption }}</p>
+    <h1 class="title">{{ shown.title }}</h1>
+    <p class="muted">{{ shown.subtitle }}</p>
+    <app-status-stepper class="stepper" [steps]="shown.steps" />
+    @if (shown.isCancelShown) {
+    <div class="block">
+        <button appButton type="button" [variant]="danger" [width]="block">
+            {{ text.cancel }}
+        </button>
+        <p class="cancel-note">{{ text.cancelNote }}</p>
+    </div>
+    } @if (shown.isNoticeShown) {
+    <div class="notice block">
+        <app-icon [name]="icons.Info" />
+        <p class="muted">{{ text.notice }}</p>
+    </div>
+    }
+    <div class="rows block">
+        <a class="row" [routerLink]="supportLink">
+            <span class="lead"><app-icon [name]="icons.Chat" [size]="small" /></span>
+            <span class="text">
+                <span class="strong">{{ text.chat }}</span>
+                <span class="small muted">{{ text.chatText }}</span>
+            </span>
+            <app-icon class="chevron" [name]="icons.ChevronRight" [size]="small" />
+        </a>
+        <button class="row" type="button">
+            <span class="lead"><app-icon [name]="icons.Orders" [size]="small" /></span>
+            <span class="text">
+                <span class="strong">{{ text.details }}</span>
+                <span class="small muted">{{ shown.details }}</span>
+            </span>
+            <app-icon class="chevron" [name]="icons.ChevronRight" [size]="small" />
+        </button>
+    </div>
+</section>

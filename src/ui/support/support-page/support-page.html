@@ -1,0 +1,69 @@
+<header class="topbar">
+    @if (conversationId() !== undefined) {
+    <a appIconButton [look]="muted" [label]="text.backToChats" [routerLink]="supportLink">
+        <app-icon [name]="icons.Back" [size]="small" />
+    </a>
+    }
+    <div class="heading">
+        <h1 class="title">{{ heading }}</h1>
+        @if (view().conversation; as conversation) {
+        <p class="subtitle">{{ conversation.title }}</p>
+        }
+    </div>
+</header>
+
+@switch (view().state) { @case (states.Loading) {
+<p class="note" role="status">{{ text.loading }}</p>
+} @case (states.SignedOut) {
+<app-sign-in-prompt class="prompt" [title]="text.signInTitle" [text]="text.signInText" />
+} @case (states.Failed) {
+<p class="note" role="alert">{{ text.couldNotLoad }}</p>
+} @case (states.NotFound) {
+<div class="note">
+    <p>{{ text.notFound }}</p>
+    <a class="link" [routerLink]="supportLink">{{ text.backToChats }}</a>
+</div>
+} @case (states.List) {
+<h2 class="visually-hidden">{{ text.conversations }}</h2>
+<ul class="list">
+    @for (row of view().rows; track row.id) {
+    <li>
+        <a class="row" [routerLink]="row.link">
+            <span class="lead"><app-icon [name]="row.icon" [size]="small" /></span>
+            <span class="lines">
+                <span class="top">
+                    <span class="strong">{{ row.title }}</span>
+                    <span class="when">{{ row.when }}</span>
+                </span>
+                <span class="muted preview">{{ row.preview }}</span>
+            </span>
+            <app-icon class="chevron" [name]="icons.ChevronRight" [size]="small" />
+        </a>
+    </li>
+    }
+</ul>
+} @case (states.Conversation) {
+<div class="chat">
+    @if (view().conversation; as conversation) {
+    <div class="messages">
+        @for (message of conversation.messages; track $index) {
+        <app-chat-bubble [message]="message" />
+        } @if (conversation.isEmpty) {
+        <p class="muted empty">{{ text.empty }}</p>
+        }
+    </div>
+    }
+    <div class="composer">
+        <input
+            class="composer-field"
+            type="text"
+            [attr.aria-label]="text.composerLabel"
+            [placeholder]="text.composerPlaceholder"
+            disabled
+        />
+        <button appIconButton type="button" [label]="text.send" disabled>
+            <app-icon [name]="icons.Send" [size]="small" />
+        </button>
+    </div>
+</div>
+} }

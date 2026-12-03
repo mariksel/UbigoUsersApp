@@ -8,7 +8,10 @@ ratings, menus, items, options and add-ons.
 - **Design version:** `D0.2.0`.
 - **Status:** The port, its fake, the sample data and the rating tally are Implemented in I02
   ([I02-E04-007](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-007-restaurants-and-menus-fake.md));
-  the use cases and screens are Planned for I03. The steps are approved in
+  Home, search, the restaurant page and the item sheet are Implemented read-only in I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  [I02-E06-001](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-001-discovery-and-menu-screens.md));
+  the use cases, and the screens' actions, are Planned for I03. The steps are approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) steps 3
   and 4); the module's boundary is approved in the [module map](README.md). The port and its fake,
@@ -87,6 +90,23 @@ menu](../requirements.md#restaurant-and-menu).
   and `options.tooMany`. Discovery and search fail only with `network.unavailable`. They keep the
   names the code uses
   ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
+- Until the customer chooses a delivery address, Home, search and the restaurant page use the
+  device's location, named by the map (in the fake, central Tirana by Skanderbeg Square), and
+  Home's header shows that place
+  ([FND-52](../decisions/project-foundation.md#fnd-52--with-no-address-chosen-browse-at-the-devices-location)).
+  Restaurants may not use Addresses, so the shell resolves the place and gives it to these
+  screens ([UI](../ui/README.md#delivery-place)).
+- **Proposed (builder's call)**, the read-only screens of I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)),
+  where they differ from the approved mockups:
+  - Home's bell has no unread marker, since Home is Restaurants' and Restaurants may not use
+    Notifications. Moving the marker into the shell is the other choice at the I02 stage gate.
+  - Home on a tablet has no "Sign in" button and no "See all" link; the restaurant page has no
+    "Search the menu" field, and on a tablet no cart panel beside the menu.
+  - The rating's count is the exact number, such as "320 ratings", not "320+".
+  - Each dish shows the illustration of its illustration key, so dishes with the same key share
+    a picture; the mockups draw some dishes apart.
+  - The item sheet's add button is shown but does nothing until I03.
 
 ## Dependencies
 
@@ -132,4 +152,5 @@ abstract class RestaurantsApi {
 | `src/application/restaurants/` | Use cases: discover for an address, search, open a restaurant | Planned for I03 |
 | `src/infrastructure/restaurants/` | `FakeRestaurantsApi`, the delivery, opening and search rules, `FakeRatingTallies` and its persisted record | Implemented |
 | `src/infrastructure/restaurants/sample-data/` | The sample restaurants, menus and seeded ratings, one file each | Implemented |
-| `src/ui/restaurants/` | Home with discovery and categories, search, the restaurant page and the item sheet; placeholders until I03 | Planned for I03 |
+| `src/ui/restaurants/` | Read-only: Home with discovery and categories, search, the restaurant page and the item sheet, their view functions, the delivery place they take from the shell, and which illustration each category and dish shows (`food-art-keys.ts`) | Implemented read-only; actions Planned for I03 |
+| `src/ui/system/text/restaurants-text.ts` | The restaurants screens' words, one of the text catalogue's per-module files | Implemented |

@@ -24,6 +24,8 @@ export const IconName = {
     Pin: 'pin',
     Filters: 'filters',
     Send: 'send',
+    Phone: 'phone',
+    Cash: 'cash',
 } as const;
 
 /** One of the app's icons. */
@@ -77,6 +79,15 @@ export const ICON_SHAPES: Readonly<Record<IconName, IIconShape>> = {
         'M8 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0',
     ),
     [IconName.Send]: outline('M4 12 20 4l-6 16-3-7z'),
+    [IconName.Phone]: outline(
+        'M9 2.5h6a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z',
+        'M11 18.5h2',
+    ),
+    [IconName.Cash]: outline(
+        'M4.5 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z',
+        'M9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0',
+        'M6 9.5v5M18 9.5v5',
+    ),
 };
 
 /** How large an icon is drawn: 24 px, or 20 and 16 px where the mockups draw it smaller. */

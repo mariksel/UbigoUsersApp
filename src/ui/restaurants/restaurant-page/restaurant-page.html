@@ -1,0 +1,81 @@
+@switch (state()) { @case (states.Loaded) { @if (view(); as view) {
+<div class="hero">
+    <app-food-art [art]="view.art" />
+    <div class="actions">
+        <a appIconButton [look]="floating" [label]="text.back" [routerLink]="home">
+            <app-icon [name]="icons.Back" [size]="smallIcon" />
+        </a>
+    </div>
+</div>
+<header class="head">
+    <div>
+        <h1 class="name">{{ view.name }}</h1>
+        <p class="subtitle">{{ view.subtitle }}</p>
+        <p class="opening" [class.is-closed]="!view.isOpen">{{ view.opening }}</p>
+    </div>
+    <div class="facts">
+        <div class="fact">
+            <b class="rating"
+                ><app-icon [name]="icons.Star" [size]="tinyIcon" />{{ view.rating.value }}</b
+            >
+            <span>{{ view.rating.caption }}</span>
+        </div>
+        @if (view.time; as time) {
+        <div class="fact">
+            <b><app-icon [name]="icons.Clock" [size]="tinyIcon" />{{ time.value }}</b>
+            <span>{{ time.caption }}</span>
+        </div>
+        } @if (view.fee; as fee) {
+        <div class="fact">
+            <b><app-icon [name]="icons.Bike" [size]="tinyIcon" />{{ fee.value }}</b>
+            <span>{{ fee.caption }}</span>
+        </div>
+        } @else {
+        <p class="no-delivery">{{ text.noDelivery }}</p>
+        }
+    </div>
+</header>
+@if (!view.isOpen) {
+<p class="closed-note">{{ text.closedNote }}</p>
+}
+<nav class="tabs" [attr.aria-label]="text.menuCategories">
+    @for (section of view.sections; track section.id; let first = $first) {
+    <button type="button" class="tab" [class.is-active]="first" (click)="jumpTo(section.anchor)">
+        {{ section.name }}
+    </button>
+    }
+</nav>
+@for (section of view.sections; track section.id) {
+<section class="menu-section" [id]="section.anchor">
+    <h2 class="section-name">{{ section.name }}</h2>
+    <div class="menu-grid">
+        @for (dish of section.dishes; track dish.id) {
+        <div class="dish" [class.is-unavailable]="!dish.isAvailable">
+            <button
+                type="button"
+                class="open"
+                [attr.aria-label]="text.openItem(dish.row.name)"
+                (click)="open(dish)"
+            ></button>
+            <app-menu-item-row [item]="dish.row" (added)="open(dish)">
+                <app-food-art [art]="dish.art" [isCropped]="true" />
+            </app-menu-item-row>
+            @if (!dish.isAvailable) {
+            <span class="unavailable">{{ text.unavailable }}</span>
+            }
+        </div>
+        }
+    </div>
+</section>
+} @if (openItem(); as item) {
+<app-item-sheet [item]="item.item" [art]="item.art" (closed)="closeItem()" />
+} } } @case (states.NotFound) {
+<h1 class="message-title">{{ title }}</h1>
+<p class="message">{{ text.notFound }}</p>
+} @case (states.Failed) {
+<h1 class="message-title">{{ title }}</h1>
+<p class="message" role="alert">{{ text.failed }}</p>
+} @default {
+<h1 class="message-title">{{ title }}</h1>
+<p class="message" role="status">{{ text.loading }}</p>
+} }

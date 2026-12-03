@@ -1,0 +1,35 @@
+<header class="topbar">
+    <a appIconButton [look]="muted" [label]="text.backHome" [routerLink]="homeLink">
+        <app-icon [name]="back" [size]="small" />
+    </a>
+    <h1 class="title">{{ heading }}</h1>
+</header>
+
+@if (rows().length === 0) {
+<div class="empty">
+    <p class="strong">{{ text.empty }}</p>
+    <p class="muted">{{ text.emptyText }}</p>
+</div>
+} @else {
+<ul class="list">
+    @for (row of rows(); track row.id) {
+    <li>
+        <a class="row" [class.is-unread]="row.isUnread" [routerLink]="row.link">
+            <span class="lead"><app-icon [name]="row.icon" [size]="small" /></span>
+            <span class="lines">
+                <span class="top">
+                    <span class="row-title">{{ row.title }}</span>
+                    <span class="when">{{ row.when }}</span>
+                </span>
+                @if (row.text !== '') {
+                <span class="muted">{{ row.text }}</span>
+                }
+            </span>
+            @if (row.isUnread) {
+            <span class="dot"><span class="visually-hidden">{{ text.unread }}</span></span>
+            }
+        </a>
+    </li>
+    }
+</ul>
+}

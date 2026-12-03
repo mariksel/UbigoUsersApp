@@ -1,7 +1,7 @@
 @if (scene(); as scene) {
 <svg
     role="img"
-    preserveAspectRatio="xMidYMid slice"
+    preserveAspectRatio="xMidYMid meet"
     [attr.viewBox]="viewBoxAttribute(scene.viewBox)"
     [attr.aria-label]="label()"
     [attr.tabindex]="isPickable() ? 0 : null"
@@ -11,10 +11,10 @@
 >
     <rect
         class="land"
-        [attr.x]="scene.viewBox.x - bleed"
-        [attr.y]="scene.viewBox.y - bleed"
-        [attr.width]="scene.viewBox.width + 2 * bleed"
-        [attr.height]="scene.viewBox.height + 2 * bleed"
+        [attr.x]="scene.drawnArea.x - bleed"
+        [attr.y]="scene.drawnArea.y - bleed"
+        [attr.width]="scene.drawnArea.width + 2 * bleed"
+        [attr.height]="scene.drawnArea.height + 2 * bleed"
     />
     @for (plot of scene.plots; track plot.id) {
     <rect

@@ -16,8 +16,14 @@ const PADDING = 90;
 /** The smallest part of the map in view, a phone's map in the mockups. */
 const MIN_WIDTH = 390;
 const MIN_HEIGHT = 440;
-/** How far outside the view plots and streets are still drawn. */
+/** How far outside the drawn area plots and streets are still drawn. */
 const MARGIN = 40;
+/**
+ * The most an element showing the map is wider than tall, or taller than wide. The view is shown
+ * whole in its element, so the map is drawn far enough around it to fill an element of any shape
+ * up to this.
+ */
+const MAX_ASPECT = 3;
 /** The width of the land between two halves of a block. */
 const DIVIDER = 3;
 /** Where a main road's name sits: off its line, and in from the view's edge. */
@@ -60,7 +66,13 @@ export interface ISceneLabel {
  * side streets, main roads and roundabouts, the main roads' names, the route, and the markers.
  */
 export interface ISyntheticScene {
+    /** What must show: everything on the map, with padding. The element shows it whole. */
     readonly viewBox: IViewBox;
+    /**
+     * The part of the map drawn: the view and more around it, which shows where the element's
+     * shape differs from the view's.
+     */
+    readonly drawnArea: IViewBox;
     readonly plots: readonly IScenePlot[];
     readonly dividers: readonly ISceneRect[];
     /** SVG path data, one for each river. */
@@ -105,6 +117,18 @@ function viewBoxAround(points: readonly IDrawingPoint[]): IViewBox {
     return {
         x: rounded((left + right - width) / 2),
         y: rounded((top + bottom - height) / 2),
+        width: rounded(width),
+        height: rounded(height),
+    };
+}
+
+/** The view, made wide and tall enough to fill an element of any shape it is shown in. */
+function drawnAround(view: IViewBox): IViewBox {
+    const width = Math.max(view.width, view.height * MAX_ASPECT);
+    const height = Math.max(view.height, view.width * MAX_ASPECT);
+    return {
+        x: rounded(view.x - (width - view.width) / 2),
+        y: rounded(view.y - (height - view.height) / 2),
         width: rounded(width),
         height: rounded(height),
     };
@@ -252,10 +276,11 @@ export function sceneOf(map: StreetMap, content: IMapContent): ISyntheticScene {
     const focus = shown.length === 0 ? [content.focus] : shown;
     const drawn = focus.map((position) => toDrawing(projection, position));
     const viewBox = viewBoxAround(drawn);
+    const drawnArea = drawnAround(viewBox);
     const plots = map.plots
         .toArray()
         .map((plot, index) => plotRect(projection, plot, index))
-        .filter((plot) => isOverlapping(plot, viewBox));
+        .filter((plot) => isOverlapping(plot, drawnArea));
     const waters = map.waters.toArray().map((water) => ({
         name: water.name,
         course: water.course.toArray().map((point) => toDrawing(projection, point)),
@@ -270,11 +295,12 @@ export function sceneOf(map: StreetMap, content: IMapContent): ISyntheticScene {
     const { travelled, remaining } = routePaths(projection, content);
     return {
         viewBox,
+        drawnArea,
         plots,
         dividers: plots.flatMap(dividersOf),
         waters: waters.map((water) => pathThrough(water.course)),
-        streets: streetsPath(projection, map.streets, StreetKind.Side, viewBox),
-        mainRoads: streetsPath(projection, map.streets, StreetKind.Main, viewBox),
+        streets: streetsPath(projection, map.streets, StreetKind.Side, drawnArea),
+        mainRoads: streetsPath(projection, map.streets, StreetKind.Main, drawnArea),
         roundabouts: map.roundabouts.toArray().map((point) => toDrawing(projection, point)),
         labels,
         travelledRoute: travelled,

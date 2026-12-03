@@ -35,9 +35,10 @@ export function fromDrawing(projection: LocalProjection, point: IDrawingPoint): 
 }
 
 /**
- * The point of the drawing under a point of the screen, for a view box filling an element of a
- * size as SVG's `xMidYMid slice` does: scaled to cover the element, centred, the rest cut off.
- * The screen point is in CSS pixels from the element's top-left corner.
+ * The point of the drawing under a point of the screen, for a view box shown in an element of a
+ * size as SVG's `xMidYMid meet` does: scaled to fit the element whole, centred, with more of the
+ * drawing around it where the shapes differ. The screen point is in CSS pixels from the element's
+ * top-left corner.
  */
 export function drawingPointAt(
     viewBox: IViewBox,
@@ -45,7 +46,7 @@ export function drawingPointAt(
     elementHeight: number,
     screen: IDrawingPoint,
 ): IDrawingPoint {
-    const scale = Math.max(elementWidth / viewBox.width, elementHeight / viewBox.height);
+    const scale = Math.min(elementWidth / viewBox.width, elementHeight / viewBox.height);
     const left = (elementWidth - viewBox.width * scale) / 2;
     const top = (elementHeight - viewBox.height * scale) / 2;
     return {
@@ -61,7 +62,7 @@ export function screenPointOf(
     elementHeight: number,
     point: IDrawingPoint,
 ): IDrawingPoint {
-    const scale = Math.max(elementWidth / viewBox.width, elementHeight / viewBox.height);
+    const scale = Math.min(elementWidth / viewBox.width, elementHeight / viewBox.height);
     const left = (elementWidth - viewBox.width * scale) / 2;
     const top = (elementHeight - viewBox.height * scale) / 2;
     return {

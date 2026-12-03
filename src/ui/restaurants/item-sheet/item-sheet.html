@@ -1,0 +1,15 @@
+<app-sheet [heading]="view().name" (closed)="closed.emit()">
+    <div class="media" sheetMedia><app-food-art [art]="art()" /></div>
+    <p class="description">{{ view().description }}</p>
+    <p class="base-price">{{ view().basePrice }}</p>
+    @if (!view().isAvailable) {
+    <p class="unavailable">{{ text.unavailable }}</p>
+    } @for (group of view().groups; track group.id) {
+    <app-option-selector class="group" [group]="group" (toggled)="toggle($event)" />
+    }
+    <app-quantity-stepper sheetFooter [value]="1" [max]="1" />
+    <button sheetFooter appButton type="button" class="add" [width]="split" [disabled]="true">
+        <span>{{ text.addToCart }}</span>
+        <span>{{ view().price }}</span>
+    </button>
+</app-sheet>

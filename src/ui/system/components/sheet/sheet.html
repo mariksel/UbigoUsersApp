@@ -11,6 +11,7 @@
         <app-icon [name]="closeIcon" />
     </button>
     <div class="body">
+        <ng-content select="[sheetMedia]" />
         <h2 class="heading">{{ heading() }}</h2>
         <ng-content />
     </div>

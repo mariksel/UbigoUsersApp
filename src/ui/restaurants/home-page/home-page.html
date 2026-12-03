@@ -1,0 +1,83 @@
+<h1 class="visually-hidden">{{ title }}</h1>
+<header class="head">
+    <app-logo class="logo" />
+    <a class="address" [routerLink]="links.addressPicker" [attr.aria-label]="header().label">
+        <span class="pin" aria-hidden="true"
+            ><app-icon [name]="icons.Pin" [size]="smallIcon"
+        /></span>
+        <span class="lines" aria-hidden="true">
+            <span class="label">{{ text.deliverTo }}</span>
+            <span class="value">{{ header().line }}</span>
+        </span>
+        <app-icon [name]="icons.ChevronDown" [size]="smallIcon" />
+    </a>
+    <a class="search" [routerLink]="links.search">
+        <app-icon [name]="icons.Search" [size]="smallIcon" />
+        <span>{{ searchText }}</span>
+    </a>
+    <a
+        class="bell"
+        appIconButton
+        [look]="muted"
+        [label]="text.notifications"
+        [routerLink]="links.notifications"
+    >
+        <app-icon [name]="icons.Bell" [size]="smallIcon" />
+    </a>
+</header>
+
+@if (place() === null) {
+<section class="notice">
+    <p>{{ text.setAddress }}</p>
+    <a appButton [routerLink]="links.addressPicker">{{ text.changeAddressAction }}</a>
+</section>
+} @else if (hasFailed()) {
+<section class="notice" role="alert">
+    <p>{{ text.failed }}</p>
+    <button appButton type="button" [variant]="outline" (click)="retry()">{{ text.retry }}</button>
+</section>
+} @else if (view(); as view) {
+<nav class="categories" [attr.aria-label]="text.categories">
+    @for (tile of view.categories; track tile.label) {
+    <app-category-tile
+        [label]="tile.label"
+        [isSelected]="tile.isSelected"
+        (chosen)="chooseCategory(tile.category)"
+    >
+        <app-food-art [art]="tile.art" [isCropped]="true" />
+    </app-category-tile>
+    }
+</nav>
+
+@if (view.isEmpty) {
+<section class="notice">
+    <p>{{ text.noneDeliver }}</p>
+    <a appButton [routerLink]="links.addressPicker">{{ text.changeAddressAction }}</a>
+</section>
+} @else {
+<section class="section">
+    <h2 class="heading">{{ text.quickHeading }}</h2>
+    <div class="row">
+        @for (listing of view.quick; track listing.id) {
+        <app-restaurant-card [restaurant]="listing.card" [isCompact]="true">
+            <app-food-art [art]="listing.art" />
+        </app-restaurant-card>
+        }
+    </div>
+</section>
+<section class="section">
+    <div class="section-head">
+        <h2 class="heading">{{ text.allHeading }}</h2>
+        <span class="count">{{ view.count }}</span>
+    </div>
+    <div class="grid">
+        @for (listing of view.all; track listing.id) {
+        <app-restaurant-card [restaurant]="listing.card">
+            <app-food-art [art]="listing.art" />
+        </app-restaurant-card>
+        }
+    </div>
+</section>
+} } @else {
+<p class="loading" role="status">{{ text.loading }}</p>
+}

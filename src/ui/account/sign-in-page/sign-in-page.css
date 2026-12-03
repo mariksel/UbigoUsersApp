@@ -1,0 +1,93 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+.panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    background: var(--color-surface);
+}
+
+.body {
+    position: relative;
+    flex: 1;
+    padding: var(--space-6) var(--space-4) var(--space-4);
+}
+
+.close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+}
+
+.pin-dot {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.title {
+    margin-top: var(--space-4);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--font-line-height-xl);
+}
+
+.intro {
+    margin: var(--space-1) var(--space-0) var(--space-6);
+    color: var(--color-text-muted);
+}
+
+.link {
+    color: var(--color-text-link);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+}
+
+.resend {
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+}
+
+.footer {
+    position: sticky;
+    bottom: 0;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+/* From 600 px the steps sit in a narrow raised panel, as the mockups' sign-in dialog. */
+@media (min-width: 600px) {
+    :host {
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-8) var(--space-4);
+        background: var(--color-surface-muted);
+    }
+
+    .panel {
+        flex: none;
+        width: 100%;
+        max-width: 460px;
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-3);
+        overflow: hidden;
+    }
+
+    .body {
+        padding: var(--space-8) var(--space-6) var(--space-4);
+    }
+
+    .footer {
+        position: static;
+        padding: var(--space-4) var(--space-6) var(--space-4);
+    }
+}

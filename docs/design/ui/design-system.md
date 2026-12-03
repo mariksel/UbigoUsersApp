@@ -13,7 +13,10 @@ screens exist and how users move between them is owned by the [UI page](README.m
   Everything else on this page was the builder's call and is **Approved (FND-44)** with the
   mockups ([FND-36], [FND-44]); the person who delivers is the "driver" ([FND-41]). The tokens,
   Poppins and the core components are Implemented in I02-E03, in `src/ui/styles.css` and
-  `src/ui/system/components/`. Details first settled in the I02 code are marked **Proposed
+  `src/ui/system/components/`. The read-only key screens
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  I02-E06) added the food illustrations, the switch, the shared flow-page styles, the sheet's
+  media slot and two icons. Details first settled in the I02 code are marked **Proposed
   (builder's call)**, pending the I02 stage gate
   ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 - **Mockups:** [mockups/README.md](mockups/README.md), with a
@@ -232,6 +235,14 @@ distinguish tablet from phone. Portrait tablets use the same layout with a narro
 - **Approved (FND-44):** restaurant and dish images are 16:9 on cards
   and 1:1 on menu rows. Until real photos exist, flat illustrations on a soft tinted background
   stand in. Where real photos come from is Undecided.
+- **Proposed (builder's call):** the illustrations are SVG files in `public/illustrations/`, one
+  per key, such as `pizza.svg`: 13 taken from the mockups and 6 drawn for the app in the same
+  style. `<app-food-art>`, in `src/ui/system/components/food-art/`, shows one by its key, filling
+  its box and cropping the sides in a square box; it is decorative, since the card or row that
+  holds it names the food. Which key each category and dish uses is Restaurants'
+  ([Restaurants](../modules/restaurants.md#key-business-rules)).
+- **Proposed (builder's call):** the read-only screens added two icons in the same style: Phone,
+  for sign-in, and Cash, for paying in cash.
 
 ## Core components
 
@@ -250,6 +261,21 @@ shell.
 autofill, drawn as six boxes, one digit each, so a pasted or autofilled code fills every box at
 once.
 
+**Proposed (builder's call)**, added for the read-only key screens of I02
+([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
+
+- **Switch.** An on-off switch, `button[appSwitch]` in `src/ui/system/components/switch/`: a
+  native button with the switch role, a 52 × 32 px track with a 48 px hit area, green when on.
+  The profile's notification settings use it; no mockup draws one.
+- **Flow-page styles.** `src/ui/system/components/flow-page.css` holds what the flow screens
+  opened over a section share, such as the cart and checkout: the top bar with back and a title,
+  two columns from 600 px, cards, summary rows, list rows, notices, and the action bar fixed at
+  the bottom on a phone.
+- **Sheet media.** The bottom sheet has a `[sheetMedia]` slot above its heading, where the item
+  sheet puts the dish's illustration.
+- **Stepper at 1 in the cart.** The quantity stepper shows a trash icon in place of the minus
+  when a tap there removes the line; the cart mockup draws a minus.
+
 | Component | What it is | Notes |
 | --- | --- | --- |
 | Button | Primary (green), secondary (green tint), outline, danger outline, text, icon button | 48 px tall; disabled uses `--color-surface-sunken`; a price can sit at the right end |
@@ -264,7 +290,7 @@ once.
 | Option selector | Option groups with radio (choose one) or checkbox (choose up to n) rows and the extra price | "Required" or "Optional" badge per group |
 | Quantity stepper | Minus, value, plus in a pill | Minus disabled at 1 in the options sheet; at 1 in the cart it removes the line |
 | Cart bar | Fixed green bar: item count, "View cart", subtotal | Phone only; tablet shows the order panel instead |
-| Bottom sheet | Sheet from the bottom with a handle, scrolling body and fixed footer | Centred dialog at tablet width |
+| Bottom sheet | Sheet from the bottom with a handle, scrolling body and fixed footer | Centred dialog at tablet width; a media slot above the heading |
 | Order-status stepper | Segmented progress bar and a vertical list of steps | Done green with a check, current orange with a halo, upcoming grey ([FND-15]) |
 | Chat bubble | Customer messages right in green; support messages left in grey; system pills centred | Support chat only ([FND-17]) |
 | Notification banner | Card at the top with the app icon, source, time, title and text | Stands in for push notifications ([FND-27]); top right on tablet |

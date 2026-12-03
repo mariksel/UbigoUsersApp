@@ -1,0 +1,21 @@
+:host {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* A 4:3 picture as wide as the square box is tall, centred, so its sides are cropped. */
+:host(.is-cropped) img {
+    position: absolute;
+    left: 50%;
+    width: 133.34%;
+    transform: translateX(-50%);
+}

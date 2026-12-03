@@ -7,6 +7,13 @@ import { of } from 'rxjs';
 import type { Observable } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 
+import { OrdersApi } from '../../../application-core/orders/orders-api';
+import { ACCOUNT_SCREEN_PROVIDERS } from '../../account/account.testing';
+import { ADDRESS_PICKER_PROVIDERS } from '../../addresses/addresses.testing';
+import { CART_SCREEN_PROVIDERS } from '../../cart/cart.testing';
+import { ORDER_SCREEN_PROVIDERS } from '../../orders/orders-api.testing';
+import type { StubOrdersApi } from '../../orders/orders-api.testing';
+import { RESTAURANT_SCREEN_PROVIDERS } from '../../restaurants/restaurants.testing';
 import { BannerTone } from '../../system/components/notification-banner/banner';
 import { ROUTES } from '../routes';
 import { ShellSlots } from '../shell-slots';
@@ -41,6 +48,11 @@ async function render(isTablet: boolean, url = '/'): Promise<ComponentFixture<Ap
         providers: [
             provideRouter(ROUTES),
             { provide: BreakpointObserver, useValue: new FixedWidth(isTablet) },
+            ...ORDER_SCREEN_PROVIDERS,
+            ...RESTAURANT_SCREEN_PROVIDERS,
+            ...ADDRESS_PICKER_PROVIDERS,
+            ...CART_SCREEN_PROVIDERS,
+            ...ACCOUNT_SCREEN_PROVIDERS,
         ],
     });
     const fixture = TestBed.createComponent(App);
@@ -90,6 +102,14 @@ describe('the shell on a phone', () => {
         expect(element.querySelector('.bottom app-order-strip')?.textContent).toContain(
             'Preparing',
         );
+    });
+
+    it('starts following the orders for the strip as it opens', async () => {
+        await render(false);
+
+        const orders = TestBed.inject(OrdersApi) as StubOrdersApi;
+        expect(orders.watcherCount).toBe(1);
+        expect(orders.listCount).toBe(1);
     });
 
     it('shows no demo badge while the fakes are not bound', async () => {

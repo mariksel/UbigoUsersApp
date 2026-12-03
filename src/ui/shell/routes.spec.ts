@@ -7,6 +7,14 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { DemoControls } from '../../application-core/demo/demo-controls';
 import { ClockSpeed } from '../../application-core/system/time/clock-speed';
 import { DemoService } from '../../application/demo/demo-service';
+import { ACCOUNT_SCREEN_PROVIDERS } from '../account/account.testing';
+import { ADDRESS_PICKER_PROVIDERS } from '../addresses/addresses.testing';
+import { PROFILE_ADDRESSES_PROVIDERS } from '../addresses/profile-addresses/profile-addresses.testing';
+import { CART_SCREEN_PROVIDERS } from '../cart/cart.testing';
+import { NOTIFICATION_SCREEN_PROVIDERS } from '../notifications/notifications.testing';
+import { ORDER_SCREEN_PROVIDERS } from '../orders/orders-api.testing';
+import { RESTAURANT_SCREEN_PROVIDERS } from '../restaurants/restaurants.testing';
+import { SUPPORT_SCREEN_PROVIDERS } from '../support/support.testing';
 import { AppReload } from '../system/app-reload';
 import { ROUTES } from './routes';
 
@@ -22,6 +30,14 @@ const PROVIDERS = [
     provideRouter(ROUTES),
     { provide: DemoService, useValue: new DemoService(IDLE_CONTROLS) },
     { provide: AppReload, useValue: { reload: (): void => undefined } },
+    ...RESTAURANT_SCREEN_PROVIDERS,
+    ...ADDRESS_PICKER_PROVIDERS,
+    ...ACCOUNT_SCREEN_PROVIDERS,
+    ...PROFILE_ADDRESSES_PROVIDERS,
+    ...NOTIFICATION_SCREEN_PROVIDERS,
+    ...SUPPORT_SCREEN_PROVIDERS,
+    ...ORDER_SCREEN_PROVIDERS,
+    ...CART_SCREEN_PROVIDERS,
 ];
 
 async function headingAt(url: string): Promise<string | undefined> {
@@ -71,7 +87,7 @@ describe('the routes', () => {
         ['/restaurants/vesa', 'Restaurant'],
         ['/addresses/pick', 'Choose a delivery address'],
         ['/notifications', 'Notifications'],
-        ['/cart', 'Cart'],
+        ['/cart', 'Your cart'],
         ['/checkout', 'Checkout'],
         ['/sign-in', 'Sign in'],
         ['/orders', 'Orders'],

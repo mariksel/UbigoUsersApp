@@ -8,7 +8,10 @@ map, and the estimated arrival.
 - **Design version:** `D0.2.0`.
 - **Status:** The port and its fake with the simulated driver are Implemented in I02
   ([I02-E04-009](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-009-tracking-fake-with-driver-movement.md));
-  the use case and the tracking screen are Planned for I03. The step is approved in
+  the tracking screen, read-only, is Implemented in I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
+  [I02-E06-003](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-003-orders-and-tracking-screens.md));
+  the use case and the screen's actions are Planned for I03. The step is approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) step 7),
   with the live driver map on the synthetic map of
@@ -61,6 +64,17 @@ Serves [order tracking](../requirements.md#order-tracking).
     an order passes Orders' `order.notFound` and Account's `session.ended` through. They keep the
     names the code uses
     ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
+- **Proposed (builder's call)**, the read-only tracking screen of I02
+  ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
+  - The screen is Tracking's tracking panel, which Orders' order page shows for an order in
+    progress through `OrderParts`, bound by the route
+    ([UI](../ui/README.md#parts-from-other-modules)), since Orders may not use Tracking.
+  - Until the order is delivered, the Delivered step shows "Expected around" with the arrival
+    time, also while the order waits for the restaurant, a detail the mockups do not draw.
+  - Not built yet, where the mockups or this page show it: the smooth movement between
+    positions, so the driver jumps about every 2 seconds; the dotted route already travelled;
+    and Demo's "Next step" button ([UI](../ui/README.md#demo-controls)). The cancel button is
+    shown but does nothing until I03.
 
 ## Dependencies
 
@@ -97,4 +111,4 @@ abstract class TrackingApi {
 | `src/application-core/tracking/` | The `TrackingApi` port and its failure code | Implemented |
 | `src/application/tracking/` | Use case: watch an order | Planned for I03 |
 | `src/infrastructure/tracking/` | `FakeTrackingApi`, the driver's route and movement rules, and `MapRidePlanner`, which serves the Orders fake's `RidePlanner` | Implemented |
-| `src/ui/tracking/` | The tracking screen: status steps, the map, the arrival estimate, cancel and help. The screen sits under `src/ui/orders/order-page/` until I03 | Planned for I03 |
+| `src/ui/tracking/` | The tracking panel, `tracking-panel/`: status steps, the map with the driver, the arrival estimate, cancel and help; the order page under `src/ui/orders/order-page/` loads it through `OrderParts` | Implemented read-only; actions Planned for I03 |

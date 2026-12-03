@@ -141,11 +141,7 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
         if (failure !== undefined) {
             return failure;
         }
-        const customerId = await this.signedInCustomer();
-        if (customerId === undefined) {
-            return fail(AccountFailure.SessionEnded);
-        }
-        return this.serially(() => this.place(customerId, request));
+        return this.placeOrderWithoutFailure(request);
     }
 
     async cancelOrder(orderId: OrderId): Promise<Result<IOrderSnapshot, CancelOrderFailure>> {
@@ -242,6 +238,21 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
      */
     advanceOrder(orderId: OrderId): Promise<Result<IOrderSnapshot, AdvanceOrderFailure>> {
         return this.changeTimeline(orderId, advanceTimeline);
+    }
+
+    /**
+     * Demo's "place a sample order": places an order for the signed-in customer as `placeOrder`
+     * does, but without asking the "fail the next call" switch, so the control never uses up a
+     * failure meant for the screens. An armed "decline the next order" applies to it (FND-46).
+     */
+    async placeOrderWithoutFailure(
+        request: IPlaceOrderRequest,
+    ): Promise<Result<IOrderSnapshot, PlaceOrderFailure>> {
+        const customerId = await this.signedInCustomer();
+        if (customerId === undefined) {
+            return fail(AccountFailure.SessionEnded);
+        }
+        return this.serially(() => this.place(customerId, request));
     }
 
     /** Demo's "cancel as support": cancels an accepted order, "Cancelled by support". */

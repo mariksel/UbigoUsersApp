@@ -25,7 +25,9 @@ import { MapViewKind } from './map-view';
     selector: 'app-map-view',
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: '<ng-container #view />',
-    styles: ':host { display: block; } :host > * { height: 100%; }',
+    // A one-cell grid, so the map view it creates fills it: the view is created at run time, so it
+    // has none of this component's style scoping, and a `:host > *` rule would not reach it.
+    styles: ':host { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }',
 })
 export class MapViewHost {
     private readonly kind = inject(MapViewKind);

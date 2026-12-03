@@ -1,3 +1,53 @@
-<app-placeholder-page [heading]="heading">
+<header class="topbar">
+    <h1 class="title">{{ heading }}</h1>
+</header>
+
+<div class="content">
+    @if (view().state === states.Loading) {
+    <p class="note" role="status">{{ text.loading }}</p>
+    } @else if (view().state === states.SignedOut) {
+    <app-sign-in-prompt />
+    } @else if (view().state === states.Failed) {
+    <p class="note" role="alert">{{ text.couldNotLoad }}</p>
+    } @else {
+    <div class="customer">
+        <span class="avatar"><app-icon [name]="icons.Profile" /></span>
+        <div class="lines">
+            <p class="name">{{ view().name }}</p>
+            <p class="phone">{{ view().phoneNumber }}</p>
+        </div>
+    </div>
+    } @for (section of sections(); track section) {
+    <ng-container *ngComponentOutlet="section" />
+    }
+
+    <section class="group" aria-labelledby="profile-help">
+        <h2 class="group-title" id="profile-help">{{ text.help }}</h2>
+        <div class="card">
+            <a class="list-row" [routerLink]="supportLink">
+                <span class="lead"><app-icon [name]="icons.Chat" [size]="small" /></span>
+                <span class="lines">
+                    <span class="strong">{{ text.chatWithSupport }}</span>
+                    <span class="muted">{{ text.chatWithSupportText }}</span>
+                </span>
+                <app-icon class="chevron" [name]="icons.ChevronRight" [size]="small" />
+            </a>
+        </div>
+    </section>
+
+    @if (view().isSignedIn) {
+    <section class="group" aria-labelledby="profile-account">
+        <h2 class="group-title" id="profile-account">{{ text.account }}</h2>
+        <div class="actions">
+            <button appButton type="button" [variant]="outline" [width]="block" disabled>
+                {{ text.signOut }}
+            </button>
+            <button appButton type="button" [variant]="danger" [width]="block" disabled>
+                {{ text.deleteAccount }}
+            </button>
+        </div>
+    </section>
+    }
+
     <a class="demo-link" [routerLink]="demoLink">{{ demoLabel }}</a>
-</app-placeholder-page>
+</div>

@@ -80,6 +80,18 @@
             {{ text.orders.refresh }}
         </button>
     </div>
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="isBusy()"
+            (click)="placeSampleOrder()"
+        >
+            {{ text.orders.placeSample }}
+        </button>
+    </div>
+    <p class="note">{{ text.orders.sampleNote }}</p>
 </section>
 
 <section class="group" aria-labelledby="demo-support">
@@ -100,6 +112,15 @@
 <section class="group" aria-labelledby="demo-account">
     <h2 class="group-title" id="demo-account">{{ text.account.heading }}</h2>
     <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="isBusy()"
+            (click)="signInAsDemoCustomer()"
+        >
+            {{ text.account.signInAsDemo }}
+        </button>
         <button type="button" appButton [variant]="secondary" (click)="showSmsCode()">
             {{ text.account.showSmsCode }}
         </button>
@@ -116,6 +137,31 @@
     @if (view().smsCodeLine !== '') {
     <p class="note">{{ view().smsCodeLine }}</p>
     }
+</section>
+
+<section class="group" aria-labelledby="demo-cart">
+    <h2 class="group-title" id="demo-cart">{{ text.cart.heading }}</h2>
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="isBusy()"
+            (click)="fillSampleCart()"
+        >
+            {{ text.cart.fillSample }}
+        </button>
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="isBusy()"
+            (click)="emptyCart()"
+        >
+            {{ text.cart.empty }}
+        </button>
+    </div>
+    <p class="note">{{ text.cart.sampleNote }}</p>
 </section>
 
 <section class="group" aria-labelledby="demo-failures">

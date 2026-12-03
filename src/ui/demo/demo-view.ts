@@ -3,6 +3,7 @@ import type { IOrderSnapshot } from '../../application-core/orders/order-snapsho
 import type { ClockSpeed } from '../../application-core/system/time/clock-speed';
 import { CLOCK_SPEEDS } from '../../application-core/system/time/clock-speed';
 import type { SignInCode } from '../../domain/account/sign-in-code';
+import { OrderFailure } from '../../domain/orders/order-failure';
 import type { OrderId } from '../../domain/system/ids/order-id';
 import { TEXT } from '../system/text/text';
 
@@ -100,9 +101,25 @@ export function chosenAfter(
     return isStillListed ? chosen : orders[0]?.order.id;
 }
 
-/** What the page says after a control acted. */
-export function outcomeMessage(control: string, outcome: DemoOutcome): string {
-    return outcome.isOk
-        ? TEXT.demo.outcome.done(control)
-        : TEXT.demo.outcome.failed(control, outcome.code);
+/**
+ * What the page says after a control acted: what it did, in its own words when it has them, or
+ * why it failed.
+ */
+export function outcomeMessage(
+    control: string,
+    outcome: DemoOutcome,
+    done: string = TEXT.demo.outcome.done(control),
+): string {
+    return outcome.isOk ? done : TEXT.demo.outcome.failed(control, outcome.code);
+}
+
+/**
+ * What the page says after placing the sample order: that it was placed, that Pizzeria Vesa is
+ * closed, so there is no order to act on (FND-51), or why else it failed.
+ */
+export function sampleOrderMessage(outcome: DemoOutcome): string {
+    if (!outcome.isOk && outcome.code === OrderFailure.RestaurantClosed) {
+        return TEXT.demo.outcome.sampleClosed;
+    }
+    return outcomeMessage(TEXT.demo.orders.placeSample, outcome, TEXT.demo.outcome.samplePlaced);
 }
