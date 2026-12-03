@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubigo mockup — Item options</title>
+<!-- Mockup only: Poppins (FND-13) from Google Fonts. The app bundles the font itself. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .hero { position: relative; height: 210px; }
+  .hero .art { height: 100%; }
+  .hero .actions { position: absolute; top: var(--space-3); left: var(--space-4); right: var(--space-4); display: flex; gap: var(--space-2); }
+  .rest-head { position: relative; margin-top: calc(-1 * var(--space-6)); padding: var(--space-5) var(--space-4) var(--space-4); border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--color-surface); }
+  .facts { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+  .fact { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--space-2); border-radius: var(--radius-md); background: var(--color-surface-muted); font-size: var(--font-size-xs); line-height: var(--font-line-height-xs); color: var(--color-text-muted); text-align: center; }
+  .fact b { display: flex; align-items: center; gap: 4px; font-size: var(--font-size-sm); line-height: var(--font-line-height-sm); color: var(--color-text); font-weight: var(--font-weight-semibold); }
+  .fact .icon { color: var(--color-primary); }
+  .fact .rating .icon { color: var(--color-rating); }
+  .open-line { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); color: var(--color-success); font-weight: var(--font-weight-medium); }
+  .open-line::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-success); }
+  .menu-section { padding: var(--space-4) var(--space-4) 0; }
+  .menu-section h2 { margin-bottom: var(--space-1); }
+  .restaurant-main { padding-bottom: 104px; }
+  .panel-head { padding: var(--space-6) var(--space-6) var(--space-3); }
+  .panel-body { flex: 1; overflow: auto; padding: 0 var(--space-6); }
+  .panel-foot { padding: var(--space-4) var(--space-6) var(--space-6); border-top: 1px solid var(--color-border); }
+  @media (min-width: 600px) {
+    .hero { height: 260px; margin: var(--space-6) var(--space-8) 0; border-radius: var(--radius-xl); overflow: hidden; }
+    .hero .actions { left: var(--space-4); }
+    .rest-head { margin: 0; padding: var(--space-6) var(--space-8) var(--space-4); border-radius: 0; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--space-6); }
+    .rest-head .facts { margin-top: 0; }
+    .fact { min-width: 120px; }
+    .menu-section { padding: var(--space-6) var(--space-8) 0; }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-8); }
+    .menu-grid .menu-row:last-child { border-bottom: 1px solid var(--color-border); }
+    .restaurant-main { padding-bottom: var(--space-10); }
+  }
+    .sheet .media { position: relative; height: 200px; flex: none; }
+    .opt-badge { flex: none; }
+    @media (min-width: 600px) { .sheet .media { height: 170px; } }</style>
+</head>
+<body>
+<!-- Approved at the I01 stage gate on 2026-12-03 (FND-36, FND-44). -->
+
+<div class="app has-panel">
+  <nav class="side-nav" aria-label="Main"><svg class="logo " viewBox="624 297 1312 848" role="img" aria-label="Ubigo"><image href="../../brand/ubigo-logo.svg" width="2560" height="1440"/></svg><a href="#" class="is-active"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#" class=""><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>Search</a><a href="#" class=""><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Orders</a><a href="#" class=""><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile</a>
+    <div class="foot"><a href="#"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Support chat</a></div></nav>
+  <main class="main restaurant-main">
+    <div class="hero"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff1e3"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><circle cx="70" cy="56" r="5.2" fill="#a3301f"/><circle cx="92" cy="58" r="5.2" fill="#a3301f"/><circle cx="80" cy="74" r="5.2" fill="#a3301f"/><circle cx="66" cy="42" r="5.2" fill="#a3301f"/><circle cx="94" cy="42" r="5.2" fill="#a3301f"/><circle cx="80" cy="52" r="5.2" fill="#a3301f"/><circle cx="104" cy="66" r="5.2" fill="#a3301f"/><circle cx="58" cy="68" r="5.2" fill="#a3301f"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg>
+      <div class="actions"><button class="icon-button is-floating" aria-label="Back"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><span class="spacer"></span>
+        <button class="icon-button is-floating" aria-label="Search the menu"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></button></div>
+    </div>
+    <div class="rest-head">
+      <div>
+        <h1 class="t-title-l">Pizzeria Vesa</h1>
+        <p class="muted">Pizza · Italian · Rruga e Kavajës</p>
+        <p class="open-line">Open until 23:00</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b class="rating"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.7</b>320+ ratings</div>
+        <div class="fact"><b><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>25–35</b>minutes</div>
+        <div class="fact"><b><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg>150&nbsp;ALL</b>delivery</div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Menu categories"><a href="#" class="is-active">Popular</a><a href="#" class="">Pizzas</a><a href="#" class="">Salads</a><a href="#" class="">Desserts</a><a href="#" class="">Drinks</a></nav>
+
+    <section class="menu-section"><h2 class="t-title-m">Popular</h2><div class="menu-grid">
+  <div class="menu-row">
+    <div class="text"><span class="name">Pepperoni pizza</span><span class="desc">Tomato sauce, mozzarella, spicy pepperoni and oregano. Stone-baked.</span><span class="price">950&nbsp;ALL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff1e3"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><circle cx="70" cy="56" r="5.2" fill="#a3301f"/><circle cx="92" cy="58" r="5.2" fill="#a3301f"/><circle cx="80" cy="74" r="5.2" fill="#a3301f"/><circle cx="66" cy="42" r="5.2" fill="#a3301f"/><circle cx="94" cy="42" r="5.2" fill="#a3301f"/><circle cx="80" cy="52" r="5.2" fill="#a3301f"/><circle cx="104" cy="66" r="5.2" fill="#a3301f"/><circle cx="58" cy="68" r="5.2" fill="#a3301f"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg><span class="in-cart">2</span>
+      <button class="add" aria-label="Add Pepperoni pizza"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+  <div class="menu-row">
+    <div class="text"><span class="name">Margherita</span><span class="desc">Tomato sauce, fior di latte mozzarella, fresh basil and olive oil.</span><span class="price">750&nbsp;ALL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff1e3"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><ellipse cx="70" cy="58" rx="6" ry="3.4" fill="#3f8f4a" transform="rotate(-30 70 58)"/><ellipse cx="92" cy="60" rx="6" ry="3.4" fill="#3f8f4a" transform="rotate(-30 92 60)"/><ellipse cx="82" cy="46" rx="6" ry="3.4" fill="#3f8f4a" transform="rotate(-30 82 46)"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg>
+      <button class="add" aria-label="Add Margherita"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+  <div class="menu-row">
+    <div class="text"><span class="name">Caesar salad</span><span class="desc">Romaine, grilled chicken, parmesan, croutons and our Caesar dressing.</span><span class="price">650&nbsp;ALL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e3f1e8"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <g><ellipse cx="64" cy="56" rx="14" ry="9" fill="#9fd07a"/><ellipse cx="88" cy="52" rx="15" ry="10" fill="#7cc061"/><ellipse cx="100" cy="60" rx="12" ry="8" fill="#9fd07a"/><rect x="70" y="50" width="9" height="9" rx="2" fill="#f2c779"/><rect x="88" y="58" width="9" height="9" rx="2" fill="#f2c779"/><path d="M58 60l12-8M96 52l10 6" stroke="#fff8e6" stroke-width="3" stroke-linecap="round"/></g>
+  <path d="M34 60h92a46 34 0 0 1-92 0z" fill="#1e6f4d"/><path d="M34 60h92" stroke="#17533a" stroke-width="3" stroke-linecap="round"/></svg><span class="in-cart">1</span>
+      <button class="add" aria-label="Add Caesar salad"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div></div></section>
+    <section class="menu-section"><h2 class="t-title-m">Pizzas</h2><div class="menu-grid">
+  <div class="menu-row">
+    <div class="text"><span class="name">Quattro formaggi</span><span class="desc">Mozzarella, gorgonzola, parmesan and smoked cheese on a white base.</span><span class="price">1,050&nbsp;ALL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff5d6"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><circle cx="70" cy="58" r="5" fill="#fff6dc"/><circle cx="90" cy="56" r="5" fill="#fff6dc"/><circle cx="80" cy="74" r="5" fill="#fff6dc"/><circle cx="66" cy="44" r="5" fill="#fff6dc"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg>
+      <button class="add" aria-label="Add Quattro formaggi"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+  <div class="menu-row">
+    <div class="text"><span class="name">Vegetariana</span><span class="desc">Grilled peppers, courgette, aubergine, black olives and mozzarella.</span><span class="price">900&nbsp;ALL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e3f1e8"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><rect x="66" y="55" width="8" height="6" rx="2" fill="#4e9a4a"/><circle cx="76" cy="64" r="2.6" fill="#2b2b2b"/><rect x="88" y="55" width="8" height="6" rx="2" fill="#4e9a4a"/><circle cx="98" cy="64" r="2.6" fill="#2b2b2b"/><rect x="76" y="73" width="8" height="6" rx="2" fill="#4e9a4a"/><circle cx="86" cy="82" r="2.6" fill="#2b2b2b"/><rect x="62" y="41" width="8" height="6" rx="2" fill="#4e9a4a"/><circle cx="72" cy="50" r="2.6" fill="#2b2b2b"/><rect x="92" y="41" width="8" height="6" rx="2" fill="#4e9a4a"/><circle cx="102" cy="50" r="2.6" fill="#2b2b2b"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg>
+      <button class="add" aria-label="Add Vegetariana"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div></div></section>
+    <section class="menu-section"><h2 class="t-title-m">Salads</h2><div class="menu-grid">
+  <div class="menu-row">
+    <div class="text"><span class="name">Greek salad</span><span class="desc">Tomato, cucumber, red onion, olives and a thick slice of feta.</span><span class="price">550&nbsp;ALL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e3f1e8"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <g><ellipse cx="66" cy="56" rx="13" ry="9" fill="#7cc061"/><circle cx="86" cy="52" r="8" fill="#e2553b"/><rect x="94" y="54" width="12" height="10" rx="2" fill="#fbfbf5"/><circle cx="74" cy="58" r="4" fill="#2b2b2b"/><circle cx="104" cy="50" r="4" fill="#2b2b2b"/><ellipse cx="60" cy="50" rx="6" ry="3" fill="#b5d66b"/></g>
+  <path d="M34 60h92a46 34 0 0 1-92 0z" fill="#1e6f4d"/><path d="M34 60h92" stroke="#17533a" stroke-width="3" stroke-linecap="round"/></svg>
+      <button class="add" aria-label="Add Greek salad"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div></div></section>
+    <section class="menu-section"><h2 class="t-title-m">Desserts</h2><div class="menu-grid">
+  <div class="menu-row">
+    <div class="text"><span class="name">Tiramisu</span><span class="desc">Mascarpone cream, coffee-soaked biscuits and cocoa.</span><span class="price">450&nbsp;ALL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#f4ece0"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <path d="M44 86 116 86 116 54 44 68z" fill="#f4e3c4"/>
+  <path d="M44 74 116 62v8L44 80z" fill="#7a4a2a"/><path d="M44 68 116 54 108 48 40 62z" fill="#8a5a36"/>
+  <path d="M44 86h72v6H44z" fill="#e6d2ad"/>
+  <g fill="#5b3a22" opacity=".5"><circle cx="70" cy="56" r="1.4"/><circle cx="84" cy="54" r="1.2"/><circle cx="96" cy="51" r="1.4"/></g></svg>
+      <button class="add" aria-label="Add Tiramisu"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div></div></section>
+    <section class="menu-section"><h2 class="t-title-m">Drinks</h2><div class="menu-grid">
+  <div class="menu-row">
+    <div class="text"><span class="name">Homemade lemonade</span><span class="desc">Fresh lemons, mint and a little sugar. 0.5 L.</span><span class="price">250&nbsp;ALL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff5d6"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <path d="M58 34h44l-6 62H64z" fill="#ffe07a" opacity=".9"/>
+  <path d="M58 34h44l-6 62H64z" fill="none" stroke="#fff" stroke-width="3"/>
+  <rect x="66" y="44" width="12" height="12" rx="2" fill="#fff" opacity=".7"/><rect x="80" y="52" width="12" height="12" rx="2" fill="#fff" opacity=".7"/>
+  <path d="M92 18 84 70" stroke="#1e6f4d" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="36" r="10" fill="#f7dd4a" stroke="#fff" stroke-width="2"/></svg>
+      <button class="add" aria-label="Add Homemade lemonade"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+  <div class="menu-row">
+    <div class="text"><span class="name">Sparkling water</span><span class="desc">0.5 L bottle.</span><span class="price">150&nbsp;ALL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e4eff7"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <rect x="66" y="22" width="28" height="78" rx="10" fill="#bcdcf0" stroke="#fff" stroke-width="3"/>
+  <rect x="72" y="14" width="16" height="10" rx="3" fill="#1f5fa8"/>
+  <rect x="66" y="48" width="28" height="20" fill="#fff" opacity=".85"/>
+  <g fill="#fff" opacity=".8"><circle cx="76" cy="82" r="2"/><circle cx="84" cy="76" r="1.5"/><circle cx="80" cy="90" r="1.5"/></g></svg>
+      <button class="add" aria-label="Add Sparkling water"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div></div></section>
+  </main>
+  <aside class="side-panel only-tablet" aria-label="Your order">
+    <div class="panel-head"><h2 class="t-title-m">Your order</h2><p class="muted">Pizzeria Vesa</p></div>
+    <div class="panel-body">
+  <div class="cart-line">
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff1e3"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><circle cx="70" cy="56" r="5.2" fill="#a3301f"/><circle cx="92" cy="58" r="5.2" fill="#a3301f"/><circle cx="80" cy="74" r="5.2" fill="#a3301f"/><circle cx="66" cy="42" r="5.2" fill="#a3301f"/><circle cx="94" cy="42" r="5.2" fill="#a3301f"/><circle cx="80" cy="52" r="5.2" fill="#a3301f"/><circle cx="104" cy="66" r="5.2" fill="#a3301f"/><circle cx="58" cy="68" r="5.2" fill="#a3301f"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg></div>
+    <div class="text">
+      <span class="strong">Pepperoni pizza</span>
+      <span class="muted t-caption">Medium · 30 cm, Extra mozzarella</span>
+      <div class="bottom"><span class="strong">2,600&nbsp;ALL</span>
+        <div class="stepper is-small"><button aria-label="Remove one"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="value">2</span><button aria-label="Add one"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+  <div class="cart-line">
+    <div class="thumb"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e3f1e8"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <g><ellipse cx="64" cy="56" rx="14" ry="9" fill="#9fd07a"/><ellipse cx="88" cy="52" rx="15" ry="10" fill="#7cc061"/><ellipse cx="100" cy="60" rx="12" ry="8" fill="#9fd07a"/><rect x="70" y="50" width="9" height="9" rx="2" fill="#f2c779"/><rect x="88" y="58" width="9" height="9" rx="2" fill="#f2c779"/><path d="M58 60l12-8M96 52l10 6" stroke="#fff8e6" stroke-width="3" stroke-linecap="round"/></g>
+  <path d="M34 60h92a46 34 0 0 1-92 0z" fill="#1e6f4d"/><path d="M34 60h92" stroke="#17533a" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="text">
+      <span class="strong">Caesar salad</span>
+
+      <div class="bottom"><span class="strong">650&nbsp;ALL</span>
+        <div class="stepper is-small"><button aria-label="Remove one"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="value">1</span><button aria-label="Add one"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+      <a class="btn btn-text" href="#" style="padding-left:0;margin-top:var(--space-2)"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add more items</a></div>
+    <div class="panel-foot">
+  <div class="summary-row"><span class="muted">Items (3)</span><span>3,250&nbsp;ALL</span></div>
+  <div class="summary-row"><span class="muted">Delivery fee</span><span>150&nbsp;ALL</span></div>
+  <div class="summary-row total"><span>Total</span><span>3,400&nbsp;ALL</span></div>
+      <a class="btn btn-primary btn-block btn-split" href="checkout.html" style="margin-top:var(--space-4)"><span>Go to checkout</span><span>3,400&nbsp;ALL</span></a></div>
+  </aside>
+  <div class="cart-bar"><a href="cart.html"><span class="count">3</span><span class="label">View cart</span><span>3,250&nbsp;ALL</span></a></div>
+</div>
+<div class="scrim"></div>
+<div class="sheet" role="dialog" aria-label="Pepperoni pizza options">
+  <span class="handle"></span>
+  <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff1e3"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><circle cx="70" cy="56" r="5.2" fill="#a3301f"/><circle cx="92" cy="58" r="5.2" fill="#a3301f"/><circle cx="80" cy="74" r="5.2" fill="#a3301f"/><circle cx="66" cy="42" r="5.2" fill="#a3301f"/><circle cx="94" cy="42" r="5.2" fill="#a3301f"/><circle cx="80" cy="52" r="5.2" fill="#a3301f"/><circle cx="104" cy="66" r="5.2" fill="#a3301f"/><circle cx="58" cy="68" r="5.2" fill="#a3301f"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg><button class="icon-button is-floating close" aria-label="Close"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="body" style="padding-top:var(--space-4)">
+    <h2 class="t-title-l">Pepperoni pizza</h2>
+    <p class="muted" style="margin-top:var(--space-1)">Tomato sauce, mozzarella, spicy pepperoni and oregano. Stone-baked.</p>
+    <p class="strong" style="margin-top:var(--space-2)">From 950&nbsp;ALL</p>
+    <div class="option-group">
+      <div class="head"><div><h3 class="t-title-s">Size</h3><p class="muted t-caption">Choose 1</p></div><span class="badge badge-warning opt-badge">Required</span></div>
+      <label class="option"><span class="radio"></span><span class="label">Small · 26 cm</span><span class="extra"></span></label>
+      <label class="option"><span class="radio is-on"></span><span class="label strong">Medium · 30 cm</span><span class="extra">+200&nbsp;ALL</span></label>
+      <label class="option"><span class="radio"></span><span class="label">Large · 36 cm</span><span class="extra">+400&nbsp;ALL</span></label>
+    </div>
+    <hr class="hr">
+    <div class="option-group">
+      <div class="head"><div><h3 class="t-title-s">Extras</h3><p class="muted t-caption">Choose up to 3</p></div><span class="badge badge-neutral opt-badge">Optional</span></div>
+      <label class="option"><span class="checkbox is-on"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="label strong">Extra mozzarella</span><span class="extra">+150&nbsp;ALL</span></label>
+      <label class="option"><span class="checkbox"></span><span class="label">Olives</span><span class="extra">+100&nbsp;ALL</span></label>
+      <label class="option"><span class="checkbox"></span><span class="label">Mushrooms</span><span class="extra">+120&nbsp;ALL</span></label>
+      <label class="option"><span class="checkbox"></span><span class="label">Chilli oil</span><span class="extra">+50&nbsp;ALL</span></label>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="stepper"><button disabled aria-label="Remove one"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="value">1</span><button aria-label="Add one"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <a class="btn btn-primary btn-split" href="#" style="flex:1"><span>Add to cart</span><span>1,300&nbsp;ALL</span></a>
+  </div>
+</div>
+</body>
+</html>

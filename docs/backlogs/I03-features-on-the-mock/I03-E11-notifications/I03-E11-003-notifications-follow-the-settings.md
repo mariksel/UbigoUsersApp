@@ -1,0 +1,37 @@
+# I03-E11-003 — Notifications follow the settings
+
+| Field | Value |
+| --- | --- |
+| ID | `I03-E11-003` |
+| Parent | [I03-E11 — Notifications](I03-E11-notifications-backlog.md) |
+| Status | Proposed |
+| Priority | High |
+| Evidence | Approved; Planned |
+| Created | 2026-12-03 |
+| Last updated | 2026-12-03 |
+| Completed | Not completed |
+
+## Scope
+
+Banners and the notifications list follow the notification settings in the profile.
+
+## Acceptance criteria
+
+- A kind turned off in the profile raises no banner; turned on again, it does.
+- A kind turned off is not added to the notifications list (FND-40).
+
+## Dependencies
+
+- [I03-E11-002 — Order and chat banners](I03-E11-002-order-and-chat-banners.md)
+- [I03-E09-003 — Profile menu and settings](../I03-E09-profile/I03-E09-003-profile-menu-and-settings.md)
+
+## Sources and evidence
+
+- [Project foundation: FND-27](../../../design/decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)
+- [Project foundation: FND-40](../../../design/decisions/project-foundation.md#fnd-40--notifications-list)
+- [Requirements: Notifications](../../../design/requirements.md#notifications)
+- [Requirements: Profile](../../../design/requirements.md#profile)
+
+## Status history
+
+- 2026-12-03 — Created as Proposed.

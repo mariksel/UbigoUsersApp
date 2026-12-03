@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubigo mockup — Sign in at checkout — SMS code</title>
+<!-- Mockup only: Poppins (FND-13) from Google Fonts. The app bundles the font itself. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .flow-main { padding-bottom: 120px; }
+  .cols { display: block; }
+  @media (min-width: 600px) {
+    .flow-main { padding-bottom: var(--space-10); }
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--space-8); align-items: start; padding: var(--space-6) var(--space-8); max-width: 1120px; }
+    .cols > .col > .section { padding: 0; margin-bottom: var(--space-6); }
+    .cols .side { position: sticky; top: 96px; }
+    .topbar .title h1 { font-size: var(--font-size-xl); line-height: var(--font-line-height-xl); }
+  }
+  .addr-map { height: 120px; border-radius: var(--radius-md); margin-bottom: var(--space-3); }
+  .group-title { margin-bottom: var(--space-3); }
+  .pay-row .lead { background: var(--color-primary-soft); }
+  .check-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); }
+  .t-caption .icon { vertical-align: -3px; }
+  @media (min-width: 600px) { .addr-map { height: 160px; } }
+    .banner .app-icon { color: var(--color-on-primary); }
+    .code-input .box { flex: 1; max-width: 52px; }</style>
+</head>
+<body>
+<!-- Approved at the I01 stage gate on 2026-12-03 (FND-36, FND-44). -->
+
+<div class="app">
+  <nav class="side-nav" aria-label="Main"><svg class="logo " viewBox="624 297 1312 848" role="img" aria-label="Ubigo"><image href="../../brand/ubigo-logo.svg" width="2560" height="1440"/></svg><a href="#" class="is-active"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#" class=""><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>Search</a><a href="#" class=""><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Orders</a><a href="#" class=""><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile</a>
+    <div class="foot"><a href="#"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Support chat</a></div></nav>
+  <main class="main flow-main">
+
+  <header class="topbar has-border">
+    <button class="icon-button is-muted" aria-label="Back"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+    <div class="title"><h1 class="t-title-s">Checkout</h1><p class="muted t-caption">Pizzeria Vesa</p></div>
+  </header>
+    <div class="cols">
+      <div class="col">
+        <section class="section">
+          <h2 class="t-title-s group-title">Deliver to</h2>
+          <div class="card">
+            <div class="map addr-map only-phone"><svg viewBox="0 0 326 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Synthetic map">
+    <rect x="-20" y="-20" width="366" height="160" class="map-land"/><rect x="-102" y="-102" width="146" height="122" rx="6" class="map-block"/><rect x="-30.5" y="-102" width="3" height="122" class="map-land"/><rect x="-102" y="40" width="146" height="40" rx="6" class="map-block"/><rect x="-102" y="58.5" width="146" height="3" class="map-land"/><rect x="-102" y="100" width="146" height="122" rx="6" class="map-block"/><rect x="-30.5" y="100" width="3" height="122" class="map-land"/><rect x="64" y="-102" width="89" height="122" rx="6" class="map-block"/><rect x="64" y="-42.5" width="89" height="3" class="map-land"/><rect x="64" y="40" width="89" height="40" rx="6" class="map-block"/><rect x="107" y="40" width="3" height="40" class="map-land"/><rect x="64" y="100" width="89" height="122" rx="6" class="map-park"/><rect x="173" y="-102" width="89" height="122" rx="6" class="map-block"/><rect x="216" y="-102" width="3" height="122" class="map-land"/><rect x="173" y="40" width="89" height="40" rx="6" class="map-block"/><rect x="173" y="100" width="89" height="122" rx="6" class="map-block"/><rect x="216" y="100" width="3" height="122" class="map-land"/><rect x="173" y="159.5" width="89" height="3" class="map-land"/><rect x="282" y="-102" width="146" height="122" rx="6" class="map-block"/><rect x="282" y="40" width="146" height="40" rx="6" class="map-block"/><rect x="353.5" y="40" width="3" height="40" class="map-land"/><rect x="282" y="58.5" width="146" height="3" class="map-land"/><rect x="282" y="100" width="146" height="122" rx="6" class="map-block"/>
+
+    <path d="M54 -20V140M163 -20V140M272 -20V140M-20 30H346M-20 90H346" class="map-road-edge" stroke-width="10"/><path d="M-20 30H346M163 -20V140M-20 139.8L163 30" class="map-road-edge" stroke-width="17"/>
+    <path d="M54 -20V140M163 -20V140M272 -20V140M-20 30H346M-20 90H346" class="map-road" stroke-width="7"/><path d="M-20 30H346M163 -20V140M-20 139.8L163 30" class="map-road" stroke-width="14"/>
+    <circle cx="163" cy="30" r="20" fill="none" class="map-road-edge" stroke-width="15"/>
+    <circle cx="163" cy="30" r="20" fill="none" class="map-road" stroke-width="12"/>
+    <circle cx="163" cy="30" r="12" class="map-park"/>
+
+    <g transform="translate(163 48)">
+  <ellipse cx="0" cy="27" rx="7" ry="2.5" fill="#17201b" opacity=".2"/>
+  <path d="M0 26C-4 18-17 10-17-2a17 17 0 0 1 34 0c0 12-13 20-17 28z" class="map-marker-primary" stroke="#fff" stroke-width="2.5"/>
+  <path d="M-7 0 0-6.5 7 0M-5-1.5V7h10V-1.5" class="map-marker-glyph" transform="translate(0 -2)"/></g>
+  </svg></div>
+            <div class="map addr-map only-tablet"><svg viewBox="0 0 620 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Synthetic map">
+    <rect x="-20" y="-20" width="660" height="200" class="map-land"/><rect x="-102" y="-102" width="144" height="132" rx="6" class="map-block"/><rect x="-31.5" y="-102" width="3" height="132" class="map-land"/><rect x="-102" y="50" width="144" height="60" rx="6" class="map-block"/><rect x="-102" y="78.5" width="144" height="3" class="map-land"/><rect x="-102" y="130" width="144" height="132" rx="6" class="map-block"/><rect x="-31.5" y="130" width="3" height="132" class="map-land"/><rect x="62" y="-102" width="83" height="132" rx="6" class="map-block"/><rect x="62" y="-37.5" width="83" height="3" class="map-land"/><rect x="62" y="50" width="83" height="60" rx="6" class="map-block"/><rect x="102" y="50" width="3" height="60" class="map-land"/><rect x="62" y="130" width="83" height="132" rx="6" class="map-park"/><rect x="165" y="-102" width="83" height="132" rx="6" class="map-block"/><rect x="205" y="-102" width="3" height="132" class="map-land"/><rect x="165" y="50" width="83" height="60" rx="6" class="map-block"/><rect x="165" y="130" width="83" height="132" rx="6" class="map-block"/><rect x="205" y="130" width="3" height="132" class="map-land"/><rect x="165" y="194.5" width="83" height="3" class="map-land"/><rect x="268" y="-102" width="84" height="132" rx="6" class="map-block"/><rect x="268" y="50" width="84" height="60" rx="6" class="map-block"/><rect x="308.5" y="50" width="3" height="60" class="map-land"/><rect x="268" y="78.5" width="84" height="3" class="map-land"/><rect x="268" y="130" width="84" height="132" rx="6" class="map-block"/><rect x="372" y="-102" width="83" height="132" rx="6" class="map-block"/><rect x="412" y="-102" width="3" height="132" class="map-land"/><rect x="372" y="-37.5" width="83" height="3" class="map-land"/><rect x="372" y="50" width="83" height="60" rx="6" class="map-park"/><rect x="372" y="130" width="83" height="132" rx="6" class="map-block"/><rect x="412" y="130" width="3" height="132" class="map-land"/><rect x="475" y="-102" width="83" height="132" rx="6" class="map-block"/><rect x="475" y="50" width="83" height="60" rx="6" class="map-block"/><rect x="515" y="50" width="3" height="60" class="map-land"/><rect x="475" y="130" width="83" height="132" rx="6" class="map-block"/><rect x="475" y="194.5" width="83" height="3" class="map-land"/><rect x="578" y="-102" width="144" height="132" rx="6" class="map-block"/><rect x="648.5" y="-102" width="3" height="132" class="map-land"/><rect x="578" y="50" width="144" height="60" rx="6" class="map-block"/><rect x="578" y="78.5" width="144" height="3" class="map-land"/><rect x="578" y="130" width="144" height="132" rx="6" class="map-block"/><rect x="648.5" y="130" width="3" height="132" class="map-land"/>
+
+    <path d="M52 -20V180M155 -20V180M258 -20V180M362 -20V180M465 -20V180M568 -20V180M-20 40H640M-20 120H640" class="map-road-edge" stroke-width="10"/><path d="M-20 40H640M258 -20V180M-20 206.79999999999998L258 40" class="map-road-edge" stroke-width="17"/>
+    <path d="M52 -20V180M155 -20V180M258 -20V180M362 -20V180M465 -20V180M568 -20V180M-20 40H640M-20 120H640" class="map-road" stroke-width="7"/><path d="M-20 40H640M258 -20V180M-20 206.79999999999998L258 40" class="map-road" stroke-width="14"/>
+    <circle cx="258" cy="40" r="20" fill="none" class="map-road-edge" stroke-width="15"/>
+    <circle cx="258" cy="40" r="20" fill="none" class="map-road" stroke-width="12"/>
+    <circle cx="258" cy="40" r="12" class="map-park"/>
+    <text x="22" y="64" class="map-label">Rruga e Kavajës</text>
+       <text x="272" y="100" class="map-label" transform="rotate(90 272 100)">Rruga Myslym Shyri</text>
+
+    <g transform="translate(258 73)">
+  <ellipse cx="0" cy="27" rx="7" ry="2.5" fill="#17201b" opacity=".2"/>
+  <path d="M0 26C-4 18-17 10-17-2a17 17 0 0 1 34 0c0 12-13 20-17 28z" class="map-marker-primary" stroke="#fff" stroke-width="2.5"/>
+  <path d="M-7 0 0-6.5 7 0M-5-1.5V7h10V-1.5" class="map-marker-glyph" transform="translate(0 -2)"/></g>
+  </svg></div>
+            <div class="list-row"><span class="lead"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <span class="text"><span class="strong" style="display:block">Rruga Myslym Shyri 24</span><span class="muted t-caption">Tirana · Apartment 5, 2nd floor</span></span>
+              <a class="link t-body" href="#">Change</a></div>
+          </div>
+        </section>
+        <section class="section" style="padding-top:0">
+          <h2 class="t-title-s group-title">Delivery time</h2>
+          <div class="card"><div class="list-row"><span class="lead"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="text"><span class="strong" style="display:block">As soon as possible</span><span class="muted t-caption">Estimated 25–35 min after the restaurant accepts</span></span></div></div>
+        </section>
+        <section class="section" style="padding-top:0">
+          <h2 class="t-title-s group-title">Payment</h2>
+          <div class="card"><div class="list-row pay-row"><span class="lead"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>
+            <span class="text"><span class="strong" style="display:block">Cash on delivery</span><span class="muted t-caption">Pay 3,400&nbsp;ALL in cash when the order arrives</span></span>
+            <span class="check-mark"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></div></div>
+        </section>
+      </div>
+      <div class="col side">
+        <section class="section" style="padding-top:0">
+          <h2 class="t-title-s group-title">Order summary</h2>
+          <div class="card">
+            <div class="summary-row"><span>2× Pepperoni pizza</span><span>2,600&nbsp;ALL</span></div><div class="summary-row"><span>1× Caesar salad</span><span>650&nbsp;ALL</span></div>
+            <hr class="hr" style="margin:var(--space-2) 0">
+
+  <div class="summary-row"><span class="muted">Items (3)</span><span>3,250&nbsp;ALL</span></div>
+  <div class="summary-row"><span class="muted">Delivery fee</span><span>150&nbsp;ALL</span></div>
+  <div class="summary-row total"><span>Total</span><span>3,400&nbsp;ALL</span></div>
+          </div>
+        </section>
+        <section class="section" style="padding-top:0">
+          <div class="notice"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
+            <div><p class="strong">Sign in to place your order</p>
+            <p class="muted">We will text a one-time code to your phone number. Your cart stays as it is.</p></div></div>
+          <a class="btn btn-primary btn-block btn-split only-tablet" href="sign-in-phone.html" style="margin-top:var(--space-4)"><span>Sign in to place order</span><span>3,400&nbsp;ALL</span></a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div class="action-bar"><a class="btn btn-primary btn-block btn-split" href="sign-in-phone.html"><span>Sign in to place order</span><span>3,400&nbsp;ALL</span></a></div>
+</div>
+<div class="scrim"></div>
+<div class="banner" role="status">
+  <span class="app-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+  <div class="content">
+    <div class="top"><span>Demo SMS · simulated</span><span>now</span></div>
+    <p class="title">Your Ubigo code is <span class="code">482913</span></p>
+    <p class="muted t-caption">No real SMS is sent while the app runs on its fake backend.</p>
+  </div>
+</div>
+<div class="sheet is-narrow" role="dialog" aria-label="Enter the code">
+  <span class="handle"></span>
+  <div class="body" style="padding-top:var(--space-6)">
+    <button class="icon-button is-muted" aria-label="Back"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+    <h2 class="t-title-l" style="margin-top:var(--space-4)">Enter the code</h2>
+    <p class="muted" style="margin:var(--space-1) 0 var(--space-6)">Sent to +355 69 123 4567 · <a class="link" href="sign-in-phone.html">Change</a></p>
+    <div class="code-input" aria-label="6-digit code">
+      <span class="box">4</span><span class="box">8</span><span class="box">2</span><span class="box">9</span>
+      <span class="box is-focused"><span class="caret"></span></span><span class="box"></span>
+    </div>
+    <p class="muted" style="margin-top:var(--space-4)">Resend code in 0:24</p>
+  </div>
+  <div class="footer"><button class="btn btn-primary btn-block" disabled>Verify and continue</button></div>
+</div>
+</body>
+</html>

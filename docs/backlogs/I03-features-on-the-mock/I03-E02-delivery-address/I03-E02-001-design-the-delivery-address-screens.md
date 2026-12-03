@@ -1,0 +1,39 @@
+# I03-E02-001 — Design the delivery address screens
+
+| Field | Value |
+| --- | --- |
+| ID | `I03-E02-001` |
+| Parent | [I03-E02 — Delivery address](I03-E02-delivery-address-backlog.md) |
+| Status | Proposed |
+| Priority | High |
+| Evidence | Approved; Planned |
+| Created | 2026-12-03 |
+| Last updated | 2026-12-03 |
+| Completed | Not completed |
+
+## Scope
+
+Design the delivery address screens on phone and tablet from the design system. Screens not
+covered by the key mockups are designed inside the epic (FND-23).
+
+## Acceptance criteria
+
+- Every screen and state the delivery address requirements need has a phone and a tablet mockup.
+- The mockups use only the design system's tokens and components.
+- The user has approved the mockups, and the approval is recorded here.
+
+## Dependencies
+
+- [I02-E05-001 — I02 stage gate](../../I02-foundations/I02-E05-stage-gate/I02-E05-001-i02-stage-gate.md)
+- [I01-E03-002 — Key screen mockups on phone and tablet](../../I01-design-and-requirements/I01-E03-visual-design/I01-E03-002-key-screen-mockups-on-phone-and-tablet.md)
+
+## Sources and evidence
+
+- [Project foundation: FND-23](../../../design/decisions/project-foundation.md#fnd-23--visual-design-in-the-design-initiative)
+- [Project foundation: FND-25](../../../design/decisions/project-foundation.md#fnd-25--maps)
+- [Requirements: Delivery address](../../../design/requirements.md#delivery-address)
+- [UI shell and layout](../../../design/ui/README.md)
+
+## Status history
+
+- 2026-12-03 — Created as Proposed.

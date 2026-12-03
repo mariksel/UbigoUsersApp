@@ -1,0 +1,82 @@
+# Addresses
+
+Owns where the customer's food goes: their saved delivery addresses, the current address, and
+picking a location.
+
+## Version and status
+
+- **Design version:** `D0.1.0`.
+- **Status:** Planned: no source exists. The step is approved in
+  [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
+  ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) step 2),
+  the synthetic map in [FND-25](../decisions/project-foundation.md#fnd-25--maps) and the faked
+  location in
+  [FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now); the
+  module's boundary is approved in the [module map](README.md). The ports and fakes are built in
+  the foundations initiative (I02), the screens and use cases in I03
+  ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+
+## Current and approved responsibilities
+
+Serves [delivery address](../requirements.md#delivery-address).
+
+- Setting the delivery address by the device's location or a pin on the map, and saving several
+  addresses ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release)
+  step 2).
+- The current address, which discovery and checkout use.
+- It leaves the map itself to [Maps](maps.md), and which restaurants deliver to the address to
+  [Restaurants](restaurants.md).
+
+## Key business rules
+
+- An address can be set before signing in
+  ([FND-14](../decisions/project-foundation.md#fnd-14--when-sign-in-is-required)).
+- An address is in one of the 16 Albanian cities the backend accepts
+  ([FND-11](../decisions/project-foundation.md#fnd-11--launch-market)).
+- The location is picked on the synthetic map for now
+  ([FND-25](../decisions/project-foundation.md#fnd-25--maps),
+  [FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)); the
+  fake device location gives a position on it.
+- **Approved (FND-44):**
+  - An address has a position (`GeoPoint`, in [System](system.md)), the city, the street, the
+    building or house number, an optional floor and apartment, optional instructions for the
+    driver, and an optional label such as Home or Work
+    ([requirements](../requirements.md#delivery-address), REQ-ADDR-6).
+  - A position outside the 16 cities is refused with a message that Ubigo does not deliver there
+    yet (REQ-ADDR-5).
+  - Addresses added before sign-in are kept on the device only. At sign-in they join the account
+    (REQ-ADDR-9), except one the customer already has saved.
+  - The current address is the last one chosen, kept on the device.
+  - An address used by an order in progress can be edited or removed; the order keeps the copy it
+    was placed with.
+  - The fake device location grants permission and returns the position last picked on the
+    synthetic map, or central Tirana at first
+    ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)).
+
+## Dependencies
+
+From the [dependency graph](README.md#dependency-graph):
+
+- **Uses:** [Maps](maps.md) (the location picked on the map), and [System](system.md).
+- **Used by:** [Orders](orders.md) (the delivery address).
+
+## Ports
+
+| Port | What it stands for | Fake now | Real adapter |
+|---|---|---|---|
+| `AddressesApi` | The backend's saved addresses: list, add, update, remove | `FakeAddressesApi`, in IndexedDB ([FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
+| `CurrentAddressStore` | The current address and the addresses added before sign-in, on the device | `IndexedDbCurrentAddressStore` | The same; it is device data |
+| `DeviceLocation` | The device's position and the permission to read it | `FakeDeviceLocation`: a position on the synthetic map ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)) | Decided in I05 ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now), [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)) |
+
+The port names and fakes are **Approved (FND-44)**.
+
+## Code map
+
+| Path | Purpose | Status |
+|---|---|---|
+| `src/domain/addresses/` | The address and its checks | Planned |
+| `src/application-core/addresses/` | The `AddressesApi`, `CurrentAddressStore` and `DeviceLocation` ports | Planned |
+| `src/application/addresses/` | Use cases: set the current address, save, edit and remove addresses, use the device's location | Planned |
+| `src/infrastructure/addresses/` | `FakeAddressesApi`, `IndexedDbCurrentAddressStore`, `FakeDeviceLocation`, and their persisted records | Planned |
+| `src/ui/addresses/` | The address picker with the map pin, the address form, and the saved addresses | Planned |

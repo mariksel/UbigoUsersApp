@@ -1,0 +1,125 @@
+/*
+ * Ubigo Users App: design tokens for the I01 mockups.
+ * Source of truth: docs/design/ui/design-system.md (D0.1.0).
+ * Brand colours from FND-42, font from FND-13; everything else was
+ * approved at the I01 stage gate (FND-36, FND-44).
+ * Light theme only (FND-29); every colour is a token so a dark theme can be added later.
+ */
+
+:root {
+  /* Brand (FND-42) */
+  --color-brand-green: #1e6f4d;
+  --color-brand-orange: #ff7a00;
+
+  /* Primary: green, for main actions, selection and links */
+  --color-primary: var(--color-brand-green);
+  --color-primary-hover: #185c40;
+  --color-primary-pressed: #134a33;
+  --color-primary-soft: #e8f3ee;
+  --color-on-primary: #ffffff;
+
+  /* Accent: orange, for highlights only (never text on white) */
+  --color-accent: var(--color-brand-orange);
+  --color-accent-soft: #fff1e3;
+  --color-accent-text: #a84b00;
+  --color-on-accent: #17201b;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f7f6;
+  --color-surface-sunken: #edf1ee;
+  --color-scrim: rgb(23 32 27 / 48%);
+
+  /* Text */
+  --color-text: #17201b;
+  --color-text-muted: #5b6660;
+  --color-text-disabled: #8c9690;
+  --color-text-inverse: #ffffff;
+  --color-text-link: var(--color-primary);
+
+  /* Borders */
+  --color-border: #dde3df;
+  --color-border-strong: #8a9690;
+  --color-focus: var(--color-primary);
+
+  /* Status */
+  --color-success: #1b7a43;
+  --color-success-soft: #e7f4ec;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fff4db;
+  --color-error: #c62828;
+  --color-error-soft: #fdecec;
+  --color-info: #1f5fa8;
+  --color-info-soft: #e8f0fa;
+  --color-rating: var(--color-accent);
+
+  /* Synthetic map (FND-25) */
+  --color-map-land: #eef2ea;
+  --color-map-block: #e3e9df;
+  --color-map-park: #d3e8d8;
+  --color-map-water: #cde2ee;
+  --color-map-road: #ffffff;
+  --color-map-road-edge: #d6ddd3;
+  --color-map-label: #5b6660;
+  --color-map-route: var(--color-primary);
+  --color-map-driver: var(--color-accent);
+
+  /* Type (FND-13) */
+  --font-family-base: "Poppins", system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
+  --font-size-2xs: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 28px;
+  --font-line-height-2xs: 16px;
+  --font-line-height-xs: 16px;
+  --font-line-height-sm: 20px;
+  --font-line-height-md: 24px;
+  --font-line-height-lg: 26px;
+  --font-line-height-xl: 30px;
+  --font-line-height-2xl: 36px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing: 4 px base */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgb(23 32 27 / 6%), 0 1px 4px rgb(23 32 27 / 6%);
+  --shadow-2: 0 4px 16px rgb(23 32 27 / 12%);
+  --shadow-3: 0 -8px 32px rgb(23 32 27 / 18%);
+
+  /* Sizes */
+  --size-touch-target: 48px;
+  --size-bottom-nav: 64px;
+  --size-side-nav: 240px;
+  --size-side-panel: 380px;
+  --size-content-max: 1440px;
+
+  /* Motion */
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}

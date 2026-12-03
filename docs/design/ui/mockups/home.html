@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubigo mockup — Home</title>
+<!-- Mockup only: Poppins (FND-13) from Google Fonts. The app bundles the font itself. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+    .rest-grid { display: grid; gap: var(--space-6); }
+    .bike-meta .icon { vertical-align: -3px; }
+    .home-head .logo { height: 34px; }
+    .home-head .address-button { flex: 1; }
+    .closed-note { margin: var(--space-2) 0 var(--space-4); }
+    @media (min-width: 600px) {
+      .rest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+      .tablet-head .search { flex: 1; max-width: 520px; }
+      .tablet-head .address-button { max-width: 340px; }
+      .category { width: 84px; }
+      .category .tile { width: 76px; height: 76px; }
+      .rest-card.is-compact { width: 280px; }
+    }</style>
+</head>
+<body>
+<!-- Approved at the I01 stage gate on 2026-12-03 (FND-36, FND-44). -->
+
+<div class="app with-bottom-nav">
+  <nav class="side-nav" aria-label="Main"><svg class="logo " viewBox="624 297 1312 848" role="img" aria-label="Ubigo"><image href="../../brand/ubigo-logo.svg" width="2560" height="1440"/></svg><a href="#" class="is-active"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#" class=""><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>Search</a><a href="#" class=""><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Orders</a><a href="#" class=""><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile</a>
+    <div class="foot"><a href="#"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Support chat</a></div></nav>
+  <main class="main">
+    <header class="topbar home-head only-phone">
+      <svg class="logo " viewBox="624 297 1312 848" role="img" aria-label="Ubigo"><image href="../../brand/ubigo-logo.svg" width="2560" height="1440"/></svg>
+      <button class="address-button"><span class="lines"><span class="label">Deliver to</span><span class="value">Rruga Myslym Shyri 24, Tirana</span></span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="icon-button is-muted" aria-label="Notifications"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>
+    </header>
+    <header class="topbar tablet-head only-tablet">
+      <button class="address-button"><span class="pin-dot"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="lines"><span class="label">Deliver to</span><span class="value">Rruga Myslym Shyri 24, Tirana</span></span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="search"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span>Search restaurants or dishes</span></div>
+      <span class="spacer"></span>
+      <button class="icon-button is-muted" aria-label="Notifications"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>
+      <a class="btn btn-outline btn-sm" href="#">Sign in</a>
+    </header>
+    <div class="section only-phone" style="padding-top:0;padding-bottom:0">
+      <div class="search"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span>Search restaurants or dishes</span></div>
+    </div>
+    <section class="section">
+      <div class="scroll-x"><a class="category is-selected"><span class="tile"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e3f1e8"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <g fill="#1e6f4d"><rect x="56" y="36" width="20" height="20" rx="6"/><rect x="84" y="36" width="20" height="20" rx="6" fill="#ff7a00"/>
+  <rect x="56" y="64" width="20" height="20" rx="6" fill="#ff7a00"/><rect x="84" y="64" width="20" height="20" rx="6"/></g></svg></span>All</a><a class="category "><span class="tile"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff1e3"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><ellipse cx="70" cy="58" rx="6" ry="3.4" fill="#3f8f4a" transform="rotate(-30 70 58)"/><ellipse cx="92" cy="60" rx="6" ry="3.4" fill="#3f8f4a" transform="rotate(-30 92 60)"/><ellipse cx="82" cy="46" rx="6" ry="3.4" fill="#3f8f4a" transform="rotate(-30 82 46)"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg></span>Pizza</a><a class="category "><span class="tile"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff5d6"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <circle cx="80" cy="60" r="37" fill="#e7b25e"/>
+  <g fill="none" stroke="#c98a36" stroke-width="2.4"><circle cx="80" cy="60" r="29"/><circle cx="80" cy="60" r="21"/><circle cx="80" cy="60" r="13"/><circle cx="80" cy="60" r="5"/></g>
+  <path d="M80 60 L117 52 A37 37 0 0 1 113 77 Z" fill="#f2ce8a" stroke="#fff" stroke-width="2"/>
+  <path d="M80 60 L117 52" stroke="#c98a36" stroke-width="1.5"/></svg></span>Byrek</a><a class="category "><span class="tile"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#f4ece0"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <g transform="rotate(-24 80 60)">
+    <rect x="22" y="49" width="118" height="3" rx="1.5" fill="#8b6b4a"/>
+    <rect x="34" y="40" width="16" height="20" rx="5" fill="#7a3e22"/><rect x="52" y="42" width="10" height="16" rx="3" fill="#d9472b"/>
+    <rect x="64" y="40" width="16" height="20" rx="5" fill="#8a4626"/><rect x="82" y="42" width="10" height="16" rx="3" fill="#4e9a4a"/>
+    <rect x="94" y="40" width="16" height="20" rx="5" fill="#7a3e22"/><rect x="112" y="42" width="9" height="16" rx="3" fill="#f2c14e"/>
+    <rect x="22" y="73" width="118" height="3" rx="1.5" fill="#8b6b4a"/>
+    <rect x="38" y="64" width="16" height="20" rx="5" fill="#8a4626"/><rect x="56" y="66" width="10" height="16" rx="3" fill="#f2c14e"/>
+    <rect x="68" y="64" width="16" height="20" rx="5" fill="#7a3e22"/><rect x="86" y="66" width="10" height="16" rx="3" fill="#d9472b"/>
+    <rect x="98" y="64" width="16" height="20" rx="5" fill="#8a4626"/>
+  </g>
+  <path d="M104 86a12 12 0 0 1 22 0z" fill="#f7dd4a" stroke="#e8c22e" stroke-width="1.5"/></svg></span>Grill</a><a class="category "><span class="tile"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fde6e1"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <path d="M42 58c0-20 17-32 38-32s38 12 38 32z" fill="#e4a04b"/>
+  <g fill="#fff2d6"><ellipse cx="66" cy="38" rx="2.4" ry="1.3"/><ellipse cx="80" cy="34" rx="2.4" ry="1.3"/><ellipse cx="94" cy="39" rx="2.4" ry="1.3"/><ellipse cx="74" cy="46" rx="2.4" ry="1.3"/><ellipse cx="88" cy="47" rx="2.4" ry="1.3"/></g>
+  <path d="M38 60q6 7 12 0t12 0 12 0 12 0 12 0 12 0 12 0v4H38z" fill="#5daa4e"/>
+  <path d="M42 64h76l-6 9-6-5-8 7-8-6-8 6-8-6-8 6-8-6-6 5z" fill="#f7c53a"/>
+  <rect x="40" y="66" width="80" height="14" rx="7" fill="#6a3a22"/>
+  <rect x="44" y="80" width="72" height="5" rx="2.5" fill="#d9472b"/>
+  <rect x="42" y="84" width="76" height="13" rx="6.5" fill="#d9923f"/></svg></span>Burgers</a><a class="category "><span class="tile"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e4eff7"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <circle cx="56" cy="66" r="17" fill="#22302a"/><circle cx="56" cy="66" r="13" fill="#fff"/>
+  <circle cx="56" cy="66" r="6.5" fill="#ff8a3d"/><circle cx="60" cy="62" r="2.4" fill="#5daa4e"/>
+  <circle cx="80" cy="52" r="17" fill="#22302a"/><circle cx="80" cy="52" r="13" fill="#fff"/>
+  <circle cx="80" cy="52" r="6.5" fill="#ff8a3d"/><circle cx="84" cy="48" r="2.4" fill="#5daa4e"/>
+  <circle cx="104" cy="66" r="17" fill="#22302a"/><circle cx="104" cy="66" r="13" fill="#fff"/>
+  <circle cx="104" cy="66" r="6.5" fill="#ff8a3d"/><circle cx="108" cy="62" r="2.4" fill="#5daa4e"/><path d="M36 96 124 80M40 102l88-14" stroke="#c9a06a" stroke-width="3.5" stroke-linecap="round"/></svg></span>Sushi</a><a class="category "><span class="tile"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e3f1e8"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <g><ellipse cx="62" cy="56" rx="13" ry="9" fill="#7cc061"/><circle cx="84" cy="50" r="8" fill="#e2553b"/><ellipse cx="100" cy="56" rx="11" ry="8" fill="#b5d66b"/><ellipse cx="78" cy="58" rx="9" ry="6" fill="#fff"/><circle cx="78" cy="58" r="3.5" fill="#f7c53a"/><circle cx="94" cy="47" r="4" fill="#f2994a"/></g>
+  <path d="M34 60h92a46 34 0 0 1-92 0z" fill="#1e6f4d"/><path d="M34 60h92" stroke="#17533a" stroke-width="3" stroke-linecap="round"/></svg></span>Healthy</a><a class="category "><span class="tile"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#f4ece0"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <ellipse cx="80" cy="94" rx="40" ry="7" fill="#efe6d8"/>
+  <path d="M100 58a10 10 0 0 1 0 20" stroke="#fff" stroke-width="5" fill="none"/>
+  <path d="M100 58a10 10 0 0 1 0 20" stroke="#d7cbb8" stroke-width="1.5" fill="none"/>
+  <path d="M54 50h50v20a22 22 0 0 1-22 22h-6a22 22 0 0 1-22-22z" fill="#fff" stroke="#d7cbb8" stroke-width="1.5"/>
+  <ellipse cx="79" cy="50" rx="25" ry="5" fill="#7a4a2a"/>
+  <path d="M70 40q-4-6 0-11t0-11M84 40q-4-6 0-11t0-11" stroke="#c9b9a3" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span>Coffee</a><a class="category "><span class="tile"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#efe8f6"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <path d="M54 64h52l-6 34H60z" fill="#f2994a"/>
+  <path d="M62 64l3 34M72 64l1 34M80 64v34M88 64l-1 34M98 64l-3 34" stroke="#e07f2c" stroke-width="2"/>
+  <ellipse cx="80" cy="62" rx="30" ry="10" fill="#f9d3df"/><ellipse cx="80" cy="51" rx="23" ry="9" fill="#fbe0e8"/>
+  <ellipse cx="80" cy="41" rx="14" ry="7" fill="#fdeaf0"/><circle cx="80" cy="30" r="6" fill="#c62828"/>
+  <path d="M80 24q3-6 8-7" stroke="#3f8f4a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Desserts</a></div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="section-head"><h2 class="t-title-m">Quick to your door</h2><a class="link t-body" href="#">See all</a></div>
+      <div class="scroll-x">
+  <a href="restaurant.html" class="rest-card is-compact ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff5d6"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <circle cx="80" cy="60" r="37" fill="#e7b25e"/>
+  <g fill="none" stroke="#c98a36" stroke-width="2.4"><circle cx="80" cy="60" r="29"/><circle cx="80" cy="60" r="21"/><circle cx="80" cy="60" r="13"/><circle cx="80" cy="60" r="5"/></g>
+  <path d="M80 60 L117 52 A37 37 0 0 1 113 77 Z" fill="#f2ce8a" stroke="#fff" stroke-width="2"/>
+  <path d="M80 60 L117 52" stroke="#c98a36" stroke-width="1.5"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15–25 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Byrektore Lulja</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.8</span></div>
+      <div class="meta"><span>Byrek · Bakery</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 100&nbsp;ALL</span></div>
+    </div>
+  </a>
+  <a href="restaurant.html" class="rest-card is-compact ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#f4ece0"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <ellipse cx="80" cy="94" rx="40" ry="7" fill="#efe6d8"/>
+  <path d="M100 58a10 10 0 0 1 0 20" stroke="#fff" stroke-width="5" fill="none"/>
+  <path d="M100 58a10 10 0 0 1 0 20" stroke="#d7cbb8" stroke-width="1.5" fill="none"/>
+  <path d="M54 50h50v20a22 22 0 0 1-22 22h-6a22 22 0 0 1-22-22z" fill="#fff" stroke="#d7cbb8" stroke-width="1.5"/>
+  <ellipse cx="79" cy="50" rx="25" ry="5" fill="#7a4a2a"/>
+  <path d="M70 40q-4-6 0-11t0-11M84 40q-4-6 0-11t0-11" stroke="#c9b9a3" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15–25 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Kafe Drita</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.7</span></div>
+      <div class="meta"><span>Coffee · Breakfast</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 100&nbsp;ALL</span></div>
+    </div>
+  </a>
+  <a href="restaurant.html" class="rest-card is-compact ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fde6e1"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <path d="M42 58c0-20 17-32 38-32s38 12 38 32z" fill="#e4a04b"/>
+  <g fill="#fff2d6"><ellipse cx="66" cy="38" rx="2.4" ry="1.3"/><ellipse cx="80" cy="34" rx="2.4" ry="1.3"/><ellipse cx="94" cy="39" rx="2.4" ry="1.3"/><ellipse cx="74" cy="46" rx="2.4" ry="1.3"/><ellipse cx="88" cy="47" rx="2.4" ry="1.3"/></g>
+  <path d="M38 60q6 7 12 0t12 0 12 0 12 0 12 0 12 0 12 0v4H38z" fill="#5daa4e"/>
+  <path d="M42 64h76l-6 9-6-5-8 7-8-6-8 6-8-6-8 6-8-6-6 5z" fill="#f7c53a"/>
+  <rect x="40" y="66" width="80" height="14" rx="7" fill="#6a3a22"/>
+  <rect x="44" y="80" width="72" height="5" rx="2.5" fill="#d9472b"/>
+  <rect x="42" y="84" width="76" height="13" rx="6.5" fill="#d9923f"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20–30 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Kodra Burger Co.</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.5</span></div>
+      <div class="meta"><span>Burgers</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 150&nbsp;ALL</span></div>
+    </div>
+  </a>
+  <a href="restaurant.html" class="rest-card is-compact ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff1e3"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><circle cx="70" cy="56" r="5.2" fill="#a3301f"/><circle cx="92" cy="58" r="5.2" fill="#a3301f"/><circle cx="80" cy="74" r="5.2" fill="#a3301f"/><circle cx="66" cy="42" r="5.2" fill="#a3301f"/><circle cx="94" cy="42" r="5.2" fill="#a3301f"/><circle cx="80" cy="52" r="5.2" fill="#a3301f"/><circle cx="104" cy="66" r="5.2" fill="#a3301f"/><circle cx="58" cy="68" r="5.2" fill="#a3301f"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>25–35 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Pizzeria Vesa</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.7</span></div>
+      <div class="meta"><span>Pizza · Italian</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 150&nbsp;ALL</span></div>
+    </div>
+  </a></div>
+    </section>
+    <section class="section" style="padding-top:var(--space-2)">
+      <div class="section-head"><h2 class="t-title-m">All restaurants</h2><span class="muted t-caption">7 deliver to you</span></div>
+      <div class="rest-grid">
+  <a href="restaurant.html" class="rest-card  ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff1e3"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/><circle cx="80" cy="60" r="38" fill="#e3a24c"/><circle cx="80" cy="60" r="32" fill="#d9472b"/><circle cx="68" cy="50" r="10" fill="#f9dc8c"/><circle cx="92" cy="48" r="9" fill="#f9dc8c"/><circle cx="80" cy="68" r="11" fill="#f9dc8c"/><circle cx="64" cy="72" r="8" fill="#f9dc8c"/><circle cx="98" cy="70" r="9" fill="#f9dc8c"/><circle cx="80" cy="40" r="6" fill="#f9dc8c"/><circle cx="70" cy="56" r="5.2" fill="#a3301f"/><circle cx="92" cy="58" r="5.2" fill="#a3301f"/><circle cx="80" cy="74" r="5.2" fill="#a3301f"/><circle cx="66" cy="42" r="5.2" fill="#a3301f"/><circle cx="94" cy="42" r="5.2" fill="#a3301f"/><circle cx="80" cy="52" r="5.2" fill="#a3301f"/><circle cx="104" cy="66" r="5.2" fill="#a3301f"/><circle cx="58" cy="68" r="5.2" fill="#a3301f"/>
+    <path d="M80 22v76M47 41l66 38M47 79l66-38" stroke="#e3a24c" stroke-width="1.2" opacity=".7"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>25–35 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Pizzeria Vesa</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.7</span></div>
+      <div class="meta"><span>Pizza · Italian</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 150&nbsp;ALL</span></div>
+    </div>
+  </a>
+  <a href="restaurant.html" class="rest-card  ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fff5d6"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <circle cx="80" cy="60" r="37" fill="#e7b25e"/>
+  <g fill="none" stroke="#c98a36" stroke-width="2.4"><circle cx="80" cy="60" r="29"/><circle cx="80" cy="60" r="21"/><circle cx="80" cy="60" r="13"/><circle cx="80" cy="60" r="5"/></g>
+  <path d="M80 60 L117 52 A37 37 0 0 1 113 77 Z" fill="#f2ce8a" stroke="#fff" stroke-width="2"/>
+  <path d="M80 60 L117 52" stroke="#c98a36" stroke-width="1.5"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15–25 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Byrektore Lulja</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.8</span></div>
+      <div class="meta"><span>Byrek · Bakery</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 100&nbsp;ALL</span></div>
+    </div>
+  </a>
+  <a href="restaurant.html" class="rest-card  ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#f4ece0"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <g transform="rotate(-24 80 60)">
+    <rect x="22" y="49" width="118" height="3" rx="1.5" fill="#8b6b4a"/>
+    <rect x="34" y="40" width="16" height="20" rx="5" fill="#7a3e22"/><rect x="52" y="42" width="10" height="16" rx="3" fill="#d9472b"/>
+    <rect x="64" y="40" width="16" height="20" rx="5" fill="#8a4626"/><rect x="82" y="42" width="10" height="16" rx="3" fill="#4e9a4a"/>
+    <rect x="94" y="40" width="16" height="20" rx="5" fill="#7a3e22"/><rect x="112" y="42" width="9" height="16" rx="3" fill="#f2c14e"/>
+    <rect x="22" y="73" width="118" height="3" rx="1.5" fill="#8b6b4a"/>
+    <rect x="38" y="64" width="16" height="20" rx="5" fill="#8a4626"/><rect x="56" y="66" width="10" height="16" rx="3" fill="#f2c14e"/>
+    <rect x="68" y="64" width="16" height="20" rx="5" fill="#7a3e22"/><rect x="86" y="66" width="10" height="16" rx="3" fill="#d9472b"/>
+    <rect x="98" y="64" width="16" height="20" rx="5" fill="#8a4626"/>
+  </g>
+  <path d="M104 86a12 12 0 0 1 22 0z" fill="#f7dd4a" stroke="#e8c22e" stroke-width="1.5"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30–40 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Zgara e Agimit</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.6</span></div>
+      <div class="meta"><span>Grill · Albanian</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 200&nbsp;ALL</span></div>
+    </div>
+  </a>
+  <a href="restaurant.html" class="rest-card  ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#fde6e1"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <path d="M42 58c0-20 17-32 38-32s38 12 38 32z" fill="#e4a04b"/>
+  <g fill="#fff2d6"><ellipse cx="66" cy="38" rx="2.4" ry="1.3"/><ellipse cx="80" cy="34" rx="2.4" ry="1.3"/><ellipse cx="94" cy="39" rx="2.4" ry="1.3"/><ellipse cx="74" cy="46" rx="2.4" ry="1.3"/><ellipse cx="88" cy="47" rx="2.4" ry="1.3"/></g>
+  <path d="M38 60q6 7 12 0t12 0 12 0 12 0 12 0 12 0 12 0v4H38z" fill="#5daa4e"/>
+  <path d="M42 64h76l-6 9-6-5-8 7-8-6-8 6-8-6-8 6-8-6-6 5z" fill="#f7c53a"/>
+  <rect x="40" y="66" width="80" height="14" rx="7" fill="#6a3a22"/>
+  <rect x="44" y="80" width="72" height="5" rx="2.5" fill="#d9472b"/>
+  <rect x="42" y="84" width="76" height="13" rx="6.5" fill="#d9923f"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20–30 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Kodra Burger Co.</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.5</span></div>
+      <div class="meta"><span>Burgers</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 150&nbsp;ALL</span></div>
+    </div>
+  </a>
+  <a href="restaurant.html" class="rest-card  ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e4eff7"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <circle cx="56" cy="66" r="17" fill="#22302a"/><circle cx="56" cy="66" r="13" fill="#fff"/>
+  <circle cx="56" cy="66" r="6.5" fill="#ff8a3d"/><circle cx="60" cy="62" r="2.4" fill="#5daa4e"/>
+  <circle cx="80" cy="52" r="17" fill="#22302a"/><circle cx="80" cy="52" r="13" fill="#fff"/>
+  <circle cx="80" cy="52" r="6.5" fill="#ff8a3d"/><circle cx="84" cy="48" r="2.4" fill="#5daa4e"/>
+  <circle cx="104" cy="66" r="17" fill="#22302a"/><circle cx="104" cy="66" r="13" fill="#fff"/>
+  <circle cx="104" cy="66" r="6.5" fill="#ff8a3d"/><circle cx="108" cy="62" r="2.4" fill="#5daa4e"/><path d="M36 96 124 80M40 102l88-14" stroke="#c9a06a" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>35–45 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Hana Sushi Bar</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.4</span></div>
+      <div class="meta"><span>Sushi · Asian</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 250&nbsp;ALL</span></div>
+    </div>
+  </a>
+  <a href="restaurant.html" class="rest-card  ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#e3f1e8"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <g><ellipse cx="62" cy="56" rx="13" ry="9" fill="#7cc061"/><circle cx="84" cy="50" r="8" fill="#e2553b"/><ellipse cx="100" cy="56" rx="11" ry="8" fill="#b5d66b"/><ellipse cx="78" cy="58" rx="9" ry="6" fill="#fff"/><circle cx="78" cy="58" r="3.5" fill="#f7c53a"/><circle cx="94" cy="47" r="4" fill="#f2994a"/></g>
+  <path d="M34 60h92a46 34 0 0 1-92 0z" fill="#1e6f4d"/><path d="M34 60h92" stroke="#17533a" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20–30 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Bowl &amp; Leaf</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.6</span></div>
+      <div class="meta"><span>Healthy · Salads</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 150&nbsp;ALL</span></div>
+    </div>
+  </a>
+  <a href="restaurant.html" class="rest-card  ">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#f4ece0"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <ellipse cx="80" cy="94" rx="40" ry="7" fill="#efe6d8"/>
+  <path d="M100 58a10 10 0 0 1 0 20" stroke="#fff" stroke-width="5" fill="none"/>
+  <path d="M100 58a10 10 0 0 1 0 20" stroke="#d7cbb8" stroke-width="1.5" fill="none"/>
+  <path d="M54 50h50v20a22 22 0 0 1-22 22h-6a22 22 0 0 1-22-22z" fill="#fff" stroke="#d7cbb8" stroke-width="1.5"/>
+  <ellipse cx="79" cy="50" rx="25" ry="5" fill="#7a4a2a"/>
+  <path d="M70 40q-4-6 0-11t0-11M84 40q-4-6 0-11t0-11" stroke="#c9b9a3" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <span class="badge badge-surface time-badge"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15–25 min</span>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Kafe Drita</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.7</span></div>
+      <div class="meta"><span>Coffee · Breakfast</span><span class="sep"></span>
+        <span><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3.5-8h3M8 9h4M15 9l3.5 8"/></svg></span><span>Delivery 100&nbsp;ALL</span></div>
+    </div>
+  </a></div>
+      <h2 class="t-title-m" style="margin-top:var(--space-8)">Closed now</h2>
+      <p class="muted closed-note">You can look at the menu, but these restaurants cannot take orders right now.</p>
+      <div class="rest-grid">
+  <a href="restaurant.html" class="rest-card  is-closed">
+    <div class="media"><svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <rect x="-400" y="-300" width="960" height="720" fill="#efe8f6"/>
+  <circle cx="-40" cy="10" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="30" r="3" fill="#fff" opacity=".6"/><circle cx="190" cy="104" r="2.5" fill="#fff" opacity=".6"/><circle cx="-20" cy="96" r="3" fill="#fff" opacity=".6"/>
+  <circle cx="18" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="142" cy="98" r="4" fill="#fff" opacity=".6"/>
+  <circle cx="138" cy="22" r="2" fill="#fff" opacity=".6"/><circle cx="24" cy="100" r="2.5" fill="#fff" opacity=".6"/>
+  <circle cx="80" cy="60" r="47" fill="#fff" opacity=".55"/>
+  <path d="M54 64h52l-6 34H60z" fill="#f2994a"/>
+  <path d="M62 64l3 34M72 64l1 34M80 64v34M88 64l-1 34M98 64l-3 34" stroke="#e07f2c" stroke-width="2"/>
+  <ellipse cx="80" cy="62" rx="30" ry="10" fill="#f9d3df"/><ellipse cx="80" cy="51" rx="23" ry="9" fill="#fbe0e8"/>
+  <ellipse cx="80" cy="41" rx="14" ry="7" fill="#fdeaf0"/><circle cx="80" cy="30" r="6" fill="#c62828"/>
+  <path d="M80 24q3-6 8-7" stroke="#3f8f4a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <div class="closed-label"><span class="badge badge-surface">Closed</span></div>
+    </div>
+    <div>
+      <div class="name-row"><span class="name">Mira Sweets</span>
+        <span class="rating t-caption"><svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>4.9</span></div>
+      <div class="meta"><span>Desserts</span><span class="sep"></span>
+        <span class="accent-text strong">Opens tomorrow at 08:00</span></div>
+    </div>
+  </a></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Main"><a href="#" class="is-active"><span class="pill"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a><a href="#" class=""><span class="pill"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></span>Search</a><a href="#" class=""><span class="pill"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>Orders</a><a href="#" class=""><span class="pill"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>Profile</a></nav>
+</div>
+</body>
+</html>

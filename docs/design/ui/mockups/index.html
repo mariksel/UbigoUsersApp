@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubigo mockup — Index</title>
+<!-- Mockup only: Poppins (FND-13) from Google Fonts. The app bundles the font itself. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+    body { background: var(--color-surface-muted); }
+    .wrap-i { max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-4); }
+    .head-i { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-6); }
+    .head-i .logo { height: 56px; }
+    .screens { display: grid; gap: var(--space-4); }
+    .screen { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-4); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-1); align-items: start; }
+    .screen img { display: block; width: 100%; border-radius: var(--radius-sm); box-shadow: 0 0 0 1px var(--color-border); }
+    .screen .tab { grid-column: 1 / -1; }
+    .screen h2 a { color: inherit; text-decoration: none; }
+    .shots { display: flex; gap: var(--space-3); margin-top: var(--space-2); flex-wrap: wrap; }
+    @media (min-width: 600px) {
+      .wrap-i { padding: var(--space-10) var(--space-8); }
+      .screen { grid-template-columns: 140px 1fr 360px; }
+      .screen .tab { grid-column: auto; }
+    }</style>
+</head>
+<body>
+<!-- Approved at the I01 stage gate on 2026-12-03 (FND-36, FND-44). -->
+
+<div class="wrap-i">
+  <header class="head-i"><svg class="logo " viewBox="624 297 1312 848" role="img" aria-label="Ubigo"><image href="../../brand/ubigo-logo.svg" width="2560" height="1440"/></svg><div><h1 class="t-title-l">Ubigo Users App — key screen mockups</h1>
+    <p class="muted">Approved at the I01 stage gate on 2026-12-03 (FND-36), with the changes of FND-37 to FND-41. Each screen is one responsive HTML file: phone below 600 px, tablet from 600 px.</p></div></header>
+  <p style="margin-bottom:var(--space-6)"><a class="link" href="components.html">Component gallery</a> · <a class="link" href="README.md">README</a> · <a class="link" href="../design-system.md">Design system</a></p>
+  <div class="screens">
+    <section class="screen">
+      <a href="home.html"><img src="screenshots/home-phone.png" alt="Home — discover, phone"></a>
+      <div><h2 class="t-title-s"><a href="home.html">Home — discover</a></h2><p class="muted">Address, search, categories, restaurant cards, closed restaurants (FND-14: browsing without sign-in).</p>
+        <div class="shots"><a class="link t-caption" href="home.html">Open mockup</a><a class="link t-caption" href="screenshots/home-phone.png">Phone PNG</a><a class="link t-caption" href="screenshots/home-tablet.png">Tablet PNG</a></div></div>
+      <a class="tab" href="home.html"><img src="screenshots/home-tablet.png" alt="Home — discover, tablet"></a>
+    </section>
+    <section class="screen">
+      <a href="restaurant.html"><img src="screenshots/restaurant-phone.png" alt="Restaurant and menu, phone"></a>
+      <div><h2 class="t-title-s"><a href="restaurant.html">Restaurant and menu</a></h2><p class="muted">Restaurant facts, menu categories, item rows, cart bar on phone, order panel on tablet.</p>
+        <div class="shots"><a class="link t-caption" href="restaurant.html">Open mockup</a><a class="link t-caption" href="screenshots/restaurant-phone.png">Phone PNG</a><a class="link t-caption" href="screenshots/restaurant-tablet.png">Tablet PNG</a></div></div>
+      <a class="tab" href="restaurant.html"><img src="screenshots/restaurant-tablet.png" alt="Restaurant and menu, tablet"></a>
+    </section>
+    <section class="screen">
+      <a href="item-options.html"><img src="screenshots/item-options-phone.png" alt="Item options sheet, phone"></a>
+      <div><h2 class="t-title-s"><a href="item-options.html">Item options sheet</a></h2><p class="muted">Required and optional option groups, quantity stepper, add to cart.</p>
+        <div class="shots"><a class="link t-caption" href="item-options.html">Open mockup</a><a class="link t-caption" href="screenshots/item-options-phone.png">Phone PNG</a><a class="link t-caption" href="screenshots/item-options-tablet.png">Tablet PNG</a></div></div>
+      <a class="tab" href="item-options.html"><img src="screenshots/item-options-tablet.png" alt="Item options sheet, tablet"></a>
+    </section>
+    <section class="screen">
+      <a href="cart.html"><img src="screenshots/cart-phone.png" alt="Cart, phone"></a>
+      <div><h2 class="t-title-s"><a href="cart.html">Cart</a></h2><p class="muted">One-restaurant cart, quantities, note for the restaurant, price summary.</p>
+        <div class="shots"><a class="link t-caption" href="cart.html">Open mockup</a><a class="link t-caption" href="screenshots/cart-phone.png">Phone PNG</a><a class="link t-caption" href="screenshots/cart-tablet.png">Tablet PNG</a></div></div>
+      <a class="tab" href="cart.html"><img src="screenshots/cart-tablet.png" alt="Cart, tablet"></a>
+    </section>
+    <section class="screen">
+      <a href="checkout.html"><img src="screenshots/checkout-phone.png" alt="Checkout (signed out), phone"></a>
+      <div><h2 class="t-title-s"><a href="checkout.html">Checkout (signed out)</a></h2><p class="muted">Address, time, cash on delivery (FND-8), sign-in prompt (FND-14).</p>
+        <div class="shots"><a class="link t-caption" href="checkout.html">Open mockup</a><a class="link t-caption" href="screenshots/checkout-phone.png">Phone PNG</a><a class="link t-caption" href="screenshots/checkout-tablet.png">Tablet PNG</a></div></div>
+      <a class="tab" href="checkout.html"><img src="screenshots/checkout-tablet.png" alt="Checkout (signed out), tablet"></a>
+    </section>
+    <section class="screen">
+      <a href="sign-in-phone.html"><img src="screenshots/sign-in-phone-phone.png" alt="Sign in at checkout — phone, phone"></a>
+      <div><h2 class="t-title-s"><a href="sign-in-phone.html">Sign in at checkout — phone</a></h2><p class="muted">Phone number with fixed +355 prefix (FND-9, FND-11).</p>
+        <div class="shots"><a class="link t-caption" href="sign-in-phone.html">Open mockup</a><a class="link t-caption" href="screenshots/sign-in-phone-phone.png">Phone PNG</a><a class="link t-caption" href="screenshots/sign-in-phone-tablet.png">Tablet PNG</a></div></div>
+      <a class="tab" href="sign-in-phone.html"><img src="screenshots/sign-in-phone-tablet.png" alt="Sign in at checkout — phone, tablet"></a>
+    </section>
+    <section class="screen">
+      <a href="sign-in-code.html"><img src="screenshots/sign-in-code-phone.png" alt="Sign in at checkout — SMS code, phone"></a>
+      <div><h2 class="t-title-s"><a href="sign-in-code.html">Sign in at checkout — SMS code</a></h2><p class="muted">Six-digit code, resend after 30 s; the fake SMS shown as an in-app banner (FND-27); verifying returns to checkout (FND-38).</p>
+        <div class="shots"><a class="link t-caption" href="sign-in-code.html">Open mockup</a><a class="link t-caption" href="screenshots/sign-in-code-phone.png">Phone PNG</a><a class="link t-caption" href="screenshots/sign-in-code-tablet.png">Tablet PNG</a></div></div>
+      <a class="tab" href="sign-in-code.html"><img src="screenshots/sign-in-code-tablet.png" alt="Sign in at checkout — SMS code, tablet"></a>
+    </section>
+    <section class="screen">
+      <a href="tracking-waiting.html"><img src="screenshots/tracking-waiting-phone.png" alt="Tracking — waiting for the restaurant, phone"></a>
+      <div><h2 class="t-title-s"><a href="tracking-waiting.html">Tracking — waiting for the restaurant</a></h2><p class="muted">Status stepper, cancel while waiting (FND-15, FND-16), support chat entry (FND-17).</p>
+        <div class="shots"><a class="link t-caption" href="tracking-waiting.html">Open mockup</a><a class="link t-caption" href="screenshots/tracking-waiting-phone.png">Phone PNG</a><a class="link t-caption" href="screenshots/tracking-waiting-tablet.png">Tablet PNG</a></div></div>
+      <a class="tab" href="tracking-waiting.html"><img src="screenshots/tracking-waiting-tablet.png" alt="Tracking — waiting for the restaurant, tablet"></a>
+    </section>
+    <section class="screen">
+      <a href="tracking.html"><img src="screenshots/tracking-phone.png" alt="Tracking — on the way, phone"></a>
+      <div><h2 class="t-title-s"><a href="tracking.html">Tracking — on the way</a></h2><p class="muted">Synthetic map with the driver (FND-25), no cancel after acceptance, notification banner.</p>
+        <div class="shots"><a class="link t-caption" href="tracking.html">Open mockup</a><a class="link t-caption" href="screenshots/tracking-phone.png">Phone PNG</a><a class="link t-caption" href="screenshots/tracking-tablet.png">Tablet PNG</a></div></div>
+      <a class="tab" href="tracking.html"><img src="screenshots/tracking-tablet.png" alt="Tracking — on the way, tablet"></a>
+    </section></div>
+</div>
+</body>
+</html>

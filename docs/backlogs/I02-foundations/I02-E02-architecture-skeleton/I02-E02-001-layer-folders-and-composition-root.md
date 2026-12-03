@@ -1,0 +1,42 @@
+# I02-E02-001 — Layer folders and composition root
+
+| Field | Value |
+| --- | --- |
+| ID | `I02-E02-001` |
+| Parent | [I02-E02 — Architecture skeleton](I02-E02-architecture-skeleton-backlog.md) |
+| Status | In Progress |
+| Priority | High |
+| Evidence | Approved; Planned |
+| Created | 2026-12-03 |
+| Last updated | 2026-12-03 |
+| Completed | Not completed |
+
+## Scope
+
+Create the five layer folders (domain, application-core, application, infrastructure, ui) and
+the composition root outside them that binds each port to its adapter, as the layers page says
+(FND-2, FND-21).
+
+## Acceptance criteria
+
+- A layer holds a folder for each module on the module map that has code in that layer, and no
+  other folder at its root.
+- The composition root is the only place that binds a port to an adapter.
+- The architecture checks pass.
+
+## Dependencies
+
+- [I02-E01-005 — Architecture checks](../I02-E01-repository-and-tooling/I02-E01-005-architecture-checks.md)
+
+## Sources and evidence
+
+- [Project foundation: FND-2](../../../design/decisions/project-foundation.md#fnd-2--stack-and-architecture-style)
+- [Project foundation: FND-21](../../../design/decisions/project-foundation.md#fnd-21--how-the-backend-is-mocked)
+- [Project foundation: O-1](../../../design/decisions/project-foundation.md#o-1--deliveriessimulator-stack-and-style)
+- [Layers](../../../design/architecture/layers.md)
+- [Module map](../../../design/modules/README.md)
+
+## Status history
+
+- 2026-12-03 — Created as Proposed.
+- 2026-12-03 — In Progress. Work started today, before I02-E01-005 was Done.
