@@ -1,0 +1,8 @@
+<a [routerLink]="order().link">
+    <span class="lead"><app-icon [name]="icons.Clock" /></span>
+    <span class="text">
+        <span class="title">{{ title }}</span>
+        <span class="status">{{ order().status }}</span>
+    </span>
+    <app-icon class="chevron" [name]="icons.ChevronRight" />
+</a>

@@ -1,0 +1,158 @@
+<h1 class="title">{{ heading }}</h1>
+<p class="intro">{{ text.intro }}</p>
+
+<p class="message" role="status" aria-live="polite">{{ message() }}</p>
+
+<section class="group" aria-labelledby="demo-clock">
+    <h2 class="group-title" id="demo-clock">{{ text.clock.heading }}</h2>
+    <div class="row">
+        @for (option of view().speeds; track option.speed) {
+        <button
+            type="button"
+            appChip
+            [isSelected]="option.isSelected"
+            [attr.aria-label]="option.name"
+            (click)="setSpeed(option.speed)"
+        >
+            {{ option.label }}
+        </button>
+        }
+    </div>
+</section>
+
+<section class="group" aria-labelledby="demo-orders">
+    <h2 class="group-title" id="demo-orders">{{ text.orders.heading }}</h2>
+    @if (view().orders.length === 0) {
+    <p class="note">{{ text.orders.none }}</p>
+    } @else {
+    <div class="choices" role="group" [attr.aria-label]="text.orders.choose">
+        @for (order of view().orders; track order.orderId) {
+        <button
+            type="button"
+            appChip
+            [isSelected]="order.isSelected"
+            (click)="chooseOrder(order.orderId)"
+        >
+            {{ order.label }}
+        </button>
+        }
+    </div>
+    }
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [disabled]="!view().canActOnOrder || isBusy()"
+            (click)="advanceOrder()"
+        >
+            {{ text.orders.advance }}
+        </button>
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="!view().canActOnOrder || isBusy()"
+            (click)="moveDriverOn()"
+        >
+            {{ text.orders.moveDriverOn }}
+        </button>
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="!view().canActOnOrder || isBusy()"
+            (click)="cancelAsSupport()"
+        >
+            {{ text.orders.cancelAsSupport }}
+        </button>
+    </div>
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="isBusy()"
+            (click)="declineNextOrder()"
+        >
+            {{ text.orders.declineNext }}
+        </button>
+        <button type="button" appButton [variant]="outline" (click)="refreshOrders()">
+            {{ text.orders.refresh }}
+        </button>
+    </div>
+</section>
+
+<section class="group" aria-labelledby="demo-support">
+    <h2 class="group-title" id="demo-support">{{ text.support.heading }}</h2>
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="isBusy()"
+            (click)="sendSupportReplyNow()"
+        >
+            {{ text.support.sendReplyNow }}
+        </button>
+    </div>
+</section>
+
+<section class="group" aria-labelledby="demo-account">
+    <h2 class="group-title" id="demo-account">{{ text.account.heading }}</h2>
+    <div class="row">
+        <button type="button" appButton [variant]="secondary" (click)="showSmsCode()">
+            {{ text.account.showSmsCode }}
+        </button>
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="isBusy()"
+            (click)="endSession()"
+        >
+            {{ text.account.endSession }}
+        </button>
+    </div>
+    @if (view().smsCodeLine !== '') {
+    <p class="note">{{ view().smsCodeLine }}</p>
+    }
+</section>
+
+<section class="group" aria-labelledby="demo-failures">
+    <h2 class="group-title" id="demo-failures">{{ text.failures.heading }}</h2>
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="view().isNextCallFailing"
+            (click)="failNextCall()"
+        >
+            {{ text.failures.failNextCall }}
+        </button>
+    </div>
+    @if (view().isNextCallFailing) {
+    <p class="note">{{ text.failures.armed }}</p>
+    }
+</section>
+
+<section class="group" aria-labelledby="demo-reset">
+    <h2 class="group-title" id="demo-reset">{{ text.reset.heading }}</h2>
+    @if (isConfirmingReset()) {
+    <p class="note">{{ text.reset.confirmQuestion }}</p>
+    <div class="row">
+        <button type="button" appButton [variant]="danger" [disabled]="isBusy()" (click)="reset()">
+            {{ text.reset.confirm }}
+        </button>
+        <button type="button" appButton [variant]="outline" (click)="keepData()">
+            {{ text.reset.cancel }}
+        </button>
+    </div>
+    } @else {
+    <div class="row">
+        <button type="button" appButton [variant]="danger" (click)="askToReset()">
+            {{ text.reset.reset }}
+        </button>
+    </div>
+    }
+</section>

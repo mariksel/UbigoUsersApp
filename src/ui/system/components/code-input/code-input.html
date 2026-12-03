@@ -1,0 +1,25 @@
+<label class="field-label" [for]="id">{{ label() }}</label>
+<div class="code" [class.is-invalid]="error() !== ''">
+    <div class="boxes" aria-hidden="true">
+        @for (box of boxes(); track box.position) {
+        <span class="box" [class.is-current]="box.isCurrent">{{ box.digit }}</span>
+        }
+    </div>
+    <input
+        #field
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        [id]="id"
+        [maxLength]="length"
+        [value]="code()"
+        [attr.aria-invalid]="error() !== ''"
+        [attr.aria-describedby]="error() !== '' ? id + '-note' : null"
+        (input)="changeCode(field.value)"
+        (focus)="isFocused.set(true)"
+        (blur)="isFocused.set(false)"
+    />
+</div>
+@if (error() !== '') {
+<span class="field-error" [id]="id + '-note'">{{ error() }}</span>
+}

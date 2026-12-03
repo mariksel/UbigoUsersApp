@@ -1,0 +1,5 @@
+<a [routerLink]="link()" [attr.aria-label]="view().label">
+    <span class="count">{{ cart().itemCount }}</span>
+    <span class="label">{{ text.viewCart }}</span>
+    <span>{{ view().subtotal }}</span>
+</a>

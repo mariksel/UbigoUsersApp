@@ -1,0 +1,5 @@
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" [class.is-filled]="shape().isFilled">
+    @for (path of shape().paths; track $index) {
+    <path [attr.d]="path" />
+    }
+</svg>

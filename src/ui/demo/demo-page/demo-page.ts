@@ -1,0 +1,168 @@
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+
+import type { DemoOutcome } from '../../../application-core/demo/demo-outcome';
+import type { IOrderSnapshot } from '../../../application-core/orders/order-snapshot';
+import { ClockSpeed } from '../../../application-core/system/time/clock-speed';
+import { DemoService } from '../../../application/demo/demo-service';
+import type { SignInCode } from '../../../domain/account/sign-in-code';
+import type { OrderId } from '../../../domain/system/ids/order-id';
+import { Button } from '../../system/components/button/button';
+import { ButtonVariant } from '../../system/components/button/button-look';
+import { AppReload } from '../../system/app-reload';
+import { Chip } from '../../system/components/chip/chip';
+import { TEXT } from '../../system/text/text';
+import { chosenAfter, demoView, outcomeMessage } from '../demo-view';
+
+/**
+ * The demo controls of the fake backend, at `/demo` (docs/design/modules/demo.md,
+ * docs/design/ui/README.md#demo-controls): reset the demo data, the clock's speed, the order
+ * controls, the support reply, the last SMS code, ending the session, and failing the next call.
+ * It exists only while the fakes are bound.
+ */
+@Component({
+    selector: 'app-demo-page',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [Button, Chip],
+    templateUrl: './demo-page.html',
+    styleUrl: './demo-page.css',
+})
+export class DemoPage implements OnInit {
+    private readonly demo = inject(DemoService);
+    private readonly router = inject(Router);
+    private readonly appReload = inject(AppReload);
+    private readonly speed = signal<ClockSpeed>(ClockSpeed.One);
+    private readonly orders = signal<readonly IOrderSnapshot[]>([]);
+    private readonly chosenOrderId = signal<OrderId | undefined>(undefined);
+    private readonly smsCode = signal<SignInCode | null | undefined>(undefined);
+    private readonly isNextCallFailing = signal(false);
+    protected readonly heading = TEXT.pages.demo;
+    protected readonly text = TEXT.demo;
+    protected readonly secondary = ButtonVariant.Secondary;
+    protected readonly outline = ButtonVariant.Outline;
+    protected readonly danger = ButtonVariant.Danger;
+    protected readonly isConfirmingReset = signal(false);
+    protected readonly isBusy = signal(false);
+    protected readonly message = signal('');
+    protected readonly view = computed(() =>
+        demoView({
+            speed: this.speed(),
+            orders: this.orders(),
+            chosenOrderId: this.chosenOrderId(),
+            smsCode: this.smsCode(),
+            isNextCallFailing: this.isNextCallFailing(),
+        }),
+    );
+
+    ngOnInit(): void {
+        const speed = this.demo.clockSpeed();
+        const isNextCallFailing = this.demo.isNextCallFailing();
+        this.speed.set(speed);
+        this.isNextCallFailing.set(isNextCallFailing);
+        void this.refreshOrders();
+    }
+
+    protected async setSpeed(speed: ClockSpeed): Promise<void> {
+        await this.demo.setClockSpeed(speed);
+        const message = TEXT.demo.outcome.speedSet(speed);
+        this.speed.set(speed);
+        this.message.set(message);
+    }
+
+    protected chooseOrder(orderId: OrderId): void {
+        this.chosenOrderId.set(orderId);
+    }
+
+    protected async refreshOrders(): Promise<void> {
+        const orders = await this.demo.ordersInProgress();
+        const chosen = this.chosenOrderId();
+        const stillChosen = chosenAfter(orders, chosen);
+        this.orders.set(orders);
+        this.chosenOrderId.set(stillChosen);
+    }
+
+    protected async advanceOrder(): Promise<void> {
+        await this.actOnChosenOrder(TEXT.demo.orders.advance, (orderId) =>
+            this.demo.advanceOrder(orderId),
+        );
+    }
+
+    protected async cancelAsSupport(): Promise<void> {
+        await this.actOnChosenOrder(TEXT.demo.orders.cancelAsSupport, (orderId) =>
+            this.demo.cancelAsSupport(orderId),
+        );
+    }
+
+    protected async moveDriverOn(): Promise<void> {
+        await this.actOnChosenOrder(TEXT.demo.orders.moveDriverOn, (orderId) =>
+            this.demo.moveDriverOn(orderId),
+        );
+    }
+
+    protected async declineNextOrder(): Promise<void> {
+        await this.act(TEXT.demo.orders.declineNext, () => this.demo.declineNextOrder());
+    }
+
+    protected async sendSupportReplyNow(): Promise<void> {
+        await this.act(TEXT.demo.support.sendReplyNow, () => this.demo.sendSupportReplyNow());
+    }
+
+    protected async endSession(): Promise<void> {
+        await this.act(TEXT.demo.account.endSession, () => this.demo.endSession());
+    }
+
+    protected showSmsCode(): void {
+        const code = this.demo.lastSmsCode();
+        this.smsCode.set(code ?? null);
+    }
+
+    protected failNextCall(): void {
+        this.demo.failNextCall();
+        this.isNextCallFailing.set(true);
+        this.message.set(TEXT.demo.outcome.failNextArmed);
+    }
+
+    protected askToReset(): void {
+        this.isConfirmingReset.set(true);
+    }
+
+    protected keepData(): void {
+        this.isConfirmingReset.set(false);
+    }
+
+    protected async reset(): Promise<void> {
+        this.isBusy.set(true);
+        try {
+            await this.demo.resetDemoData();
+            this.isConfirmingReset.set(false);
+            await this.router.navigateByUrl('/');
+            this.appReload.reload();
+        } finally {
+            this.isBusy.set(false);
+        }
+    }
+
+    private async actOnChosenOrder(
+        control: string,
+        action: (orderId: OrderId) => Promise<DemoOutcome>,
+    ): Promise<void> {
+        const orderId = this.chosenOrderId();
+        if (orderId === undefined) {
+            return;
+        }
+        await this.act(control, () => action(orderId));
+        await this.refreshOrders();
+    }
+
+    private async act(control: string, action: () => Promise<DemoOutcome>): Promise<void> {
+        this.isBusy.set(true);
+        try {
+            const outcome = await action();
+            const message = outcomeMessage(control, outcome);
+            this.message.set(message);
+        } finally {
+            this.isBusy.set(false);
+        }
+    }
+}

@@ -1,0 +1,23 @@
+<fieldset>
+    <legend class="head">
+        <span class="title">
+            <span class="name">{{ group().title }}</span>
+            <span class="hint">{{ view().hint }}</span>
+        </span>
+        <app-badge [tone]="view().badgeTone">{{ view().badge }}</app-badge>
+    </legend>
+    @for (option of view().options; track option.id) {
+    <label class="option" [class.is-selected]="option.isSelected">
+        <input
+            [type]="view().isSingle ? 'radio' : 'checkbox'"
+            [name]="group().id"
+            [value]="option.id"
+            [checked]="option.isSelected"
+            [disabled]="option.isDisabled"
+            (change)="toggled.emit(option.id)"
+        />
+        <span class="label">{{ option.label }}</span>
+        <span class="extra">{{ option.extraPrice }}</span>
+    </label>
+    }
+</fieldset>

@@ -1,0 +1,198 @@
+<div class="gallery">
+    <section class="box">
+        <div class="logos">
+            <app-logo class="logo" />
+            <span class="on-green"><app-logo class="logo" [tone]="white" /></span>
+        </div>
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.buttons }}</h2>
+        <div class="wrap">
+            <button appButton type="button">{{ text.buttons.primary }}</button>
+            <button appButton type="button" [variant]="variants.Secondary">
+                {{ text.buttons.secondary }}
+            </button>
+            <button appButton type="button" [variant]="variants.Outline">
+                {{ text.buttons.outline }}
+            </button>
+            <button appButton type="button" [variant]="variants.Danger">
+                {{ text.buttons.danger }}
+            </button>
+            <button appButton type="button" [variant]="variants.Text">
+                {{ text.buttons.text }}
+            </button>
+            <button appButton type="button" disabled>{{ text.buttons.disabled }}</button>
+            <button appButton type="button" [variant]="variants.Outline" [isSmall]="true">
+                {{ text.buttons.small }}
+            </button>
+            <button
+                appIconButton
+                type="button"
+                [label]="text.buttons.back"
+                [look]="looks.Floating"
+            >
+                <app-icon [name]="icons.Back" [size]="iconSizes.Small" />
+            </button>
+            <button
+                appIconButton
+                type="button"
+                [label]="text.buttons.notifications"
+                [look]="looks.Muted"
+            >
+                <app-icon [name]="icons.Bell" />
+            </button>
+        </div>
+        <button appButton type="button" class="split" [width]="widths.Split">
+            <span>{{ text.buttons.split }}</span><span>{{ text.buttons.splitPrice }}</span>
+        </button>
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.inputs }}</h2>
+        <div class="stack">
+            <app-search-field [value]="search()" (valueChange)="search.set($event)" />
+            <app-text-field
+                [label]="text.inputs.apartment"
+                [placeholder]="text.inputs.apartmentPlaceholder"
+                [value]="apartment()"
+                (valueChange)="apartment.set($event)"
+            />
+            <app-phone-input
+                [label]="text.inputs.phone"
+                [help]="text.inputs.phoneHelp"
+                [digits]="phone()"
+                (digitsChange)="phone.set($event)"
+            />
+            <app-code-input
+                [label]="text.inputs.code"
+                [code]="code()"
+                (codeChange)="code.set($event)"
+            />
+            <app-phone-input
+                [label]="text.inputs.phone"
+                [digits]="'12'"
+                [error]="text.inputs.phoneError"
+            />
+            <app-text-field [label]="text.inputs.note" [isMultiline]="true" />
+        </div>
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.chips }}</h2>
+        <div class="wrap">
+            <button appChip type="button" [isSelected]="true">{{ text.chips.all }}</button>
+            <button appChip type="button">{{ text.chips.openNow }}</button>
+            <button appChip type="button">
+                <app-icon [name]="icons.Filters" [size]="iconSizes.ExtraSmall" />{{
+                text.chips.filters }}
+            </button>
+        </div>
+        <div class="wrap">
+            <app-badge [tone]="tones.Warning">{{ text.badges.required }}</app-badge>
+            <app-badge>{{ text.badges.optional }}</app-badge>
+            <app-badge [tone]="tones.Soft">{{ text.badges.accepted }}</app-badge>
+            <app-badge [tone]="tones.Error">{{ text.badges.declined }}</app-badge>
+            <app-badge [tone]="tones.Accent">{{ text.badges.fresh }}</app-badge>
+            <app-badge [tone]="tones.Surface">
+                <app-icon [name]="icons.Clock" [size]="iconSizes.ExtraSmall" />{{ text.badges.time
+                }}
+            </app-badge>
+            <app-rating [score]="4.7" />
+        </div>
+        <div class="wrap">
+            <app-category-tile [label]="text.categories.all" [isSelected]="true">
+                <span class="art green"></span>
+            </app-category-tile>
+            <app-category-tile [label]="text.categories.pizza"
+                ><span class="art orange"></span
+            ></app-category-tile>
+            <app-category-tile [label]="text.categories.byrek"
+                ><span class="art yellow"></span
+            ></app-category-tile>
+        </div>
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.restaurantCards }}</h2>
+        <div class="wrap top">
+            @for (restaurant of restaurants; track restaurant.id) {
+            <app-restaurant-card [restaurant]="restaurant" [isCompact]="true">
+                <span class="art orange"></span>
+            </app-restaurant-card>
+            }
+        </div>
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.menu }}</h2>
+        @for (item of items; track item.id) {
+        <app-menu-item-row [item]="item"><span class="art orange"></span></app-menu-item-row>
+        }
+        <div class="wrap">
+            <app-quantity-stepper
+                [value]="quantity()"
+                (decreased)="quantity.set(quantity() - 1)"
+                (increased)="quantity.set(quantity() + 1)"
+            />
+            <app-quantity-stepper [value]="1" [canRemoveAtMin]="true" [isSmall]="true" />
+        </div>
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.options }}</h2>
+        @for (group of options; track group.id) {
+        <app-option-selector class="option-group" [group]="group" />
+        }
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.cart }}</h2>
+        <app-cart-bar class="static" [cart]="cart" />
+        <button
+            appButton
+            type="button"
+            [variant]="variants.Outline"
+            (click)="isSheetOpen.set(true)"
+        >
+            {{ text.sheet.open }}
+        </button>
+        @if (isSheetOpen()) {
+        <app-sheet [heading]="text.sheet.heading" (closed)="isSheetOpen.set(false)">
+            <p>{{ text.sheet.body }}</p>
+            <button
+                sheetFooter
+                appButton
+                type="button"
+                [width]="widths.Block"
+                (click)="isSheetOpen.set(false)"
+            >
+                {{ text.sheet.confirm }}
+            </button>
+        </app-sheet>
+        }
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.status }}</h2>
+        <app-status-stepper [steps]="steps" />
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.chat }}</h2>
+        <div class="chat">
+            @for (message of chat; track message.id) {
+            <app-chat-bubble [message]="message" />
+            }
+        </div>
+    </section>
+
+    <section class="box">
+        <h2>{{ text.headings.banners }}</h2>
+        <div class="stack">
+            @for (banner of banners; track banner.id) {
+            <app-notification-banner [banner]="banner" />
+            }
+        </div>
+    </section>
+</div>

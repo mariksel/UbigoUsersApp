@@ -1,0 +1,33 @@
+:host {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: var(--space-0);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+:host::after {
+    position: absolute;
+    inset: -4px;
+    content: '';
+}
+
+:host(.look-floating) {
+    box-shadow: var(--shadow-2);
+}
+
+:host(.look-muted) {
+    background: var(--color-surface-muted);
+}
+
+:host(:disabled) {
+    color: var(--color-text-disabled);
+    cursor: default;
+}

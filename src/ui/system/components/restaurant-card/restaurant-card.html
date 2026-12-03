@@ -1,0 +1,28 @@
+<a class="card" [class.is-closed]="restaurant().isClosed" [routerLink]="restaurant().link">
+    <div class="media">
+        <div class="art"><ng-content /></div>
+        @if (restaurant().isClosed) {
+        <div class="closed"><app-badge [tone]="surface">{{ view().closed }}</app-badge></div>
+        } @else {
+        <app-badge class="time" [tone]="surface">
+            <app-icon [name]="icons.Clock" [size]="iconSize" />
+            <span aria-hidden="true">{{ view().deliveryTime }}</span>
+            <span class="visually-hidden">{{ view().deliveryTimeLabel }}</span>
+        </app-badge>
+        }
+    </div>
+    <div class="name-row">
+        <span class="name">{{ restaurant().name }}</span>
+        <app-rating class="rating" [score]="restaurant().rating" />
+    </div>
+    <div class="meta">
+        <span>{{ restaurant().cuisine }}</span>
+        <span class="separator" aria-hidden="true"></span>
+        @if (restaurant().isClosed) {
+        <span class="next-opening">{{ restaurant().nextOpening }}</span>
+        } @else {
+        <app-icon [name]="icons.Bike" [size]="iconSize" />
+        <span>{{ view().deliveryFee }}</span>
+        }
+    </div>
+</a>

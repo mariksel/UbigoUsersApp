@@ -1,0 +1,10 @@
+:host {
+    display: block;
+    height: 36px;
+}
+
+svg {
+    display: block;
+    width: auto;
+    height: 100%;
+}

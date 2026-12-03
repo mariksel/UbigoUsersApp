@@ -1,0 +1,28 @@
+<div class="banner-area" role="region" aria-live="polite" [attr.aria-label]="text.banners">
+    @if (slots.banner(); as shown) {
+    <app-notification-banner
+        [banner]="shown.banner"
+        (opened)="openBanner(shown.link)"
+        (dismissed)="dismissBanner()"
+    />
+    }
+</div>
+@if (view().isSideNavShown) {
+<app-side-nav class="side-nav" [items]="sections" [footItems]="footItems" />
+}
+<main class="content" [class.has-bottom-nav]="view().isBottomNavShown">
+    @if (view().orderStrip === stripPlace.Top) { @if (slots.orderInProgress(); as order) {
+    <app-order-strip [order]="order" />
+    } }
+    <router-outlet />
+</main>
+@if (view().isBottomNavShown) {
+<div class="bottom">
+    @if (view().orderStrip === stripPlace.Bottom) { @if (slots.orderInProgress(); as order) {
+    <app-order-strip [order]="order" />
+    } }
+    <app-bottom-nav [items]="sections" />
+</div>
+} @if (slots.demo(); as demo) {
+<app-demo-badge class="demo-badge" [clockSpeed]="demo.clockSpeed" />
+}

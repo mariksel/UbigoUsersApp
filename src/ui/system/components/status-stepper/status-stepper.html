@@ -1,0 +1,24 @@
+<div class="segments" role="img" [attr.aria-label]="view().progressLabel">
+    @for (step of view().steps; track step.id) {
+    <span [class]="step.state"></span>
+    }
+</div>
+<ol class="steps">
+    @for (step of view().steps; track step.id) {
+    <li [class]="step.state" [attr.aria-current]="step.isCurrent ? 'step' : null">
+        <span class="dot" aria-hidden="true">
+            @if (step.state === done) {
+            <app-icon [name]="check" [size]="iconSize" />
+            }
+        </span>
+        <div>
+            <p class="label">
+                {{ step.label }}<span class="visually-hidden">, {{ step.stateLabel }}</span>
+            </p>
+            @if (step.detail !== '') {
+            <p class="detail">{{ step.detail }}</p>
+            }
+        </div>
+    </li>
+    }
+</ol>

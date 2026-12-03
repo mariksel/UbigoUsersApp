@@ -1,0 +1,42 @@
+:host {
+    display: block;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+nav {
+    display: flex;
+    height: var(--size-bottom-nav);
+}
+
+a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--space-1) / 2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--font-line-height-2xs);
+    text-decoration: none;
+}
+
+.pill {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+}
+
+a.is-active {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+a.is-active .pill {
+    background: var(--color-primary-soft);
+}

@@ -1,0 +1,15 @@
+:host {
+    display: inline-flex;
+}
+
+.rating {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--space-1) / 2);
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+}
+
+.star {
+    color: var(--color-rating);
+}

@@ -1,0 +1,111 @@
+:host {
+    display: block;
+}
+
+.segments {
+    display: flex;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+}
+
+.segments span {
+    flex: 1;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-sunken);
+}
+
+.segments .done {
+    background: var(--color-primary);
+}
+
+.segments .current {
+    background: linear-gradient(90deg, var(--color-accent) 55%, var(--color-surface-sunken) 55%);
+}
+
+.steps {
+    margin: var(--space-0);
+    padding: var(--space-0);
+    list-style: none;
+}
+
+li {
+    position: relative;
+    display: flex;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
+}
+
+li:last-child {
+    padding-bottom: var(--space-0);
+}
+
+/* The line down to the next step. */
+li::before {
+    position: absolute;
+    top: 26px;
+    bottom: 2px;
+    left: 11px;
+    width: 2px;
+    background: var(--color-border);
+    content: '';
+}
+
+li:last-child::before {
+    display: none;
+}
+
+li.done::before {
+    background: var(--color-primary);
+}
+
+.dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 2px var(--color-border-strong);
+    color: var(--color-on-primary);
+}
+
+.done .dot {
+    background: var(--color-primary);
+    box-shadow: none;
+}
+
+.current .dot {
+    background: var(--color-accent);
+    box-shadow: 0 0 0 5px var(--color-accent-soft);
+}
+
+.current .dot::after {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    content: '';
+}
+
+.label {
+    font-weight: var(--font-weight-medium);
+}
+
+.current .label {
+    font-weight: var(--font-weight-semibold);
+}
+
+.upcoming .label {
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-regular);
+}
+
+.detail {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: var(--font-line-height-xs);
+}

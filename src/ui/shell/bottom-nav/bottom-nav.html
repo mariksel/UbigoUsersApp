@@ -1,0 +1,13 @@
+<nav [attr.aria-label]="label">
+    @for (item of items(); track item.link) {
+    <a
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [routerLink]="item.link"
+        [routerLinkActiveOptions]="{ exact: item.isExact }"
+    >
+        <span class="pill"><app-icon [name]="item.icon" /></span>
+        {{ item.label }}
+    </a>
+    }
+</nav>

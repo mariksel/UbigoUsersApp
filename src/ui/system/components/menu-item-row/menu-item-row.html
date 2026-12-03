@@ -1,0 +1,17 @@
+<div class="text">
+    <span class="name">{{ item().name }}</span>
+    @if (view().hasCount) {
+    <span class="visually-hidden">{{ view().countLabel }}</span>
+    }
+    <span class="description">{{ item().description }}</span>
+    <span class="price">{{ view().price }}</span>
+</div>
+<div class="thumb">
+    <div class="art"><ng-content /></div>
+    @if (view().hasCount) {
+    <span class="in-cart" aria-hidden="true">{{ item().countInCart }}</span>
+    }
+    <button class="add" type="button" [attr.aria-label]="view().addLabel" (click)="added.emit()">
+        <app-icon [name]="plus" [size]="iconSize" />
+    </button>
+</div>

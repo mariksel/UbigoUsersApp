@@ -1,0 +1,66 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top);
+}
+
+.content {
+    min-width: 0;
+}
+
+/* On a phone, the content stops above the bottom bar and the strip over it. */
+.content.has-bottom-nav {
+    padding-bottom: calc(var(--size-bottom-nav) + var(--space-16) + env(safe-area-inset-bottom));
+}
+
+.bottom {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+}
+
+/* One banner at a time, at the top inside the safe area, over every screen. */
+.banner-area {
+    position: fixed;
+    top: calc(var(--space-2) + env(safe-area-inset-top));
+    right: var(--space-2);
+    left: var(--space-2);
+    z-index: 40;
+}
+
+/* Above the bottom bar, and above the cart and action bars on screens without it. */
+.demo-badge {
+    position: fixed;
+    right: var(--space-4);
+    bottom: calc(var(--size-bottom-nav) + var(--space-8) + env(safe-area-inset-bottom));
+    z-index: 35;
+}
+
+/* From 600 px: the side navigation on the left, the whole capped at 1440 px and centred. */
+:host(.tablet) {
+    display: grid;
+    grid-template-columns: var(--size-side-nav) minmax(0, 1fr);
+    max-width: var(--size-content-max);
+    margin: var(--space-0) auto;
+}
+
+:host(.tablet) .side-nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+:host(.tablet) .content {
+    padding-bottom: var(--space-8);
+}
+
+:host(.tablet) .banner-area {
+    top: calc(var(--space-6) + env(safe-area-inset-top));
+    right: max(var(--space-6), calc((100vw - var(--size-content-max)) / 2 + var(--space-6)));
+    left: auto;
+    width: 400px;
+}
+
+:host(.tablet) .demo-badge {
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+}

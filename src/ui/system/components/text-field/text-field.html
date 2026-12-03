@@ -1,0 +1,31 @@
+<label class="field-label" [for]="id">{{ label() }}</label>
+@if (isMultiline()) {
+<textarea
+    #field
+    class="control is-multiline"
+    [id]="id"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [attr.autocomplete]="autocomplete()"
+    [attr.aria-invalid]="error() !== ''"
+    [attr.aria-describedby]="help() !== '' || error() !== '' ? id + '-note' : null"
+    (input)="valueChange.emit(field.value)"
+></textarea>
+} @else {
+<input
+    #field
+    class="control"
+    type="text"
+    [id]="id"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [attr.autocomplete]="autocomplete()"
+    [attr.aria-invalid]="error() !== ''"
+    [attr.aria-describedby]="help() !== '' || error() !== '' ? id + '-note' : null"
+    (input)="valueChange.emit(field.value)"
+/>
+} @if (error() !== '') {
+<span class="field-error" [id]="id + '-note'">{{ error() }}</span>
+} @else if (help() !== '') {
+<span class="field-help" [id]="id + '-note'">{{ help() }}</span>
+}

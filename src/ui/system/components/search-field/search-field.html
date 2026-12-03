@@ -1,0 +1,10 @@
+<app-icon [name]="icon" [size]="iconSize" />
+<input
+    #field
+    type="search"
+    enterkeyhint="search"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [attr.aria-label]="label()"
+    (input)="valueChange.emit(field.value)"
+/>

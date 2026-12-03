@@ -1,0 +1,21 @@
+<label class="field-label" [for]="id">{{ label() }}</label>
+<div class="outlined phone" [class.is-invalid]="error() !== ''">
+    <span class="prefix">{{ text.prefix }}</span>
+    <input
+        #field
+        type="tel"
+        inputmode="numeric"
+        autocomplete="tel-national"
+        [id]="id"
+        [maxLength]="maxLength"
+        [value]="shown()"
+        [attr.aria-invalid]="error() !== ''"
+        [attr.aria-describedby]="help() !== '' || error() !== '' ? id + '-note' : null"
+        (input)="changeNumber(field.value)"
+    />
+</div>
+@if (error() !== '') {
+<span class="field-error" [id]="id + '-note'">{{ error() }}</span>
+} @else if (help() !== '') {
+<span class="field-help" [id]="id + '-note'">{{ help() }}</span>
+}

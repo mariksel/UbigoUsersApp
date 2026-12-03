@@ -1,0 +1,9 @@
+@if (view().isSystem) {
+<p class="note">{{ message().text }}</p>
+} @else {
+<div class="bubble">
+    <span class="visually-hidden">{{ view().sender }}: </span>
+    <p>{{ message().text }}</p>
+    <span class="meta">{{ view().meta }}</span>
+</div>
+}

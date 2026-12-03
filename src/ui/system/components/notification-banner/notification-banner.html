@@ -1,0 +1,24 @@
+<span class="app-icon" aria-hidden="true">
+    @if (banner().tone === errorTone) {
+    <app-icon [name]="icons.Info" [size]="iconSize" />
+    } @else {
+    <app-logo class="logo" [tone]="white" />
+    }
+</span>
+<button class="content" type="button" (click)="opened.emit()">
+    <span class="top">
+        <span>{{ banner().source }}</span>
+        <span>{{ banner().time }}</span>
+    </span>
+    <span class="title">{{ banner().title }}</span>
+    <span class="text">{{ banner().text }}</span>
+</button>
+<button
+    class="dismiss"
+    type="button"
+    appIconButton
+    [label]="dismissLabel"
+    (click)="dismissed.emit()"
+>
+    <app-icon [name]="icons.Close" [size]="iconSize" />
+</button>

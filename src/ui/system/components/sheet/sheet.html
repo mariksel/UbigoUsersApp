@@ -1,0 +1,18 @@
+<div
+    class="panel"
+    role="dialog"
+    aria-modal="true"
+    cdkTrapFocus
+    cdkTrapFocusAutoCapture
+    [attr.aria-label]="heading()"
+>
+    <span class="handle" aria-hidden="true"></span>
+    <button class="close" type="button" appIconButton [label]="closeLabel" (click)="closed.emit()">
+        <app-icon [name]="closeIcon" />
+    </button>
+    <div class="body">
+        <h2 class="heading">{{ heading() }}</h2>
+        <ng-content />
+    </div>
+    <div class="footer"><ng-content select="[sheetFooter]" /></div>
+</div>

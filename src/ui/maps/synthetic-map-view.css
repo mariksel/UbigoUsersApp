@@ -1,0 +1,159 @@
+:host {
+    display: block;
+    overflow: hidden;
+    background: var(--color-map-land);
+}
+
+svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+svg.is-pickable {
+    cursor: crosshair;
+}
+
+.land {
+    fill: var(--color-map-land);
+}
+
+.block {
+    fill: var(--color-map-block);
+}
+
+.park {
+    fill: var(--color-map-park);
+}
+
+.water {
+    fill: none;
+    stroke: var(--color-map-water);
+    stroke-linecap: round;
+    stroke-width: 20;
+}
+
+.road-edge,
+.road,
+.roundabout-edge,
+.roundabout-road {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.road-edge {
+    stroke: var(--color-map-road-edge);
+    stroke-width: 10;
+}
+
+.road {
+    stroke: var(--color-map-road);
+    stroke-width: 7;
+}
+
+.road-edge.is-main {
+    stroke-width: 17;
+}
+
+.road.is-main {
+    stroke-width: 14;
+}
+
+.roundabout-edge {
+    stroke: var(--color-map-road-edge);
+    stroke-width: 15;
+}
+
+.roundabout-road {
+    stroke: var(--color-map-road);
+    stroke-width: 12;
+}
+
+.label {
+    fill: var(--color-map-label);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.route-casing,
+.route {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.route-casing {
+    stroke: var(--color-surface);
+    stroke-width: 9;
+}
+
+.route {
+    stroke: var(--color-map-route);
+    stroke-width: 5;
+}
+
+.route-casing.is-travelled {
+    stroke-width: 7;
+}
+
+.route.is-travelled {
+    stroke: var(--color-text-muted);
+    stroke-dasharray: 2 9;
+}
+
+.shadow {
+    fill: var(--color-text);
+    opacity: 0.12;
+}
+
+.pin-shadow {
+    fill: var(--color-text);
+    opacity: 0.2;
+}
+
+.ring {
+    fill: var(--color-surface);
+}
+
+.ring-line {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 2.5;
+}
+
+.pin {
+    fill: var(--color-primary);
+    stroke: var(--color-surface);
+    stroke-width: 2.5;
+}
+
+.halo {
+    fill: var(--color-map-driver);
+    opacity: 0.22;
+}
+
+.body {
+    fill: var(--color-map-driver);
+}
+
+.glyph,
+.glyph-light,
+.glyph-dark {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.glyph {
+    stroke: var(--color-primary);
+}
+
+.glyph-light {
+    stroke: var(--color-surface);
+}
+
+.glyph-dark {
+    stroke: var(--color-on-accent);
+}

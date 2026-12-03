@@ -1,0 +1,26 @@
+:host {
+    display: block;
+    padding: var(--space-4);
+}
+
+.title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--font-line-height-md);
+}
+
+@media (min-width: 600px) {
+    :host {
+        padding: var(--space-6) var(--space-8);
+    }
+
+    .title {
+        font-size: var(--font-size-2xl);
+        line-height: var(--font-line-height-2xl);
+    }
+}
+
+.message {
+    margin: var(--space-2) var(--space-0) var(--space-6);
+    color: var(--color-text-muted);
+}

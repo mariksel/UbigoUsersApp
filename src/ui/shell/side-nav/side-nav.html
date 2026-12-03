@@ -1,0 +1,27 @@
+<nav [attr.aria-label]="label">
+    <app-logo class="logo" />
+    @for (item of items(); track item.link) {
+    <a
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [routerLink]="item.link"
+        [routerLinkActiveOptions]="{ exact: item.isExact }"
+    >
+        <app-icon [name]="item.icon" />
+        {{ item.label }}
+    </a>
+    }
+    <div class="foot">
+        @for (item of footItems(); track item.link) {
+        <a
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+            [routerLink]="item.link"
+            [routerLinkActiveOptions]="{ exact: item.isExact }"
+        >
+            <app-icon [name]="item.icon" />
+            {{ item.label }}
+        </a>
+        }
+    </div>
+</nav>

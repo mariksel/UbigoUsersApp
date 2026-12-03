@@ -1,0 +1,30 @@
+.phone {
+    display: flex;
+    align-items: stretch;
+    min-height: 56px;
+    overflow: hidden;
+    font-size: var(--font-size-md);
+    line-height: var(--font-line-height-md);
+}
+
+.prefix {
+    display: flex;
+    align-items: center;
+    padding: var(--space-0) var(--space-3) var(--space-0) var(--space-4);
+    border-right: 1.5px solid var(--color-border);
+    font-weight: var(--font-weight-semibold);
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-0) var(--space-3);
+    border: 0;
+    background: transparent;
+    font-size: var(--font-size-md);
+    letter-spacing: 0.02em;
+}
+
+input:focus-visible {
+    outline: none;
+}

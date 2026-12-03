@@ -1,0 +1,87 @@
+:host {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--size-touch-target);
+    padding: var(--space-0) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--font-line-height-md);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+:host(.variant-primary) {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+:host(.variant-primary:hover) {
+    background: var(--color-primary-hover);
+}
+
+:host(.variant-primary:active) {
+    background: var(--color-primary-pressed);
+}
+
+:host(.variant-secondary) {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+:host(.variant-outline) {
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 1.5px var(--color-border-strong);
+}
+
+:host(.variant-danger) {
+    background: var(--color-surface);
+    color: var(--color-error);
+    box-shadow: inset 0 0 0 1.5px var(--color-error);
+}
+
+:host(.variant-text) {
+    padding: var(--space-0) var(--space-2);
+    background: transparent;
+    color: var(--color-primary);
+}
+
+:host(:disabled),
+:host([aria-disabled='true']) {
+    background: var(--color-surface-sunken);
+    color: var(--color-text-disabled);
+    box-shadow: none;
+    cursor: default;
+}
+
+:host(.width-block),
+:host(.width-split) {
+    display: flex;
+    width: 100%;
+}
+
+:host(.width-split) {
+    justify-content: space-between;
+}
+
+:host(.is-small) {
+    min-height: 36px;
+    padding: var(--space-0) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    line-height: var(--font-line-height-sm);
+}
+
+/* A small button keeps a 48 px hit area. */
+:host(.is-small)::after {
+    position: absolute;
+    inset: -6px 0;
+    content: '';
+}

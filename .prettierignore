@@ -1,0 +1,14 @@
+# Wrapped by hand, under document governance.
+*.md
+# Design mockups, kept as drawn under document governance; not app code.
+docs/design/ui/mockups/
+
+package-lock.json
+dist/
+coverage/
+reports/
+test-results/
+playwright-report/
+.stryker-tmp/
+.idea/
+.vitest/

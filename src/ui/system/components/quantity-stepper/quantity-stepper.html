@@ -1,0 +1,19 @@
+<div class="stepper" role="group" [attr.aria-label]="text.quantity">
+    <button
+        type="button"
+        [disabled]="!view().canDecrease"
+        [attr.aria-label]="view().decreaseLabel"
+        (click)="decreased.emit()"
+    >
+        <app-icon [name]="view().decreaseIcon" [size]="iconSize" />
+    </button>
+    <span class="value" aria-live="polite">{{ value() }}</span>
+    <button
+        type="button"
+        [disabled]="!view().canIncrease"
+        [attr.aria-label]="text.increase"
+        (click)="increased.emit()"
+    >
+        <app-icon [name]="plus" [size]="iconSize" />
+    </button>
+</div>

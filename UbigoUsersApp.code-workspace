@@ -1,0 +1,28 @@
+{
+    "folders": [
+        {
+            "path": ".",
+        },
+    ],
+    "settings": {
+        "jestrunner.enableTestExplorer": true,
+        "explorer.fileNesting.enabled": true,
+        "explorer.fileNesting.expand": false,
+        "explorer.fileNesting.patterns": {
+            "*.ts": "${capture}.spec.ts",
+        },
+        "workbench.colorCustomizations": {
+            "titleBar.activeBackground": "#1E6F4D",
+            "titleBar.activeForeground": "#FFFFFF",
+            "titleBar.inactiveBackground": "#1E6F4D",
+            "titleBar.inactiveForeground": "#CCCCCC",
+            "activityBar.background": "#1E6F4D",
+            "activityBar.foreground": "#FFFFFF",
+            "activityBar.inactiveForeground": "#A9CDBD",
+            "statusBar.background": "#1E6F4D",
+            "statusBar.foreground": "#FFFFFF",
+            "statusBar.noFolderBackground": "#1E6F4D",
+            "statusBar.debuggingBackground": "#1E6F4D",
+        },
+    },
+}
