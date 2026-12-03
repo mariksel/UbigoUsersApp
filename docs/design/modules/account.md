@@ -5,14 +5,19 @@ signing out, and deleting the account.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
-- **Status:** Planned: no source exists. The sign-in method is approved in
+- **Design version:** `D0.2.0`.
+- **Status:** The ports and fakes are Implemented in I02
+  ([I02-E04-004](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-004-account-fake.md));
+  the use cases and screens are Planned for I03. The sign-in method is approved in
   [FND-9](../decisions/project-foundation.md#fnd-9--sign-up-and-sign-in-method) and when it is
   required in [FND-14](../decisions/project-foundation.md#fnd-14--when-sign-in-is-required); the
   module's boundary is approved in the [module map](README.md). The ports and fakes are built in
   the foundations initiative (I02), the screens and use cases in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
+  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
+  gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 
 ## Current and approved responsibilities
 
@@ -60,6 +65,21 @@ Serves [sign-in and account](../requirements.md#sign-in-and-account) and
   - The name can be changed; the phone number cannot (REQ-PROF-1, REQ-PROF-2).
   - The profile shows no language setting, since English is the only language
     ([FND-10](../decisions/project-foundation.md#fnd-10--languages)).
+- **Proposed (builder's call):** the failure codes are `signIn.resendTooSoon`,
+  `signIn.noCodeSent`, `signIn.wrongCode`, `signIn.codeExpired` and `signIn.tooManyTries` for
+  sign-in; `signInCode.invalid` for a code that is not 6 digits; `name.firstMissing`,
+  `name.lastMissing` and `name.tooLong` for a name; `session.ended` when no one is signed in or the
+  session has ended; and `account.orderActive` for deleting the account while an order is active.
+  They keep the names the code uses
+  ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
+  A code used up by wrong tries, or past its lifetime, is refused even when right.
+- **Proposed (builder's call):** the fake SMS inbox keeps only the last message, in memory, for
+  Demo to show again; the banner says "Demo SMS · simulated". Each other fake that keeps data
+  about a customer erases it when the account is deleted, through a deletion hook the
+  composition root gives `FakeProfileApi`; the Orders fake keeps the orders, as the rule above
+  says. The hooks are asked in the order Orders, Addresses, Ratings, Support: first whether an
+  order is active, then to erase. Ratings does not use Account, so the composition root joins it
+  through an adapter, `RatingsDeletionHook` in `src/composition/fakes/ratings.providers.ts`.
 
 ## Dependencies
 
@@ -78,14 +98,43 @@ From the [dependency graph](README.md#dependency-graph):
 | `SmsInbox` | The phone receiving the SMS code | `FakeSmsInbox`: shows the code on screen as a banner ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)) | Decided in I05 ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now), [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)); it may do nothing, the customer reading the SMS |
 | `SessionStore` | Keeping the session on the device | `IndexedDbSessionStore` | A secure native store may replace it in I05 ([FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)) |
 
-The port names and fakes are **Approved (FND-44)**.
+The port names and fakes are **Approved (FND-44)**. The ports' methods, as built in I02
+(Implemented):
+
+```ts
+abstract class AuthApi {
+    requestCode(phoneNumber: PhoneNumber): Promise<Result<ICodeRequest, RequestCodeFailure>>;
+    verifyCode(
+        phoneNumber: PhoneNumber,
+        code: SignInCode,
+    ): Promise<Result<ISignIn, VerifyCodeFailure>>;
+    signOut(): Promise<Result<null, SignOutFailure>>;
+}
+abstract class ProfileApi {
+    readProfile(): Promise<Result<Profile, ProfileFailure>>;
+    rename(name: PersonName): Promise<Result<Profile, ProfileFailure>>;
+    deleteAccount(): Promise<Result<null, DeleteAccountFailure>>;
+}
+abstract class SessionStore {
+    readSession(): Promise<Session | null>;
+    saveSession(session: Session): Promise<void>;
+    clearSession(): Promise<void>;
+}
+abstract class SmsInbox {
+    watch(listener: (message: ISmsMessage) => void): ISubscription; // System's; .stop()
+    lastMessage(): ISmsMessage | undefined;
+}
+// ICodeRequest: phoneNumber, sentAt, expiresAt, canResendAt.
+// ISignIn: session, profile, isNewCustomer.
+// ISmsMessage: phoneNumber, code, receivedAt, isSimulated.
+```
 
 ## Code map
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/domain/account/` | The customer, the profile and the session as immutable values | Planned |
-| `src/application-core/account/` | The `AuthApi`, `ProfileApi`, `SmsInbox` and `SessionStore` ports | Planned |
-| `src/application/account/` | Use cases: request a code, verify it, update the profile, sign out, delete the account; the session service | Planned |
-| `src/infrastructure/account/` | `FakeAuthApi`, `FakeProfileApi`, `FakeSmsInbox`, `IndexedDbSessionStore`, and their persisted records | Planned |
-| `src/ui/account/` | The sign-in flow (phone number, code, first and last name) and the profile pages | Planned |
+| `src/domain/account/` | The customer's ID, the person name, the profile, the session and the sign-in code as immutable values | Implemented |
+| `src/application-core/account/` | The `AuthApi`, `ProfileApi`, `SmsInbox` and `SessionStore` ports, and their failure codes | Implemented |
+| `src/application/account/` | Use cases: request a code, verify it, update the profile, sign out, delete the account; the session service | Planned for I03 |
+| `src/infrastructure/account/` | `FakeAuthApi`, `FakeProfileApi`, `FakeSmsInbox`, `IndexedDbSessionStore`, the code rules, the account-deletion hook, and their persisted records | Implemented |
+| `src/ui/account/` | The sign-in flow (phone number, code, first and last name) and the profile pages; placeholders until I03, the profile's with its link to the demo controls | Planned for I03 |

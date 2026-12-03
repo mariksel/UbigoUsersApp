@@ -6,7 +6,7 @@ the controls a developer has over them.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.2.0`.
 - **Status:** Approved: fakes inside the app, one per port, working offline
   ([FND-21](../decisions/project-foundation.md#fnd-21--how-the-backend-is-mocked)); every outside
   service faked until its real provider is chosen in I05
@@ -24,7 +24,11 @@ the controls a developer has over them.
   this page was the builder's call and is **Approved (FND-44)** at the I01 stage gate
   ([FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)),
   with the sample data matching the mockups, unless another decision is cited.
-  Planned: no source exists.
+  Implemented in I02
+  ([I02-E04](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-fake-backend-backlog.md)).
+  Details first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02
+  stage gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 
 ## Principles
 
@@ -55,8 +59,11 @@ The sample data is the mockups' data: their restaurants, delivery fees, ratings 
 ([mockups](../ui/mockups/README.md),
 [FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)).
 All restaurant and driver names are fictional and must stay so; if one matches a real business,
-it is renamed. Streets and neighbourhoods are real places in Tirana, used only as labels and
-positions, so positions look right on a real map later ([Maps](../modules/maps.md)). The sample
+it is renamed. Streets, the river and neighbourhoods are real places in Tirana, used only as
+labels and positions, so positions look right on a real map later ([Maps](../modules/maps.md),
+[FND-48](../decisions/project-foundation.md#fnd-48--real-tirana-street-names-on-the-synthetic-map)).
+Tirana's side streets carry real Tirana names too. Street names for the other 15 cities'
+synthetic maps are left to the I02 stage gate; until then they are made up. The sample
 restaurants are in code, in `src/infrastructure/restaurants/`, not stored, and times are in
 Europe/Tirane
 ([FND-11](../decisions/project-foundation.md#fnd-11--launch-market)).
@@ -83,21 +90,39 @@ menu. Examples of options:
   (+50 ALL).
 - **Kodra Burger Co., Classic burger, 650 ALL.** Cooking, required, one choice: medium or well
   done. Side, required, one choice: fries, salad, or sweet potato fries (+120 ALL). Add-ons,
-  optional, up to four: cheese (+100 ALL), bacon (+150 ALL), egg (+80 ALL).
+  optional, up to four: cheese (+100 ALL), bacon (+150 ALL), egg (+80 ALL), caramelised onion
+  (+70 ALL).
 - **Byrektore Lulja, Byrek with spinach, 150 ALL.** No options.
+
+**Proposed (builder's call):** the menus other than Pizzeria Vesa's, which the mockups do not
+show, are made up for the fake, each showing what its row in the table says. The fourth Kodra
+add-on, caramelised onion, was added so that "up to four" can be reached. Byrektore Lulja's
+"Byrek with leeks" is sold out, to show an item the restaurant marked unavailable
+([REQ-MENU-7](../requirements.md#restaurant-and-menu)). Mira Sweets' ice cream cup needs exactly
+two flavours, to show a group with a minimum above one.
 
 **Delivery fee and time.** The fake delivers within 7 km in a straight line of the restaurant. The
 fee is the restaurant's base fee, above, up to 2 km, plus 50 ALL for each started kilometre after
-that. The delivery time shown is the preparation time plus the ride time on the synthetic map
-([driver movement](#driver-movement)), rounded up to 5 minutes, as a 10-minute range. Every sample
+that. The delivery time shown is the preparation time plus the ride time, rounded up to 5
+minutes, as a 10-minute range. Every sample
 restaurant is placed so that, from the demo address, the ride is under 2 km and 5 minutes, so the
 mockups' fees and times hold there: for example 150 ALL and 25–35 min for Pizzeria Vesa, 100 ALL
 for Byrektore Lulja. An address in another city, such as Durrës, is out of range of every
 restaurant. There is no minimum order.
 
+**Proposed (builder's call):** the ride time for the delivery time shown before ordering is the
+straight-line distance at 25 km/h, not the route on the synthetic map, because Restaurants may
+not use Maps ([module map](../modules/README.md#dependency-graph)). The order's timeline uses the
+route ([driver movement](#driver-movement)), so the arrival on the tracking screen may differ
+slightly from the range shown before. Every sample restaurant is within about 1.3 km of the demo
+address in a straight line.
+
 **Ratings.** Each restaurant starts with the seeded rating in the table: an average food score and
-a number of ratings. Each food score a customer sends is added to the restaurant's tally in
-System's fake backend ([Ratings](../modules/ratings.md)), and the restaurant's public rating is
+a number of ratings. Each food score a customer sends is added to the restaurant's tally, which
+the Restaurants fake keeps in its `rating-tallies` store and the Ratings fake adds to through the
+Ratings ──> Restaurants edge (**Proposed (builder's call)**, replacing the I01 design's tally in
+System; [Ratings](../modules/ratings.md), [Restaurants](../modules/restaurants.md)). The
+restaurant's public rating is
 the seeded and new scores together, as the backend would work it out
 ([FND-37](../decisions/project-foundation.md#fnd-37--public-restaurant-ratings)). As in the
 mockups, the average is shown to one decimal and the number rounded down to ten, with a plus:
@@ -151,7 +176,10 @@ order already placed ([O-3](../decisions/project-foundation.md#o-3--backend-api-
 
 - it is Zgara e Agimit, which declines every order with "The kitchen is too busy right now"; or
 - [Demo](../modules/demo.md) asked for the next order to be declined, with "An item you ordered is
-  no longer available".
+  no longer available"
+  ([FND-46](../decisions/project-foundation.md#fnd-46--the-demo-decline-control-arms-the-next-order)).
+  It does not decline an order already waiting. **Proposed (builder's call):** the request is
+  kept in memory only, so a reset, or closing and reopening the app, forgets it.
 
 **Cancel by the customer.** Allowed only while the order waits for the restaurant
 ([FND-16](../decisions/project-foundation.md#fnd-16--customer-cancellation)). The fake compares the
@@ -197,6 +225,15 @@ and tested before the backend has one
   - anything else: "Thanks for your message. One of our team will reply here shortly."
 - A pending reply is stored with its due time, so it arrives even if the app was closed meanwhile.
 - A Demo control sends the pending reply now.
+- **Proposed (builder's call):**
+  - The first message of a conversation gets only the greeting; the replies chosen by words start
+    with the second message.
+  - In a general conversation, with no order, *cancel* and *where*, *late*, *how long* get the
+    "Thanks for your message" reply, since there is no order to speak of. Once an order has
+    ended, the *where* reply gives its status only, with no arrival time.
+  - A reply's words are fixed when the customer's message is sent, so a status in it is the
+    order's status then.
+  - The agent's words are the backend's, not the app's, so they are not in the text catalogue.
 
 ## Sign-in codes
 
@@ -220,7 +257,9 @@ Each notification is also added to the notifications list behind the home bell, 
 kept on the device, not in the fake backend
 ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list),
 [persistence](../data/persistence.md#data-ownership)). Changes that happened while the app was
-closed do not raise banners when it opens; they are added to the list, unread.
+closed do not raise banners when it opens; they are added to the list, unread. The rules first
+settled in I02, such as no notification for a cancelled order, are on the
+[Notifications](../modules/notifications.md) page.
 
 ## Storage and reset
 
@@ -243,6 +282,16 @@ It:
 4. sets the clock back to the real time at 1×;
 5. returns to Home, signed out.
 
+As built, steps 2 and 3 delete both databases, so every store, registered yet or not, starts
+again from its sample data, or empty, when it is next opened. Reset also turns the "fail the next
+call" switch off and forgets Demo's "decline the next order" request, and each fake that keeps
+anything in memory clears it then. Step 5 is the Demo page's: it goes to Home and loads the app
+again, so the session and the cart held in memory start again from the cleared device data
+([Demo](../modules/demo.md#key-business-rules)). **Proposed (builder's call):** each store's
+seed version is
+kept in the database's `meta` store, so a release with new sample data reseeds only that store
+([persistence](../data/persistence.md#change-rules)).
+
 ## Developer controls
 
 The controls are on the [Demo](../modules/demo.md) page, which exists only while the fakes are
@@ -251,9 +300,9 @@ bound ([UI](../ui/README.md#demo-controls)).
 | Control | Effect | Source |
 |---|---|---|
 | Reset demo data | As [above](#storage-and-reset) | [FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device) |
-| Advance an order | Moves the order's next step to now, and every later step by the same amount | [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives) |
+| Advance an order | Moves the order to its next status now, with any step before it such as assigning the driver, and every later step by the same amount | [FND-47](../decisions/project-foundation.md#fnd-47--the-demo-advance-control-moves-to-the-next-status) |
 | Clock speed | 1×, 2×, 5×, 10× or 30× | Module list; the values are Approved (FND-44) |
-| Decline the next order | The next order placed is declined | Approved (FND-44) |
+| Decline the next order | The next order placed is declined, when the restaurant answers; an order already waiting is not | [FND-46](../decisions/project-foundation.md#fnd-46--the-demo-decline-control-arms-the-next-order) |
 | Cancel as support | Cancels an accepted order with "Cancelled by support" | Approved (FND-44) |
 | Move the driver on | Moves the driver to the next stop | Approved (FND-44) |
 | Send the support reply now | Delivers the pending auto-reply | Approved (FND-44) |
@@ -288,7 +337,9 @@ I04 starts
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/infrastructure/system/fake-backend/` | The fake backend's database, the store registry, reset, and the fail-next-call switch | Planned |
-| `src/infrastructure/system/time/` | The simulated clock and scheduler | Planned |
-| `src/infrastructure/<module>/` | Each module's fake, its rules and its sample data, listed on its page | Planned |
-| `src/composition/fake-backend.providers.ts` | Binds every port to its fake | Planned |
+| `src/infrastructure/system/fake-backend/` | The fake backend's two databases, the store registry, reset, and the fail-next-call switch | Implemented |
+| `src/infrastructure/system/time/`, `randomness/` | The simulated clock and scheduler, and the seeded random source | Implemented |
+| `src/infrastructure/<module>/` | Each module's fake, its rules and its sample data, listed on its page | Implemented |
+| `src/infrastructure/demo/` | The demo controls and their hooks on the fakes ([Demo](../modules/demo.md)) | Implemented |
+| `src/composition/fake-backend.providers.ts` | Binds every port to its fake, gathering the providers of each module | Implemented |
+| `src/composition/fakes/` | One providers file for each module's fakes | Implemented |

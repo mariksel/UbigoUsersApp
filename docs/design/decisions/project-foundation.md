@@ -346,6 +346,38 @@ Undecided, Superseded.
 - **Decision:** Local git commits (no remote) are made as checkpoints: one for the closed I01,
   then one each time an I02 epic passes `npm run check`.
 
+### FND-46 — The demo decline control arms the next order
+
+- **Approved:** 2026-12-03, by the user, answering U42.
+- **Decision:** The demo page's decline control declines the next order placed, when the
+  restaurant answers, as the fake-backend design says. It does not decline an order already
+  waiting. I02-E04-013's criterion is corrected to match.
+
+### FND-47 — The demo advance control moves to the next status
+
+- **Approved:** 2026-12-03, by the user, answering U43.
+- **Decision:** One press of the demo page's advance control moves the order to its next visible
+  status (REQ-DEMO-6), moving every later step by the same amount. Steps with no status of their
+  own, such as assigning the driver, are brought forward with it. The fake-backend design's
+  "next step" wording is corrected to match.
+
+### FND-48 — Real Tirana street names on the synthetic map
+
+- **Approved:** 2026-12-03, by the user, answering U44.
+- **Decision:** The synthetic map uses real Tirana street and river names, as the approved
+  mockups and the demo address do (Rruga Myslym Shyri, Rruga e Kavajës, the Lana). Restaurants,
+  people and the demo data stay fictional. Streets the code had given made-up names in the
+  Tirana grid take real Tirana names. Street names for the other 15 cities' grids are left to the
+  I02 stage gate.
+
+### FND-49 — Failure codes keep the names the code uses
+
+- **Approved:** 2026-12-03, by the user, answering U45.
+- **Decision:** The app uses the failure code names the I02 code returns, such as
+  `session.ended` and `signIn.wrongCode`, one prefix per module. They replace the
+  `auth.signedOut` and `auth.codeInvalid` examples in the I01 failure contract. The backend's own
+  codes are mapped onto them in I04.
+
 ## Proposals
 
 All proposals below are settled; each says which record approved it.
@@ -540,6 +572,10 @@ repository):
 | U34 | How does I01 close, given it has no code? | FND-28's code checks cannot apply to a design-only initiative | Answered 2026-12-03 — approval and doc checks; FND-34 |
 | U35 | Is "decided at the end" (FND-25, FND-27) the production-readiness initiative (I05)? | Places the choice of real maps, SMS, push and location providers in the backlog | Answered 2026-12-03 — I05; FND-35 |
 | U41 | May local checkpoint commits be made while the parallel work runs? | Nothing was committed; parallel agents edit the same tree | Answered 2026-12-03 — yes; FND-45 |
+| U42 | Does the demo decline control act on the next order or a chosen waiting order? | The fake-backend design and I02-E04-013 disagreed | Answered 2026-12-03 — the next order; FND-46 |
+| U43 | Does the demo advance control move an order to its next step or its next status? | The fake-backend design said step; REQ-DEMO-6 and the demo page said status | Answered 2026-12-03 — the next status; FND-47 |
+| U44 | Does the synthetic map use real Tirana street names or made-up ones? | The mockups and demo address used real names; the maps page said made-up | Answered 2026-12-03 — real Tirana names; FND-48 |
+| U45 | Which failure code names does the app use: the I01 contract's or the I02 code's? | The contract named `auth.signedOut`, `auth.codeInvalid`; the code returns `session.ended`, `signIn.wrongCode` | Answered 2026-12-03 — the code's; FND-49 |
 | U36 | Do restaurants show a public star rating (as in the mockups), or are ratings private (as proposed in the requirements)? | Decides whether ratings feed a public score on cards and restaurant pages | Answered 2026-12-03 — public rating; FND-37 |
 | U37 | After sign-in at checkout, is the order placed in the same tap, or does the customer return to checkout first? | The mockup does both in one tap; the requirements propose returning to checkout | Answered 2026-12-03 — return to checkout; FND-38 |
 | U38 | Does the cart show only the subtotal, or also the delivery fee and total (as in the mockup)? | The requirements propose subtotal only in the cart | Answered 2026-12-03 — items, fee and total; FND-39 |

@@ -4,9 +4,9 @@
 | --- | --- |
 | ID | `I02-E04-011` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | Proposed |
+| Status | In Progress |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Planned; Implemented |
 | Created | 2026-12-03 |
 | Last updated | 2026-12-03 |
 | Completed | Not completed |
@@ -37,3 +37,6 @@ automatic replies after a delay on the simulated clock (FND-17, FND-22).
 ## Status history
 
 - 2026-12-03 — Created as Proposed.
+- 2026-12-03 — In Progress. The code is built: `FakeSupportChatApi` and the auto-reply rules in
+  `src/infrastructure/support/`. Not Done: the coordinator marks it Done once the full
+  `npm run check` passes for the I02 stage gate.

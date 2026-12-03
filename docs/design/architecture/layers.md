@@ -6,7 +6,7 @@ overview](overview.md).
 
 ## Version and status
 
-- **Architecture version:** `A0.1.0`.
+- **Architecture version:** `A0.2.0`.
 - **Status:** Approved in
   [FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style) as
   DeliveriesSimulator's layers
@@ -15,9 +15,13 @@ overview](overview.md).
   [FND-21](../decisions/project-foundation.md#fnd-21--how-the-backend-is-mocked),
   [FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)
   and [FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now).
-  Planned: no source exists yet. Details marked **Approved (FND-44)** were the builder's call,
+  Implemented in the foundations initiative (I02), and enforced by `npm run check:architecture`
+  and the purity specs in `scripts/`. Details marked **Approved (FND-44)** were the builder's call,
   approved at the I01 stage gate
   ([FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)).
+  Details first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02
+  stage gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 
 ## Layer model
 
@@ -36,7 +40,11 @@ between Application and Domain and wraps Domain.
 Each layer has a top-level source folder with [module](../modules/README.md) folders inside, and
 one module can appear in several layers. A module gets a folder in a layer when it has code there,
 and its code map is updated then. As in DeliveriesSimulator, the Domain and Infrastructure roots
-hold module folders only, and shared code sits in the [System](../modules/system.md) module.
+hold module folders only, and shared code sits in the [System](../modules/system.md) module. A
+module folder exists only once it has code: no empty folders are kept. A layer with no code at
+all would hold a `.gitkeep` file, so git keeps its folder; none does now. UI's root also holds
+`shell/`, `styles.css` and `test-setup.ts`; `scripts/layer-folders.spec.mjs` checks what each
+root may hold.
 
 ## Ports to outside services
 
@@ -82,9 +90,18 @@ class is its own injection token, as in DeliveriesSimulator.
 
 **Approved (FND-44):** the bindings are grouped by provider in
 `src/composition/`, with `fake-backend.providers.ts` now and an HTTP group added in I04, and
-`app.config.ts` picks the group. The [Demo](../modules/demo.md) controls are bound only with the
-fakes, so a build against the real backend has no demo controls. How a build chooses its group (for
-example a Vite mode) is decided in I04.
+`app.config.ts` picks the group. As built in I02, `fake-backend.providers.ts` gathers one
+providers file per module from `src/composition/fakes/`, and `app.config.ts` spreads its
+`FAKE_BACKEND_PROVIDERS` beside the routes and the `AppReload` binding, which reloads the
+browser page (`src/ui/system/app-reload.ts`). The [Demo](../modules/demo.md) controls are bound
+only with the fakes, so a build against the real backend has no demo controls. How a build
+chooses its group (for example a Vite mode) is decided in I04.
+
+**Proposed (builder's call):** the fakes start through one app initializer, in this order: the
+simulated clock loads its stored anchor, so the time goes on from where it was; the shell's Demo
+badge shows the clock's speed and follows its changes; then `NotificationCentre.start()` loads
+the device's list and starts receiving, so changes made while the app was closed are listed
+without banners.
 
 ## How the fakes behave like a server
 
@@ -116,6 +133,11 @@ The detailed timeline is in [fake backend](../integrations/fake-backend.md).
   may use. The Orders fake owns the whole order timeline; the Tracking fake works out the driver's
   position from that timeline and the map, so Orders never calls Tracking. Notifications watches
   the Orders and Support fakes and turns their changes into banners.
+- **Seams only the fakes use stay in Infrastructure.** **Proposed (builder's call):** where one
+  fake needs another that its module may use, but no real adapter will, the seam is an abstract
+  class in the fake's own Infrastructure folder, bound by the composition root, not a port in
+  Application.Core: the Orders fake's `RidePlanner`, served by Tracking's `MapRidePlanner`, and
+  the [Demo](../modules/demo.md) hooks on the Orders, Tracking, Support and Account fakes.
 - **Survives restarts.** The fakes' state and the clock's anchor are stored in IndexedDB
   ([FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device)).
   Because state is worked out from stored times, an order placed before the app was closed has
@@ -130,6 +152,12 @@ without the [module map](../modules/README.md#dependency-graph) showing that dep
 `tsconfig.core.json` compiles the core without browser types. The same rules apply to fakes: a fake
 in `src/infrastructure/orders/` may use `src/infrastructure/restaurants/` only because Orders may
 use Restaurants.
+
+An Angular import in the core is caught by dependency-cruiser's `core-is-framework-free` rule,
+not by the core type check. `scripts/core-purity.spec.mjs`, run with the tests, also refuses the
+time, randomness and browser globals the core may reach only through ports, such as `Date`,
+`setTimeout`, `crypto`, `window` and `indexedDB`, and `scripts/layer-folders.spec.mjs` checks the
+layer roots.
 
 ## Immutability
 

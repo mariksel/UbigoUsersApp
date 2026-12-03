@@ -6,7 +6,7 @@ overview](../system/overview.md) and the [requirements](../requirements.md).
 
 ## Version and status
 
-- **Architecture version:** `A0.1.0`.
+- **Architecture version:** `A0.2.0`.
 - **Status:** Approved for the stack and style in
   [FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style) and
   [FND-31](../decisions/project-foundation.md#fnd-31--package-versions), for the platforms in
@@ -15,11 +15,13 @@ overview](../system/overview.md) and the [requirements](../requirements.md).
   [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative),
   and for the fakes in
   [FND-21](../decisions/project-foundation.md#fnd-21--how-the-backend-is-mocked) and
-  [FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now). Planned:
-  no source exists yet. The [foundations initiative](../roadmap/implementation-roadmap.md) builds
-  the workspace, the build, the layers and the composition root. Details not settled by an earlier
-  decision were the builder's call and are marked **Approved (FND-44)**: they were approved at the
-  I01 stage gate
+  [FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now).
+  Implemented: the [foundations initiative](../roadmap/implementation-roadmap.md) (I02) built the
+  workspace, the build, the layers, the composition root and every port's fake. Details first
+  settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  Details not settled by an earlier decision were the builder's call and are marked
+  **Approved (FND-44)**: they were approved at the I01 stage gate
   ([FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)).
   What is still open is on the [open decisions](../governance/open-decisions.md) page.
 
@@ -81,7 +83,8 @@ native or provider adapters ([FND-25](../decisions/project-foundation.md#fnd-25-
 [FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now),
 [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)).
 
-`src/composition/main.ts` starts the app. As in DeliveriesSimulator, `npm run dev` runs the
+`src/composition/main.ts` starts the app, with the bindings in `src/composition/app.config.ts`.
+As in DeliveriesSimulator, `npm run dev` runs the
 development server, `npm run build` makes a build, `npm run preview` serves it, `npm run check`
 runs every check and test ([FND-28](../decisions/project-foundation.md#fnd-28--stage-gates)), `npm
 run format` formats the code, and `npm run test:mutation` runs mutation testing. The plugin's type
@@ -91,29 +94,29 @@ The scripts for Capacitor (sync, and running on Android and iOS) are added in I0
 
 ## Source map
 
-This is the planned layout, as in DeliveriesSimulator
+This is the layout built in I02, as in DeliveriesSimulator
 ([O-1](../decisions/project-foundation.md#o-1--deliveriessimulator-stack-and-style)), with
-[module](../modules/README.md) folders inside each layer. Nothing exists yet, so every row is
-Planned.
+[module](../modules/README.md) folders inside each layer. Each module page has its own code map.
 
 | Path | Responsibility | Status |
 |---|---|---|
-| `src/domain/` | Domain layer | Planned |
-| `src/application-core/` | Application.Core layer: pure records and steps, and the ports as abstract classes | Planned |
-| `src/application/` | Application layer: use cases and the services that coordinate them | Planned |
-| `src/infrastructure/` | Infrastructure layer: the fakes now, the HTTP and native adapters later | Planned |
-| `src/ui/` | UI layer: the shell, the sections, the design system's components | Planned |
-| `src/composition/` | Composition root, outside the layers: `main.ts` and the bindings of ports to fakes | Planned |
-| `index.html`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json` | Entry page and build | Planned |
-| `.dependency-cruiser.cjs`, `tsconfig.core.json` | [Architecture check](layers.md#checking-the-rules), reading the [dependency graph](../modules/README.md#dependency-graph) | Planned |
-| `vitest.config.ts`, `playwright.config.ts`, `tsconfig.spec.json` | Test tools; Playwright with phone, tablet and desktop viewports in Chromium | Planned |
-| `stryker.config.json`, `vitest.stryker.config.ts` | Mutation testing | Planned |
-| `.editorconfig`, `.gitattributes`, `.prettierrc.json`, `.prettierignore`, `eslint.config.mjs`, `.stylelintrc.json` | Code style | Planned |
-| `src/ui/assets/fonts/` | Poppins font files, bundled so the app works offline. **Approved (FND-44)** | Planned |
-| `*.spec.ts`, beside the code they test | Unit and component tests | Planned |
-| `*.testing.ts`, beside the code they stand in for | Helpers for those tests, such as a manual clock | Planned |
-| `e2e/` | End-to-end tests | Planned |
-| `scripts/` | Project tools, such as the public-safety check | Planned |
+| `src/domain/` | Domain layer | Implemented |
+| `src/application-core/` | Application.Core layer: pure records and steps, and the ports as abstract classes | Implemented |
+| `src/application/` | Application layer: use cases and the services that coordinate them; Demo's and Notifications' now, the others in I03 | Implemented |
+| `src/infrastructure/` | Infrastructure layer: the fakes now, the HTTP and native adapters later | Implemented |
+| `src/ui/` | UI layer: the shell, the sections, the design system's components and the text catalogue | Implemented |
+| `src/composition/` | Composition root, outside the layers: `main.ts`; `app.config.ts`, with the routes, the browser's `AppReload` and the fakes' providers; `fake-backend.providers.ts`, with the one app initializer that starts the fakes; and one providers file per module in `fakes/` | Implemented |
+| `index.html`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json` | Entry page and build | Implemented |
+| `.dependency-cruiser.cjs`, `tsconfig.core.json` | [Architecture check](layers.md#checking-the-rules), reading the [dependency graph](../modules/README.md#dependency-graph) | Implemented |
+| `vitest.config.ts`, `playwright.config.ts`, `tsconfig.spec.json` | Test tools: Vitest's core, UI and tools projects, where the UI project, which also runs the composition root's specs, sends only `src/ui/` files through the Angular compiler; Playwright with phone, tablet and desktop viewports in Chromium | Implemented |
+| `stryker.config.json`, `vitest.stryker.config.ts` | Mutation testing | Implemented |
+| `.editorconfig`, `.gitattributes`, `.prettierrc.json`, `.prettierignore`, `eslint.config.mjs`, `.stylelintrc.json` | Code style | Implemented |
+| `public/fonts/poppins/` | Poppins font files and their licence, bundled so the app works offline (**Approved (FND-44)**); served from `public/` rather than `src/ui/assets/fonts/`, a **Proposed (builder's call)** | Implemented |
+| `public/brand/` | The logos the app shows | Implemented |
+| `*.spec.ts`, beside the code they test | Unit and component tests | Implemented |
+| `*.testing.ts`, beside the code they stand in for | Helpers for those tests, such as a manual clock | Implemented |
+| `e2e/` | End-to-end tests | Implemented |
+| `scripts/` | Project tools: the public-safety check, and the specs for core purity and layer folders | Implemented |
 | `capacitor.config.ts`, `android/`, `ios/` | Capacitor configuration and the native projects for `io.ubigo.app` | Planned for I05 ([FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)) |
 
 ## Operational architecture constraints

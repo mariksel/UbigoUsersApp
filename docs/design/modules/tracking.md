@@ -5,8 +5,10 @@ map, and the estimated arrival.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
-- **Status:** Planned: no source exists. The step is approved in
+- **Design version:** `D0.2.0`.
+- **Status:** The port and its fake with the simulated driver are Implemented in I02
+  ([I02-E04-009](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-009-tracking-fake-with-driver-movement.md));
+  the use case and the tracking screen are Planned for I03. The step is approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) step 7),
   with the live driver map on the synthetic map of
@@ -14,7 +16,10 @@ map, and the estimated arrival.
   the [module map](README.md). The port and its fake, with the simulated driver, are built in the
   foundations initiative (I02), the screens in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
+  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
+  gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 
 ## Current and approved responsibilities
 
@@ -46,6 +51,16 @@ Serves [order tracking](../requirements.md#order-tracking).
   - The estimated arrival is a time of day, worked out by the backend from the preparation time and
     the route, and updated as the driver moves.
   - Positions arrive every few seconds; between them, the screen moves the driver smoothly.
+- **Proposed (builder's call):**
+  - In the fake, the estimated arrival is the time of the order's delivered step, planned when
+    it is placed. It changes only when Demo advances the order or moves the driver on, since the
+    simulated driver keeps to the plan. It is `null` once the order has ended.
+  - A watched order gets a new position at most every 2 seconds of real time while the driver
+    rides, and an update at each of its steps.
+  - Moving the driver on is refused as `tracking.noDriverRiding` when no driver is riding; reading
+    an order passes Orders' `order.notFound` and Account's `session.ended` through. They keep the
+    names the code uses
+    ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
 
 ## Dependencies
 
@@ -61,14 +76,25 @@ From the [dependency graph](README.md#dependency-graph):
 |---|---|---|---|
 | `TrackingApi` | The backend's live view of an order: driver, position, route, estimated arrival | `FakeTrackingApi`: works out the driver's position along the synthetic route from the order's timeline and the clock ([fake backend](../integrations/fake-backend.md#driver-movement)) | Designed and written in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)); how positions arrive live (the backend has a SignalR hub for drivers, [O-3](../decisions/project-foundation.md#o-3--backend-api-conventions)) is decided then |
 
-The port name and fake are **Approved (FND-44)**.
+The port name and fake are **Approved (FND-44)**. The port's methods, as built in I02
+(Implemented):
+
+```ts
+abstract class TrackingApi {
+    trackOrder(orderId: OrderId): Promise<Result<TrackedOrder, TrackOrderFailure>>;
+    watchOrder(orderId: OrderId, listener: (tracked: TrackedOrder) => void): ISubscription;
+}
+// TrackedOrder: orderId, status, driver (first name and vehicle, or null), driverPhase,
+// driverPosition, restaurantPosition, deliveryPosition, routeAhead, estimatedArrivalAt, asOf.
+// TrackOrderFailure = ReadOrderFailure.
+```
 
 ## Code map
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/domain/tracking/` | The tracked order: driver, position, estimated arrival | Planned |
-| `src/application-core/tracking/` | The `TrackingApi` port | Planned |
-| `src/application/tracking/` | Use case: watch an order | Planned |
-| `src/infrastructure/tracking/` | `FakeTrackingApi` and the driver movement rules | Planned |
-| `src/ui/tracking/` | The tracking screen: status steps, the map, the arrival estimate, cancel and help | Planned |
+| `src/domain/tracking/` | The tracked order: driver, vehicle, the driver's phase and position, estimated arrival | Implemented |
+| `src/application-core/tracking/` | The `TrackingApi` port and its failure code | Implemented |
+| `src/application/tracking/` | Use case: watch an order | Planned for I03 |
+| `src/infrastructure/tracking/` | `FakeTrackingApi`, the driver's route and movement rules, and `MapRidePlanner`, which serves the Orders fake's `RidePlanner` | Implemented |
+| `src/ui/tracking/` | The tracking screen: status steps, the map, the arrival estimate, cancel and help. The screen sits under `src/ui/orders/order-page/` until I03 | Planned for I03 |

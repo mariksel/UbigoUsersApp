@@ -5,13 +5,13 @@ dependencies between them. Work lifecycle and item status belong in the backlog.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.1.1`.
 - **Scope:** The five initiatives of
   [FND-18](../decisions/project-foundation.md#fnd-18--five-initiatives), decided by the user on
   2026-12-03. The epics of `I01` and `I02` are approved in
   [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives), as amended by
   [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative).
-  The epics of `I03`, `I04` and `I05` are **Approved (FND-44)**. No source exists yet.
+  The epics of `I03`, `I04` and `I05` are **Approved (FND-44)**. Source exists from `I02` on.
 - **Rule:** Do not infer any roadmap beyond this scope. See
   [open decisions](../governance/open-decisions.md).
 
@@ -29,8 +29,8 @@ a date ([FND-19](../decisions/project-foundation.md#fnd-19--dates-and-urgency)).
 
 | Phase | Scope | Approved-plan status | Current evidence |
 |---|---|---|---|
-| `I01` | Design and requirements: decisions, requirements, design docs, visual design, backlog | Approved (FND-18), epics approved (P-4), in progress; due 2026-12-03 (FND-19) | Docs written and approved at the I01 stage gate on 2026-12-03 (FND-36 to FND-44); no source |
-| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend | Approved (FND-18), epics approved (P-4, amended by FND-33), not started; due 2026-12-03 (FND-19) | No source |
+| `I01` | Design and requirements: decisions, requirements, design docs, visual design, backlog | Approved (FND-18), epics approved (P-4), done; due 2026-12-03 (FND-19) | Docs written and approved at the I01 stage gate on 2026-12-03 (FND-36 to FND-44); no source |
+| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend | Approved (FND-18), epics approved (P-4, amended by FND-33), in progress; due 2026-12-03 (FND-19) | Implemented: the tooling, the layers, the shell and design system in code, and the fake backend; its stage gate is next |
 | `I03` | Features on the mock: every journey step built on the fakes | Approved (FND-18), epics approved (FND-44), not started | No source |
 | `I04` | Backend integration: HTTP adapters for Ubigo.BackendV0 in place of the fakes | Approved (FND-18), epics approved (FND-44), not started | No source |
 | `I05` | Production readiness: native apps, real providers, release | Approved (FND-18), epics approved (FND-44), not started | No source |

@@ -6,17 +6,19 @@ integration pages.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.2.0`.
 - **Status:** Drafted on 2026-12-03 in
   [I01-E01 — Requirements and decisions](../backlogs/I01-design-and-requirements/I01-E01-requirements-and-decisions/I01-E01-requirements-and-decisions-backlog.md).
   Approved at the I01 stage gate on 2026-12-03
   ([FND-44](decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)),
-  as amended by FND-37 to FND-41. Not implemented: no source exists.
+  as amended by FND-37 to FND-41, and by FND-46 and FND-47 for the demo controls. The
+  foundations initiative (I02) Implemented the fakes and the demo controls behind REQ-DEMO; the
+  customer's screens come in I03.
 - **Evidence:** Each requirement cites the record it comes from in the
   [project foundation decisions](decisions/project-foundation.md) (FND-n Approved, O-n Observed,
   P-n proposals). A requirement that was the builder's call is marked **Approved (FND-44)**: the
   user approved it at the I01 stage gate. What is still open is on the
-  [open decisions](governance/open-decisions.md) page. Nothing is Implemented yet.
+  [open decisions](governance/open-decisions.md) page. The module pages say what is Implemented.
 
 The journey is the nine steps of P-1, all in the first release (FND-7), and follows what
 food-delivery apps such as Wolt, Uber Eats and DoorDash do (FND-6), within the limits of every
@@ -301,9 +303,12 @@ record wins.
 4. **REQ-DEMO-4** — The fakes keep their state on the device (account, addresses, orders, chat),
    and it survives closing and reopening the app. (FND-30)
 5. **REQ-DEMO-5** — A "Reset demo data" option restores the sample data. (FND-30)
-6. **REQ-DEMO-6** — Developer controls can advance an order to its next status. (P-4)
-7. **REQ-DEMO-7** — Developer controls can also make the restaurant decline an order and change
-   the speed of the simulated clock. **Approved (FND-44)**.
+6. **REQ-DEMO-6** — Developer controls can advance an order to its next status: one press moves
+   it to its next visible status, bringing along any step with no status of its own, such as
+   assigning the driver. (P-4, FND-47)
+7. **REQ-DEMO-7** — Developer controls can also make the restaurant decline the next order
+   placed, when it answers, not an order already waiting, and change the speed of the simulated
+   clock. **Approved (FND-44)**, with the decline control settled in FND-46.
 8. **REQ-DEMO-8** — The developer controls are reached from a hidden or clearly marked place, so
    a customer does not meet them by accident; whether they ship in store builds is decided in
    I05. **Approved (FND-44)**.

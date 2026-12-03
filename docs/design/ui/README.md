@@ -6,7 +6,7 @@ screen shows is owned by its module page; colours, type, spacing and components 
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.2.0`.
 - **Status:** Approved for the platforms and the mobile-first layout in
   [FND-1](../decisions/project-foundation.md#fnd-1--product-and-platforms), the stack in
   [FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style) and
@@ -22,9 +22,14 @@ screen shows is owned by its module page; colours, type, spacing and components 
   with sign-in returning to checkout
   ([FND-38](../decisions/project-foundation.md#fnd-38--sign-in-at-checkout-returns-to-checkout))
   and the notifications list
-  ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)). Planned: no source
-  exists; the shell is built in the foundations initiative (I02)
-  ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+  ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)). The shell, the
+  routes, the design tokens, the core components and the text catalogue are Implemented in the
+  foundations initiative (I02)
+  ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives),
+  [I02-E03](../../backlogs/I02-foundations/I02-E03-app-shell-and-design-system/I02-E03-app-shell-and-design-system-backlog.md));
+  each route shows a placeholder until I03 builds its screen. Details first settled in the I02
+  code are marked **Proposed (builder's call)**, pending the I02 stage gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 
 ## Current design
 
@@ -85,8 +90,11 @@ least 48 px in both. The end-to-end tests run Chromium at a phone, a tablet and 
 - **Order in progress.** While an order is in progress, a strip above the bottom bar (phone) or at
   the top of the content (tablet) shows its status and opens its tracking screen.
 - **Detail screens.** A restaurant, checkout, tracking, the receipt and the chat open over their
-  section with a back button; the bottom bar hides on checkout, tracking and chat on a phone, to
-  give them the room.
+  section with a back button. On a phone the bottom bar shows on the four top-level sections only,
+  and every screen opened over them hides it to give itself the room, as the approved mockups
+  ([FND-36](../decisions/project-foundation.md#fnd-36--key-screen-mockups-approved))
+  and the [design system](design-system.md#breakpoints-and-layout) show. The order-in-progress
+  strip sits above the bottom bar, so on a phone it shows where the bar does.
 - **Sheets.** An item's options open in a bottom sheet on a phone and a centred dialog on a tablet,
   built on the CDK.
 - **Safe areas.** The shell keeps to the device's safe areas (notch, home indicator), which matters
@@ -114,8 +122,11 @@ Each section is on a lazy-loaded route, as in DeliveriesSimulator
 | `/support`, `/support/:conversationId` | Support chat | [Support](../modules/support.md) | Yes |
 | `/profile` | Profile, addresses, notification settings, help, sign out, delete account | [Account](../modules/account.md), [Addresses](../modules/addresses.md), [Notifications](../modules/notifications.md) | For the account parts |
 | `/demo` | Demo controls | [Demo](../modules/demo.md) | No |
+| `/demo/components` | The design system's component gallery, for developers, with no map, since Demo may not use Maps. **Proposed (builder's call)** | [Demo](../modules/demo.md) | No |
 
-A route that needs sign-in sends a signed-out customer to `/sign-in` and back afterwards.
+A route that needs sign-in sends a signed-out customer to `/sign-in` and back afterwards. The
+routes are Implemented in I02 with placeholder screens; the sign-in guard is added with the
+screens in I03. An unknown address shows a not-found page.
 
 ## Sign-in at checkout
 
@@ -153,6 +164,18 @@ seconds, and can be swiped away; tapping it opens its order or chat. Banners are
 screen readers. Each notification also goes into the notifications list behind the bell
 ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)).
 
+As built in I02, the banner feed (`src/ui/shell/banner-feed.ts`) fills the banner area, and
+`src/ui/shell/banners.ts` words each banner from the text catalogue, as the mockups word them,
+such as "Pizzeria Vesa accepted your order" with "Ready in about 20 min.", red for a declined
+order. **Proposed (builder's call):**
+
+- The banners take turns in this order: first the notice that the demo data was reset because it
+  could not be read, then the Demo SMS code, then the notifications.
+- The reset notice and the SMS code banner stay until they are tapped or dismissed, not 6
+  seconds, so the code can be read and typed; neither opens anything.
+- What the screen in view shows is worked out from its route, `/orders/:id` or `/support/:id`, so
+  no banner is raised about the order or chat already open.
+
 ## Demo controls
 
 The developer controls of the fake backend belong to the [Demo](../modules/demo.md) module
@@ -161,12 +184,21 @@ The developer controls of the fake backend belong to the [Demo](../modules/demo.
 (FND-44):** they are on the `/demo` page, reached from Profile and from
 a small "Demo" badge in the shell's corner, which also shows the clock's speed when it is not 1×.
 On the tracking screen, a "Next step" button advances the order. All of them exist only while the
-fakes are bound ([layers](../architecture/layers.md#composition-root)).
+fakes are bound ([layers](../architecture/layers.md#composition-root)). The `/demo` page, the
+badge and the Profile link are Implemented in I02; the "Next step" button comes with the tracking
+screen in I03.
 
 ## Accessibility and text
 
 All text comes from the text catalogue, in English
-([FND-10](../decisions/project-foundation.md#fnd-10--languages)). **Approved (FND-44):** the app
+([FND-10](../decisions/project-foundation.md#fnd-10--languages)). The catalogue,
+`src/ui/system/text/text.ts`, holds the shell's and the components' words, the Demo page's
+(`demo`), and the words of the banners and the order screens: `orders.status`,
+`orders.declineReason` and `orders.cancelledBy`, `notifications`, `sms`, `demoDataReset` and
+`profile`. The `orders` words are keyed by the text of Orders' codes, since the catalogue's
+System folder may not use Orders; `src/ui/orders/order-text.spec.ts` checks that the keys match
+the codes. **Proposed (builder's call):** an order the customer cancelled reads "Cancelled by
+you", beside the approved "Cancelled by support". **Approved (FND-44):** the app
 aims at WCAG 2.2 AA: contrast from the design system's tokens, labels for
 every control, keyboard use on the web, and text that grows with the system's font size.
 
@@ -174,9 +206,17 @@ every control, keyboard use on the web, and text that grows with the system's fo
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/ui/styles.css` | The light theme's tokens as CSS variables, from the [design system](design-system.md) | Planned |
-| `src/ui/shell/` | The shell: bottom bar or side navigation, the order-in-progress strip, the banner area, the demo badge | Planned |
-| `src/ui/shell/routes.ts` | The sections, each on a lazy-loaded route | Planned |
-| `src/ui/shell/layout.ts` | The phone and tablet layouts and their breakpoint, as tested functions | Planned |
-| `src/ui/<module>/` | Each module's screens, listed on its page | Planned |
-| `src/ui/test-setup.ts` | Sets up Angular's test environment for component tests | Planned |
+| `src/ui/styles.css` | The light theme's tokens as CSS variables, from the [design system](design-system.md), and the Poppins font faces | Implemented |
+| `src/ui/shell/` | The shell: `app/`, `bottom-nav/`, `side-nav/`, `order-strip/`, the banner area, `demo-badge/`, `not-found-page/`, and `placeholder-page/` for screens not built yet, which shows the screen's title and any content put under it | Implemented |
+| `src/ui/shell/banner-feed.ts`, `banners.ts` | The banner feed and the banners' words, as above | Implemented |
+| `src/ui/shell/routes.ts`, `paths.ts` | The routes of the table above, each lazy-loaded, and their paths, with `orderLink` and `conversationLink` for an order's or a chat's screen | Implemented |
+| `src/ui/shell/sections.ts` | The four top-level sections and the side navigation's support chat entry | Implemented |
+| `src/ui/shell/layout.ts` | The phone and tablet layouts, their breakpoint, and where the bottom bar and the order strip show, as tested functions | Implemented |
+| `src/ui/shell/shell-slots.ts` | The places the shell keeps for the features: the banner, the order strip and the demo badge | Implemented |
+| `src/ui/system/components/` | The design system's core components ([design system](design-system.md#core-components)) | Implemented |
+| `src/ui/system/text/` | The text catalogue, the formats for screens, and the check that templates hold no literal text | Implemented |
+| `src/ui/system/app-reload.ts` | `AppReload`, which the Demo page asks to load the app again after a reset | Implemented |
+| `src/ui/maps/` | The map view, `<app-map-view>` ([Maps](../modules/maps.md)) | Implemented |
+| `src/ui/<module>/` | Each module's screens, listed on its page; placeholders, which show their title, until I03 | Planned for I03 |
+| `src/ui/test-setup.ts` | Sets up Angular's test environment for component tests | Implemented |
+| `public/fonts/poppins/`, `public/brand/` | The bundled Poppins files and the logos, served as they are | Implemented |

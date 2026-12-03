@@ -16,4 +16,4 @@ closes with a stage gate (FND-28).
 - [I02-E01 — Repository and tooling](I02-E01-repository-and-tooling/I02-E01-repository-and-tooling-backlog.md) — In Progress — Priority: High — Last updated: 2026-12-03
 - [I02-E02 — Architecture skeleton](I02-E02-architecture-skeleton/I02-E02-architecture-skeleton-backlog.md) — In Progress — Priority: High — Last updated: 2026-12-03
 - [I02-E03 — App shell and design system in code](I02-E03-app-shell-and-design-system/I02-E03-app-shell-and-design-system-backlog.md) — In Progress — Priority: High — Last updated: 2026-12-03
-- [I02-E04 — Fake backend](I02-E04-fake-backend/I02-E04-fake-backend-backlog.md) — Proposed — Priority: High — Last updated: 2026-12-03
+- [I02-E04 — Fake backend](I02-E04-fake-backend/I02-E04-fake-backend-backlog.md) — In Progress — Priority: High — Last updated: 2026-12-03

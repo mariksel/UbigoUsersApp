@@ -6,7 +6,7 @@
 | Parent | [I02-E01 — Repository and tooling](I02-E01-repository-and-tooling-backlog.md) |
 | Status | In Progress |
 | Priority | Normal |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Planned; Implemented |
 | Created | 2026-12-03 |
 | Last updated | 2026-12-03 |
 | Completed | Not completed |
@@ -37,3 +37,6 @@ DeliveriesSimulator (O-1).
 - 2026-12-03 — In Progress. Work started: `npm run test:mutation` runs Stryker on the domain,
   application-core and application layers. Not Done: no core code was finished to mutate, so no
   report shows surviving mutants by file yet. The core code comes with I02-E02.
+- 2026-12-03 — Stryker ran on core code, `src/domain/system/ids/branded-id.ts`: mutation score
+  100%, 16 mutants killed and none survived, with the report by file. Still In Progress: the
+  coordinator marks it Done.

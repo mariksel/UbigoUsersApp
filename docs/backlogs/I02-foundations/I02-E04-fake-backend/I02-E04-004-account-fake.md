@@ -4,9 +4,9 @@
 | --- | --- |
 | ID | `I02-E04-004` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | Proposed |
+| Status | In Progress |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Planned; Implemented |
 | Created | 2026-12-03 |
 | Last updated | 2026-12-03 |
 | Completed | Not completed |
@@ -39,3 +39,6 @@ sign-in, session, profile, sign out, and delete. The fake shows the code on scre
 ## Status history
 
 - 2026-12-03 — Created as Proposed.
+- 2026-12-03 — In Progress. The code is built: `FakeAuthApi`, `FakeProfileApi`, `FakeSmsInbox` and
+  `IndexedDbSessionStore` in `src/infrastructure/account/`. Not Done: the coordinator marks it Done
+  once the full `npm run check` passes for the I02 stage gate.

@@ -4,9 +4,9 @@
 | --- | --- |
 | ID | `I02-E04-001` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | Proposed |
+| Status | In Progress |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Planned; Implemented |
 | Created | 2026-12-03 |
 | Last updated | 2026-12-03 |
 | Completed | Not completed |
@@ -41,3 +41,7 @@ address and the other device data. Migrations for both.
 ## Status history
 
 - 2026-12-03 — Created as Proposed.
+- 2026-12-03 — In Progress. The code is built: `IndexedDbFakeBackendData` in
+  `src/infrastructure/system/fake-backend/`, with both databases, the store registry, migrations,
+  reset and the fail-next-call switch, tested against `fake-indexeddb`. Not Done: the coordinator
+  marks it Done once the full `npm run check` passes for the I02 stage gate.

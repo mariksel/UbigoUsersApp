@@ -6,8 +6,12 @@ behind the home bell.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
-- **Status:** Planned: no source exists. Push notifications are in the first release, approved in
+- **Design version:** `D0.2.0`.
+- **Status:** The ports, the fake, the list's store and the notification centre are Implemented in
+  I02
+  ([I02-E04-012](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-012-notifications-as-in-app-banners.md));
+  the shell's banner and the list's screen are Planned for I03. Push notifications are in the
+  first release, approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) step 7),
   and are banners for now in
@@ -19,7 +23,10 @@ behind the home bell.
   The ports, the fake and the list's store are built in the foundations initiative (I02), the
   banners and the list's screen in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
+  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
+  gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 
 ## Current and approved responsibilities
 
@@ -70,6 +77,19 @@ Serves [notifications](../requirements.md#notifications).
   - Every notification the settings allow is added to the list, including those that arrive
     while the app is closed or while the screen in view already shows the change; those raise no
     banner.
+- **Proposed (builder's call):**
+  - An order raises no notification when it is placed (waiting for the restaurant) or cancelled.
+    Whether a cancellation by support should notify is still
+    [open](../governance/open-decisions.md#product).
+  - Support notifications cover only the signed-in customer's chats. A reply that falls due while
+    the customer is signed out is stored with the chat, not announced.
+  - A change that happened while the app was closed is added to the list on the next start, with
+    no banner.
+  - A banner's 6 seconds run on the simulated clock, so at 30× it shows for about 0.2 seconds of
+    real time.
+  - A notification's ID is made from the order and the event, or from the message, so the same
+    change is never listed twice. The list is emptied, and the banners taken away, at sign-out,
+    account deletion and reset.
 
 ## Dependencies
 
@@ -84,19 +104,60 @@ From the [dependency graph](README.md#dependency-graph):
 
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
-| `PushNotifications` | The device receiving push notifications: permission, registering the device, and notifications as they arrive | `FakePushNotifications`: watches the Orders and Support fakes and raises a notification for each change listed above ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)) | Decided in I05 ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now), [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)); the backend sends pushes through FCM today ([O-3](../decisions/project-foundation.md#o-3--backend-api-conventions)) |
+| `PushNotifications` | The device receiving push notifications: permission, and notifications as they arrive; registering the device with the backend is added with the real provider in I05 | `FakePushNotifications`: watches the Orders and Support fakes and raises a notification for each change listed above ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)) | Decided in I05 ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now), [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)); the backend sends pushes through FCM today ([O-3](../decisions/project-foundation.md#o-3--backend-api-conventions)) |
 | `NotificationSettingsStore` | The two notification settings, on the device | `IndexedDbNotificationSettingsStore` | The same; it is device data |
 | `NotificationListStore` | The list of past notifications and which are unread, on the device ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)) | `IndexedDbNotificationListStore` | The same; it is device data |
 
 The port names and fakes are **Approved (FND-44)**. The SMS code banner
-is [Account](account.md)'s, shown in the same banner area.
+is [Account](account.md)'s, shown in the same banner area. The ports' methods, as built in I02
+(Implemented):
+
+```ts
+abstract class PushNotifications {
+    requestPermission(): Promise<PushPermission>;
+    watch(listener: (received: IReceivedNotification) => void): ISubscription;
+}
+abstract class NotificationSettingsStore {
+    read(): Promise<NotificationSettings>;
+    save(settings: NotificationSettings): Promise<void>;
+}
+abstract class NotificationListStore {
+    readAll(): Promise<List<Notification>>;
+    put(notification: Notification): Promise<void>;
+    clear(): Promise<void>;
+}
+// IReceivedNotification: notification (unread) and didArriveWhileClosed.
+```
+
+Application's `NotificationCentre` receives every notification and decides what to do with it:
+a kind the settings turn off is dropped; the rest go into the list, unread, and raise a banner
+unless they came while the app was closed or the screen in view shows what they are about. One
+banner shows at a time and the rest wait their turn. The shell reads it:
+
+```ts
+class NotificationCentre {
+    start(): Promise<void>;
+    stop(): void;
+    banner(): Notification | undefined;
+    notifications(): List<Notification>; // newest first
+    unreadCount(): Count;
+    hasUnread(): boolean;
+    watch(listener: () => void): ISubscription;
+    showing(target: NotificationTarget | undefined): void; // what the screen in view shows
+    openBanner(): Promise<NotificationTarget | undefined>;
+    dismissBanner(): void;
+    open(id: NotificationId): Promise<NotificationTarget | undefined>;
+    clear(): Promise<void>; // at sign-out, account deletion and reset
+}
+```
 
 ## Code map
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/domain/notifications/` | A notification, what it opens, and whether it is read | Planned |
-| `src/application-core/notifications/` | The `PushNotifications`, `NotificationSettingsStore` and `NotificationListStore` ports | Planned |
-| `src/application/notifications/` | The service that receives notifications, decides which to show, and keeps the list | Planned |
-| `src/infrastructure/notifications/` | `FakePushNotifications`, `IndexedDbNotificationSettingsStore`, `IndexedDbNotificationListStore` | Planned |
-| `src/ui/notifications/` | The banner, the banner queue, the notifications list behind the bell, and the notification settings | Planned |
+| `src/domain/notifications/` | A notification, its kind and event, what it opens, whether it is read, and the settings | Implemented |
+| `src/application-core/notifications/` | The `PushNotifications`, `NotificationSettingsStore` and `NotificationListStore` ports, and the banner queue and list as pure steps | Implemented |
+| `src/application/notifications/` | `NotificationCentre`: receives notifications, decides which to show, and keeps the list | Implemented |
+| `src/infrastructure/notifications/` | `FakePushNotifications` and its rules, `IndexedDbNotificationSettingsStore`, `IndexedDbNotificationListStore`, and their persisted records | Implemented |
+| `src/ui/system/components/notification-banner/` | The banner, with swipe to dismiss | Implemented |
+| `src/ui/notifications/` | The notifications list behind the bell, and the notification settings; a placeholder until I03 | Planned for I03 |

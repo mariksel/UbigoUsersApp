@@ -4,15 +4,19 @@ Owns what data the app keeps on the device, where it lives, and how it changes b
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.2.0`.
 - **Status:** Approved for the fakes' state on the device, in IndexedDB, with a reset, in
   [FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device),
   and for the persisted-record style of DeliveriesSimulator in
   [FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style)
   ([O-1](../decisions/project-foundation.md#o-1--deliveriessimulator-stack-and-style)). The
   database names, stores and versions below are **Approved (FND-44)**.
-  Planned: no source exists; storage is built in the foundations initiative (I02)
-  ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+  Implemented in the foundations initiative (I02)
+  ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives),
+  [I02-E04-001](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-001-fake-storage-engine.md)).
+  Details first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02
+  stage gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 
 ## Current design
 
@@ -45,6 +49,11 @@ device data, not fake-backend data: the list is kept on the device
 ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)), and with a real push
 provider the device keeps what it received, so the store stays when the backend fakes go.
 
+**Proposed (builder's call):** both databases are served by one engine in System's fake backend,
+`IndexedDbFakeBackendData`, through which the device stores (session, cart, current address,
+notifications and their settings) are also reached. When the backend fakes go in I04, the part of
+the engine that serves `ubigo-device` stays, and the `ubigo-fake-backend` part goes.
+
 ## Data ownership
 
 **Approved (FND-44)** stores, one owner each:
@@ -60,12 +69,12 @@ provider the device keeps what it received, so the store stays when the backend 
 | Orders and their status changes | [Orders](../modules/orders.md) | `ubigo-fake-backend`, `orders` | Until reset | Status is worked out from the stored timeline and the clock |
 | Driver and route of an order | [Tracking](../modules/tracking.md) | Not stored: worked out from the order and the map | — | |
 | Ratings | [Ratings](../modules/ratings.md) | `ubigo-fake-backend`, `ratings` | Until the account is deleted, or reset | One per delivered order |
-| Rating tallies | [System](../modules/system.md) | `ubigo-fake-backend`, `rating-tallies` | Until reset | Per restaurant: the number and sum of new food scores, added to the seeded ratings ([FND-37](../decisions/project-foundation.md#fnd-37--public-restaurant-ratings)) |
+| Rating tallies | [Restaurants](../modules/restaurants.md), fed by [Ratings](../modules/ratings.md) through the Ratings ──> Restaurants edge; **Proposed (builder's call)**, in place of System | `ubigo-fake-backend`, `rating-tallies` | Until reset | Per restaurant: the number and sum of new food scores, added to the seeded ratings ([FND-37](../decisions/project-foundation.md#fnd-37--public-restaurant-ratings)) |
 | Chats and messages | [Support](../modules/support.md) | `ubigo-fake-backend`, `chats` | Until the account is deleted, or reset | Including the fake agent's pending replies |
 | Notifications list | [Notifications](../modules/notifications.md) | `ubigo-device`, `notifications` | Until sign-out, account deletion or reset | Order updates and support replies, newest first, each read or unread ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)) |
 | Notification settings | [Notifications](../modules/notifications.md) | `ubigo-device`, `notification-settings` | Until changed or reset | Order updates and support messages ([REQ-PROF-4](../requirements.md#profile)) |
 | Simulated clock's anchor and speed | [System](../modules/system.md) | `ubigo-fake-backend`, `clock` | Until reset | So progress continues across restarts |
-| The fake backend's schema version and seed version | [System](../modules/system.md) | `ubigo-fake-backend`, `meta` | Until reset | |
+| Each store's schema version and seed version | [System](../modules/system.md) | `ubigo-fake-backend`, `meta`, and `ubigo-device`, `meta` | Until reset | One record per store, keyed by the store's name. Two `meta` stores, one in each database, are **Proposed (builder's call)** |
 
 ## Persisted records
 
@@ -96,10 +105,17 @@ no migration can read resets the fake backend to the sample data, with a banner 
 data is treated more carefully: an unreadable cart or current address is dropped, and an unreadable
 session signs the customer out, so the app never fails to start.
 
+As built in I02, the `ubigo-fake-backend` database goes back to its sample data as a whole, and
+`FakeBackendData.wasResetForUnreadableData()` tells the shell's banner feed to show the banner,
+"The demo data was reset", before any other banner ([UI](../ui/README.md#notification-banners));
+in `ubigo-device`
+each unreadable record is dropped, so a dropped session is a signed-out customer. A store whose
+seed version in `meta` differs from the release's is seeded again.
+
 ## Code map
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/infrastructure/system/fake-backend/` | The `ubigo-fake-backend` database, the store registry, reset | Planned |
-| `src/infrastructure/system/storage/` | Shared IndexedDB helpers, the `ubigo-device` database, and the migration chain | Planned |
-| `src/infrastructure/<module>/` | Each module's persisted records and repositories, listed on its page | Planned |
+| `src/infrastructure/system/fake-backend/` | Both databases, `ubigo-fake-backend` and `ubigo-device`, the store registry and handles, the shared IndexedDB helpers, the migration chain, and reset | Implemented |
+| `src/infrastructure/system/time/persisted-clock-anchor.ts` | The `clock` store and its persisted anchor | Implemented |
+| `src/infrastructure/<module>/` | Each module's persisted records and repositories, listed on its page | Implemented |

@@ -4,9 +4,9 @@
 | --- | --- |
 | ID | `I02-E04-013` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | Proposed |
+| Status | In Progress |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Planned; Implemented |
 | Created | 2026-12-03 |
 | Last updated | 2026-12-03 |
 | Completed | Not completed |
@@ -22,7 +22,7 @@ System's fake-backend registry, since Demo does not use every module.
 ## Acceptance criteria
 
 - Reset demo data restores the sample data.
-- Advance and decline act on the chosen order.
+- Advance acts on the chosen order; decline arms the next order placed (FND-46).
 - Reset and "fail the next call" reach every fake through System, with no import the module map
   does not show.
 - The controls are reached as the requirements page says.
@@ -39,9 +39,15 @@ System's fake-backend registry, since Demo does not use every module.
 
 - [Project foundation: FND-30](../../../design/decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device)
 - [Project foundation: P-4](../../../design/decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)
+- [Project foundation: FND-46](../../../design/decisions/project-foundation.md#fnd-46--the-demo-decline-control-arms-the-next-order)
 - [Requirements: Demo and fake backend](../../../design/requirements.md#demo-and-fake-backend)
 - [Module: demo](../../../design/modules/demo.md)
 
 ## Status history
 
 - 2026-12-03 — Created as Proposed.
+- 2026-12-03 — Decline criterion corrected to "the next order placed" (FND-46).
+- 2026-12-03 — In Progress. The code is built: `FakeDemoControls` and the demo hooks in
+  `src/infrastructure/demo/`, `DemoService`, and the page at `/demo`. The link from Profile comes
+  with the profile screen in I03. Not Done: the coordinator marks it Done once the full
+  `npm run check` passes for the I02 stage gate.

@@ -41,3 +41,7 @@ page says.
   check passes as `npm run check:types`. Not Done: the criterion names `npm run typecheck`, and
   `package.json` has no such script. Either that script is added, or the user changes the
   criterion.
+- 2026-12-03 — The criterion stays as written: the integrator is adding a `typecheck` script to
+  `package.json` as an alias of `check:types`. Still In Progress until it is there and passes.
+- 2026-12-03 — The `typecheck` script is in `package.json`, running `check:types`, and the full
+  `npm run check` passes. Still In Progress: the coordinator marks it Done.

@@ -5,8 +5,10 @@ status, and the history, receipt and reorder after it.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
-- **Status:** Planned: no source exists. The steps are approved in
+- **Design version:** `D0.2.0`.
+- **Status:** The port, its fake with the simulated progress, and reorder are Implemented in I02
+  ([I02-E04-008](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-008-orders-fake.md));
+  the other use cases and the screens are Planned for I03. The steps are approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) steps 6 to
   8), payment in [FND-8](../decisions/project-foundation.md#fnd-8--payment), sign-in at checkout in
@@ -17,7 +19,10 @@ status, and the history, receipt and reorder after it.
   simulated progress, are built in the foundations initiative (I02), the screens and use cases in
   I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
+  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
+  gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 
 ## Current and approved responsibilities
 
@@ -87,6 +92,29 @@ Serves [checkout](../requirements.md#checkout), [order tracking](../requirements
   - The receipt shows the restaurant, the items with options, the delivery fee, the total paid in
     cash, the address and the times.
   - Several orders can be in progress at once; the app does not limit it.
+- **Proposed (builder's call):**
+  - The quote also gives the delivery time as a range counted from acceptance, such as 25–35
+    min, as discovery shows it ([Restaurants](restaurants.md)).
+  - Reorder is a pure step, `reorderCart(order, restaurant, menu)`, which gives the new cart at
+    the menu's current prices and the lines left out; the use case asks before it replaces the
+    current cart.
+  - A placed order keeps its own copy of the delivery address, so editing or removing the saved
+    address does not change it.
+  - Deleting the account keeps the customer's orders, as the restaurant's records
+    ([Account](account.md#key-business-rules)).
+  - `watchOrders` tells each change of the signed-in customer's orders after it is placed. A
+    change that happened while no one was watching, such as while the app was closed, arrives
+    marked `isCatchUp`, to be listed without a banner.
+  - In the fake, the order's rides follow the synthetic streets. Orders may not use Maps, so the
+    Orders fake asks a `RidePlanner`, an abstract class in its own Infrastructure folder, which
+    the composition root binds to `MapRidePlanner` in Tracking's, the same route the driver
+    follows.
+  - The failure codes are `order.noItems`, `order.itemUnavailable`, `order.payWithTooLow` (the
+    amount to pay with is less than the total), `order.notFound`, `order.cannotCancel` and, for
+    Demo, `order.nothingToAdvance`; `restaurant.notFound`, `restaurant.closed` and
+    `restaurant.outOfRange` for the restaurant; and Account's `session.ended`. They keep the names
+    the code uses
+    ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
 
 ## Dependencies
 
@@ -104,14 +132,31 @@ From the [dependency graph](README.md#dependency-graph):
 |---|---|---|---|
 | `OrdersApi` | The backend's orders: quote, place, cancel, read one, history, and changes to the customer's orders | `FakeOrdersApi`: stores orders in IndexedDB ([FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device)) and works out each order's status from its timeline and the clock ([fake backend](../integrations/fake-backend.md#order-progression)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)); the backend has no restaurant accept step or customer orders today ([O-2](../decisions/project-foundation.md#o-2--the-backend-excludes-a-customer-facing-app-in-v0)) |
 
-The port name and fake are **Approved (FND-44)**.
+The port name and fake are **Approved (FND-44)**. The port's methods, as built in I02
+(Implemented):
+
+```ts
+abstract class OrdersApi {
+    quote(request: IQuoteRequest): Promise<Result<OrderQuote, QuoteFailure>>;
+    placeOrder(request: IPlaceOrderRequest): Promise<Result<IOrderSnapshot, PlaceOrderFailure>>;
+    cancelOrder(orderId: OrderId): Promise<Result<IOrderSnapshot, CancelOrderFailure>>;
+    getOrder(orderId: OrderId): Promise<Result<IOrderSnapshot, ReadOrderFailure>>;
+    listOrders(request: IOrderPageRequest): Promise<Result<IOrderPage, ReadOrderFailure>>;
+    watchOrders(listener: (change: IOrderChange) => void): ISubscription;
+}
+// IQuoteRequest: restaurantId, items, deliveryAddress. IPlaceOrderRequest adds
+// noteForRestaurant, payWith (Money | null) and idempotencyKey.
+// IOrderSnapshot: order (what was placed) and version (its status and changes).
+// IOrderPageRequest: pageNumber, pageSize. IOrderPage adds items and totalCount.
+// IOrderChange: status, at, isCatchUp, snapshot.
+```
 
 ## Code map
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/domain/orders/` | The order, its lines, its statuses and their allowed changes, the price breakdown | Planned |
-| `src/application-core/orders/` | The `OrdersApi` port | Planned |
-| `src/application/orders/` | Use cases: quote, place, cancel, history, receipt, reorder | Planned |
-| `src/infrastructure/orders/` | `FakeOrdersApi`, the order timeline rules, and the persisted order | Planned |
-| `src/ui/orders/` | Checkout, the order page while it waits or is declined, the history and the receipt | Planned |
+| `src/domain/orders/` | The order and its version, its lines, its statuses and their changes, decline reasons, who cancelled, the quote and the price breakdown | Implemented |
+| `src/application-core/orders/` | The `OrdersApi` port, its requests and results, and `reorderCart` | Implemented |
+| `src/application/orders/` | Use cases: quote, place, cancel, history, receipt, reorder | Planned for I03 |
+| `src/infrastructure/orders/` | `FakeOrdersApi`, the timeline and pricing rules, `RidePlanner`, the sample past order, the `orders` store and the persisted order | Implemented |
+| `src/ui/orders/` | Checkout, the order page while it waits or is declined, the history and the receipt; placeholders until I03 | Planned for I03 |

@@ -5,7 +5,7 @@ Each module has its own page, created from the [module template](_module-templat
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.2.0`.
 - **Status:** The capabilities are the first-release scope approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope), from the journey in
   [P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release), with the
@@ -15,8 +15,12 @@ Each module has its own page, created from the [module template](_module-templat
   ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style)) and were
   approved at the I01 stage gate
   ([FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)).
-  Planned: no source exists yet. The [implementation
-  roadmap](../roadmap/implementation-roadmap.md) says which initiative builds each part.
+  Implemented in the foundations initiative (I02): every module has its folders, and the
+  architecture check enforces the graph below. The edge from Ratings to Restaurants was added in
+  I02 and is **Proposed (builder's call)**, pending the I02 stage gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  The [implementation roadmap](../roadmap/implementation-roadmap.md) says which initiative builds
+  each part.
 
 ## Modules
 
@@ -71,7 +75,8 @@ capability must do.
 ## Dependency graph
 
 Each module, what it uses, and why. Proposed on 2026-12-03 and **Approved (FND-44)** at the I01
-stage gate. The architecture check reads this block, as
+stage gate, except the Ratings ──> Restaurants edge, added in I02 and **Proposed (builder's
+call)** until the I02 stage gate. The architecture check reads this block, as
 DeliveriesSimulator's does
 ([O-1](../decisions/project-foundation.md#o-1--deliveriessimulator-stack-and-style)), so keep its
 format: a module's name on its own line, then one indented line per module it uses.
@@ -109,8 +114,9 @@ Every module
 
 Every module uses System. Besides it, System, Account, Restaurants and Maps use no other module.
 
-Three consequences of the graph, **Approved (FND-44)**; the third applies
-[FND-37](../decisions/project-foundation.md#fnd-37--public-restaurant-ratings) to it:
+Three consequences of the graph. The first two are **Approved (FND-44)**; the third applies
+[FND-37](../decisions/project-foundation.md#fnd-37--public-restaurant-ratings) and is
+**Proposed (builder's call)**, pending the I02 stage gate:
 
 - **A place is a System value.** Restaurants finds the restaurants that deliver to an address, but
   may use neither Addresses nor Maps. So the plain position, latitude and longitude, is a System
@@ -122,13 +128,16 @@ Three consequences of the graph, **Approved (FND-44)**; the third applies
   System's reset ([fake backend](../integrations/fake-backend.md#storage-and-reset)). The "fail
   the next call" control works the same way: every fake asks System's fake-backend registry before
   answering.
-- **A restaurant's rating tally is a System service in the fakes.** Ratings' food scores make up
-  the public rating that Restaurants shows, but neither module may use the other. The backend
-  returns the rating with the restaurant; in the fakes, the Ratings fake adds each food score to
-  the restaurant's tally in System's fake backend, and the Restaurants fake adds that tally to its
-  seeded ratings ([fake backend](../integrations/fake-backend.md#sample-data)).
+- **A restaurant's rating tally belongs to Restaurants, fed by Ratings.** Ratings' food scores
+  make up the public rating that Restaurants shows, so Ratings uses Restaurants (Ratings ──>
+  Restaurants), and Restaurants never reads ratings. The backend returns the rating with the
+  restaurant; in the fakes, the Ratings fake adds each food score to the restaurant's tally,
+  which the Restaurants fake owns in its `rating-tallies` store, and the Restaurants fake adds
+  that tally to its seeded ratings ([fake backend](../integrations/fake-backend.md#sample-data),
+  [persistence](../data/persistence.md#data-ownership)). The I01 design had put the tally in
+  System, because neither module could use the other then; it is Superseded by this edge.
 
-The graph describes conceptual dependencies; exact calls are in the code once it exists.
+The graph describes conceptual dependencies; exact calls are in the code.
 Cross-cutting designs: [architecture layers](../architecture/layers.md), [UI](../ui/README.md),
 [data](../data/persistence.md), [integrations](../integrations/README.md). Any dependency not shown
 here does not exist; add it here, with the user's approval, before code relies on it. The

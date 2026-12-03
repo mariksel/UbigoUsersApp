@@ -6,7 +6,7 @@ is designed in [fake backend](fake-backend.md).
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.2.0`.
 - **Status:** Approved: every outside service is a port with a fake until its real provider is
   chosen in I05
   ([FND-21](../decisions/project-foundation.md#fnd-21--how-the-backend-is-mocked),
@@ -16,10 +16,11 @@ is designed in [fake backend](fake-backend.md).
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations));
   native work, Capacitor included, is in I05
   ([FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)).
-  The port and fake names are **Approved (FND-44)**. Planned: no source
-  exists; every port and fake is built in the foundations initiative (I02)
+  The port and fake names are **Approved (FND-44)**. Implemented: every port and fake below was
+  built in the foundations initiative (I02)
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)), and each
+  module page gives its port's methods.
 
 ## Integration map
 
@@ -45,9 +46,17 @@ SDK is added before I05
 | Device location | `DeviceLocation` | [Addresses](../modules/addresses.md) | `FakeDeviceLocation`: picked on the synthetic map | I05 ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now), [FND-35](../decisions/project-foundation.md#fnd-35--real-providers-are-chosen-in-i05)) |
 | Maps | `MapProvider`, and `MapView` in UI | [Maps](../modules/maps.md) | `SyntheticMapProvider`, `SyntheticMapView` | I05 ([FND-25](../decisions/project-foundation.md#fnd-25--maps), [FND-35](../decisions/project-foundation.md#fnd-35--real-providers-are-chosen-in-i05)) |
 
-Device-only ports, such as `SessionStore`, `CartStore` and `CurrentAddressStore`, and System's
-`Clock`, `Scheduler` and `RandomSource`, are not outside services; they are listed on their
-modules' pages and in [persistence](../data/persistence.md).
+Device-only ports, such as `SessionStore`, `CartStore`, `CurrentAddressStore`,
+`NotificationSettingsStore` and `NotificationListStore`, and System's `Clock`, `Scheduler`,
+`RandomSource` and `FakeBackendData`, are not outside services; they are listed on their
+modules' pages and in [persistence](../data/persistence.md). Neither is the Demo module's
+`DemoControls`, which exists only with the fakes.
+
+Every port and fake is bound in `src/composition/`: `fake-backend.providers.ts` gathers one
+providers file per module from `src/composition/fakes/`. Two abstract classes that only the fakes
+use live in Infrastructure rather than Application.Core, since no real adapter will implement
+them: the Orders fake's `RidePlanner`, which Tracking's `MapRidePlanner` serves, and the demo
+hooks of [Demo](../modules/demo.md).
 
 ## The backend
 
@@ -79,17 +88,24 @@ screens for them are built now:
 
 - **No connection or no answer:** `network.unavailable`. The fakes give it only when
   [Demo](../modules/demo.md) asks them to fail the next call.
-- **Not signed in, or the session ended:** `auth.signedOut`; the app sends the customer to sign in.
-- **Refused by a rule:** a code per rule, such as `auth.codeInvalid`, `order.cannotCancel` or
+- **Not signed in, or the session ended:** `session.ended`; the app sends the customer to sign
+  in.
+- **Refused by a rule:** a code per rule, such as `signIn.wrongCode`, `order.cannotCancel` or
   `restaurant.closed`.
+
+**Approved
+([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)):**
+the code's names replace the `auth.signedOut` and `auth.codeInvalid` that I01 gave as examples.
+Each module page lists the codes its port returns, as **Proposed (builder's call)**.
 - **A device permission refused** (location, notifications): a typed result each port names; the
   fakes always grant.
 
 ## Implementation status
 
-- **Planned in I02:** every port above and its fake
+- **Implemented in I02:** every port above and its fake
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives),
+  [I02-E04](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-fake-backend-backlog.md)).
 - **Planned in I04:** HTTP adapters for the backend ports, designed with the backend
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)).
   Each gets its own page here then.

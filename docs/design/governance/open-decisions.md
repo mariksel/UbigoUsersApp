@@ -6,10 +6,12 @@ architecture.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.2.0`.
 - **Status:** Known gaps based on the
   [project foundation decisions](../decisions/project-foundation.md) as of 2026-12-03, up to
-  FND-44. This is not a proposal list; each row links the record or page that will settle it.
+  FND-49. Each row links the record or page that will settle it. The builder's calls first
+  settled in the I02 code are listed [below](#builders-calls-pending-the-i02-stage-gate) until
+  the I02 stage gate, as [document governance](document-governance.md#decision-records) asks.
 - **After the I01 stage gate:** the user approved the key screen mockups
   ([FND-36](../decisions/project-foundation.md#fnd-36--key-screen-mockups-approved)), settled
   where they differed from the requirements (FND-37 to FND-41), approved the brand colours
@@ -43,7 +45,40 @@ architecture.
 
 | Topic | What is established | What remains open | Authority / link |
 |---|---|---|---|
-| Notifying a support cancellation | Support cancels an accepted order ([FND-16](../decisions/project-foundation.md#fnd-16--customer-cancellation)); the notifying events are accepted, declined, on the way, delivered and support replies (REQ-NOT-1, REQ-NOT-2) | Whether an order cancelled by support also notifies the customer, which REQ-NOT-1 leaves out | [Requirements](../requirements.md#notifications), [Notifications](../modules/notifications.md) |
+| Notifying a support cancellation | Support cancels an accepted order ([FND-16](../decisions/project-foundation.md#fnd-16--customer-cancellation)); the notifying events are accepted, declined, on the way, delivered and support replies (REQ-NOT-1, REQ-NOT-2) | Whether an order cancelled by support also notifies the customer, which REQ-NOT-1 leaves out. The I02 fake does not notify it | [Requirements](../requirements.md#notifications), [Notifications](../modules/notifications.md) |
+
+## Builder's calls pending the I02 stage gate
+
+Each is marked **Proposed (builder's call)** on its page. None is approved until the user says so
+at the I02 stage gate.
+
+| Topic | The builder's call | Page |
+|---|---|---|
+| Ratings ──> Restaurants | Ratings uses Restaurants; Restaurants owns each restaurant's rating tally, in its `rating-tallies` store, and the Ratings fake feeds it. This replaces the I01 design's tally in System | [Module map](../modules/README.md#dependency-graph), [Ratings](../modules/ratings.md), [Restaurants](../modules/restaurants.md), [persistence](../data/persistence.md#data-ownership) |
+| Failure codes | Which dotted codes each port returns, listed on each module page; their names follow FND-49 | Every [module page](../modules/README.md#modules) |
+| Phone number input | `+355`, `00355`, `355`, a trunk `0` or nothing before the `6`; spaces, dashes, dots and brackets ignored; then 6 and 8 digits | [System](../modules/system.md#key-business-rules) |
+| City names | Matched ignoring case and spaces around them, not accents | [System](../modules/system.md#key-business-rules) |
+| Seams only the fakes use | Abstract classes in the fake's Infrastructure folder, not ports: `RidePlanner` and the demo hooks | [Layers](../architecture/layers.md#how-the-fakes-behave-like-a-server) |
+| Font files | Served from `public/fonts/poppins/` rather than `src/ui/assets/fonts/` | [Architecture overview](../architecture/overview.md#source-map) |
+| Storage engine | One engine for both databases, whose device part stays in I04; a `meta` store in each database with each store's seed version | [Persistence](../data/persistence.md#current-design) |
+| Account details | The SMS inbox keeps the last message in memory only; fakes erase a deleted customer's data through deletion hooks, asked in the order Orders, Addresses, Ratings, Support, with Ratings joined through a composition adapter | [Account](../modules/account.md#key-business-rules), [Ratings](../modules/ratings.md#key-business-rules) |
+| Starting the fakes | One app initializer: the clock's stored anchor, then the Demo badge, then the notification centre | [Layers](../architecture/layers.md#composition-root) |
+| Address details | Field lengths; Skanderbeg Square as central Tirana; joining addresses at sign-in in one call | [Addresses](../modules/addresses.md#key-business-rules) |
+| Search and discovery | Only restaurants that deliver to the place; case-, accent- and space-insensitive; open restaurants first | [Restaurants](../modules/restaurants.md#key-business-rules) |
+| Delivery time before ordering | Preparation plus a straight-line ride at 25 km/h, since Restaurants may not use Maps; tracking's arrival may differ slightly | [Restaurants](../modules/restaurants.md#key-business-rules), [fake backend](../integrations/fake-backend.md#sample-data) |
+| Sample menus | Menus other than Pizzeria Vesa's made up; a fourth Kodra add-on; a sold-out Byrektore item; Mira's two-flavour ice cream; every restaurant within about 1.3 km of the demo address | [Fake backend](../integrations/fake-backend.md#sample-data) |
+| Orders | The quote's delivery time range; reorder as a pure step; the order's own address copy; `isCatchUp` changes | [Orders](../modules/orders.md#key-business-rules) |
+| Arrival and positions | The arrival is the planned delivered time, changed only by Demo; positions at most every 2 seconds of real time | [Tracking](../modules/tracking.md#key-business-rules) |
+| Demo controls | "Decline the next order" kept in memory only; the order controls act on the customer's orders in progress; the component gallery at `/demo/components`; a reset goes to Home and reloads the app | [Demo](../modules/demo.md#key-business-rules) |
+| Chat auto-replies | Greeting only for the first message; general chats get the thanks for *cancel* and *where*; a reply's words fixed when sent; no message length limit | [Fake backend](../integrations/fake-backend.md#chat-auto-replies), [Support](../modules/support.md#key-business-rules) |
+| Notification details | None for a placed or cancelled order; support notifications only for the signed-in customer's chats; the 6-second banner on the simulated clock | [Notifications](../modules/notifications.md#key-business-rules) |
+| Synthetic map layout | Street spacing, Tirana's river, diagonal and park, one town plan for the other cities, 25 km/h | [Maps](../modules/maps.md#key-business-rules) |
+| Street names in the other 15 cities | Left to the I02 stage gate by FND-48; made-up names for now | [Maps](../modules/maps.md#key-business-rules) |
+| Component gallery map | The gallery shows no map, since Demo may not use Maps. The other choices: add a Demo ──> Maps edge, or move the gallery to the shell | [Design system](../ui/design-system.md#core-components), [Demo](../modules/demo.md#key-business-rules) |
+| Banner order and duration | The reset notice first, then the Demo SMS code, then notifications; the reset notice and the SMS banner stay until tapped or dismissed, not 6 seconds | [UI](../ui/README.md#notification-banners) |
+| "Cancelled by you" | The words for an order the customer cancelled, beside the approved "Cancelled by support" | [UI](../ui/README.md#accessibility-and-text) |
+| Checkbox corner | `--radius-xs`, 4 px, where the mockups draw 6 px | [Design system](../ui/design-system.md#radii) |
+| SMS-code input | One one-time-code field drawn as six boxes | [Design system](../ui/design-system.md#core-components) |
 
 ## Rule for resolving an unknown
 

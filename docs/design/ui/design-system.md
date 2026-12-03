@@ -6,13 +6,16 @@ screens exist and how users move between them is owned by the [UI page](README.m
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.2.0`.
 - **Status:** The design initiative must produce a design system and key screen mockups
   ([FND-23]). The font is Approved in [FND-13]. The brand colours, from the brand assets
   ([O-4]), are Approved in [FND-42]. Light theme only, with every colour a token ([FND-29]).
   Everything else on this page was the builder's call and is **Approved (FND-44)** with the
-  mockups ([FND-36], [FND-44]); the person who delivers is the "driver" ([FND-41]). Nothing is
-  Implemented; the tokens become code in I02-E04.
+  mockups ([FND-36], [FND-44]); the person who delivers is the "driver" ([FND-41]). The tokens,
+  Poppins and the core components are Implemented in I02-E03, in `src/ui/styles.css` and
+  `src/ui/system/components/`. Details first settled in the I02 code are marked **Proposed
+  (builder's call)**, pending the I02 stage gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 - **Mockups:** [mockups/README.md](mockups/README.md), with a
   [component gallery](mockups/components.html) that renders every token and component below.
 
@@ -169,6 +172,10 @@ A 4 px base: `--space-0` 0, `--space-1` 4, `--space-2` 8, `--space-3` 12, `--spa
 `--radius-lg` 16 (cards, images), `--radius-xl` 24 (sheets, dialogs), `--radius-pill` 999 px
 (search, chips, steppers). **Approved (FND-44).**
 
+**Proposed (builder's call):** the mockups draw the option selector's checkbox with a 6 px
+corner, which has no token; the code uses `--radius-xs`, 4 px, rather than add a token for one
+control.
+
 ## Elevation
 
 | Token | Use |
@@ -229,8 +236,19 @@ distinguish tablet from phone. Portrait tablets use the same layout with a narro
 ## Core components
 
 Every component below is **Approved (FND-44)** and is shown in the
-[component gallery](mockups/components.html). The Angular components are built in I02-E04 with
-Angular CDK, as in DeliveriesSimulator.
+[component gallery](mockups/components.html). The Angular components are built in I02-E03 with
+Angular CDK, as in DeliveriesSimulator, in `src/ui/system/components/`, and shown on sample data
+at `/demo/components` ([UI](README.md#routes)). They are Implemented. The map is not one of
+them: it is Maps' `<app-map-view>`, in `src/ui/maps/` ([Maps](../modules/maps.md)).
+
+**Proposed (builder's call):** the component gallery shows no map, since the gallery is Demo's
+and Demo may not use Maps ([module map](../modules/README.md#dependency-graph)). The other
+choices, open at the I02 stage gate, are a Demo ──> Maps edge, or moving the gallery to the
+shell.
+
+**Proposed (builder's call):** the SMS-code input is one field, with the browser's one-time-code
+autofill, drawn as six boxes, one digit each, so a pasted or autofilled code fills every box at
+once.
 
 | Component | What it is | Notes |
 | --- | --- | --- |
@@ -252,7 +270,7 @@ Angular CDK, as in DeliveriesSimulator.
 | Notification banner | Card at the top with the app icon, source, time, title and text | Stands in for push notifications ([FND-27]); top right on tablet |
 | Bottom navigation | Home, Search, Orders, Profile; active item in a green pill | Phone, top-level tabs only |
 | Side navigation | Logo, the same four items, support chat at the bottom | Tablet and web |
-| Synthetic map | Drawn street grid with blocks, parks, a river, a main road and a roundabout | Restaurant: white with green ring; customer: green pin; driver: orange with halo; remaining route solid green, travelled route dotted ([FND-25]) |
+| Synthetic map | Drawn street grid with blocks, parks, a river, a main road and a roundabout | Restaurant: white with green ring; customer: green pin; driver: orange with halo; remaining route solid green, travelled route dotted ([FND-25]). Built as Maps' `<app-map-view>` in `src/ui/maps/`, not among the core components |
 
 ## Accessibility
 

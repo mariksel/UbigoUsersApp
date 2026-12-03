@@ -5,12 +5,13 @@ belong in the linked requirements, architecture, module, and decision pages.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
+- **Design version:** `D0.1.1`.
 - **Status:** Drafted on 2026-12-03 from the
   [project foundation decisions](../decisions/project-foundation.md) in I01-E02 (design docs).
   Approved at the I01 stage gate on 2026-12-03
   ([FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)).
-  Not implemented: no source exists.
+  The foundations initiative (I02) Implemented the fakes and the shell; the customer's screens
+  are Planned for I03.
 
 ## Purpose and boundary
 

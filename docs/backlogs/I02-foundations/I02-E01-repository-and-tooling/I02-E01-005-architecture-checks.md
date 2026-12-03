@@ -21,7 +21,10 @@ application-core) with no Angular or DOM types (O-1).
 
 - An import that breaks the layer rules fails the check.
 - A module import that the module map's graph does not allow fails the check.
-- The core type check fails when the core imports Angular or uses DOM types.
+- The core type check fails when the core uses DOM types.
+- An Angular import in the core fails the architecture checks: dependency-cruiser's
+  `core-is-framework-free` rule in `npm run check:architecture`, and
+  `scripts/core-purity.spec.mjs` in the tests.
 
 ## Dependencies
 
@@ -45,3 +48,8 @@ application-core) with no Angular or DOM types (O-1).
   Angular import in the core passes the core type check (`tsc -p tsconfig.core.json`); only
   dependency-cruiser's `core-is-framework-free` rule, in the same script, catches it. Either the
   core type check is made to fail on it, or the user accepts that rule as meeting the criterion.
+- 2026-12-03 — Criterion reworded at the coordinator's request: an Angular import in the core is
+  caught by dependency-cruiser's `core-is-framework-free` rule and by
+  `scripts/core-purity.spec.mjs`, not by the core type check, which still catches DOM types. The
+  user confirms the rewording at the I02 stage gate. Still In Progress until then and until the
+  full `npm run check` passes.

@@ -19,8 +19,9 @@ the composition root outside them that binds each port to its adapter, as the la
 
 ## Acceptance criteria
 
-- A layer holds a folder for each module on the module map that has code in that layer, and no
-  other folder at its root.
+- A layer holds a folder for each module on the module map that has code in that layer. As the
+  layers page says, the Domain and Infrastructure roots hold module folders only, besides a
+  `.gitkeep`; the UI root also holds the shell, `styles.css` and `test-setup.ts`.
 - The composition root is the only place that binds a port to an adapter.
 - The architecture checks pass.
 
@@ -40,3 +41,7 @@ the composition root outside them that binds each port to its adapter, as the la
 
 - 2026-12-03 — Created as Proposed.
 - 2026-12-03 — In Progress. Work started today, before I02-E01-005 was Done.
+- 2026-12-03 — The first criterion is aligned with the layers page, where only the Domain and
+  Infrastructure roots must hold module folders only; it had said no layer root holds any other
+  folder, which the UI root's `shell/` breaks. `scripts/layer-folders.spec.mjs` checks each root.
+  Still In Progress until the full `npm run check` passes.

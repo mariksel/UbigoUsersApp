@@ -4,13 +4,18 @@ Owns the only way a customer gets help: the in-app chat with Ubigo support.
 
 ## Version and status
 
-- **Design version:** `D0.1.0`.
-- **Status:** Planned: no source exists. The chat is approved in
+- **Design version:** `D0.2.0`.
+- **Status:** The port and its fake with auto-replies are Implemented in I02
+  ([I02-E04-011](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-011-support-chat-fake-with-auto-replies.md));
+  the use cases and the chat screen are Planned for I03. The chat is approved in
   [FND-17](../decisions/project-foundation.md#fnd-17--contact-and-support), as amended; the
   module's boundary is approved in the [module map](README.md). The port and its fake, with
   auto-replies, are built in the foundations initiative (I02), the screens in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
+  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
+  gate
+  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
 
 ## Current and approved responsibilities
 
@@ -39,6 +44,17 @@ Serves [support chat](../requirements.md#support-chat).
     retry cannot send it twice.
   - The fake support agent replies automatically ([fake
     backend](../integrations/fake-backend.md#chat-auto-replies)).
+- **Proposed (builder's call):**
+  - A customer has one conversation per order and one general conversation; opening one that
+    does not exist yet starts it empty.
+  - A message has no length limit; a blank one is refused.
+  - The failure codes are `support.conversationNotFound` and `support.emptyMessage`; Orders'
+    `order.notFound` and Account's `session.ended` pass through unchanged. They keep the names the
+    code uses
+    ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
+  - The fake agent's auto-replies follow the rules on the
+    [fake backend](../integrations/fake-backend.md#chat-auto-replies) page, including those first
+    settled in I02.
 
 ## Dependencies
 
@@ -55,14 +71,25 @@ From the [dependency graph](README.md#dependency-graph):
 |---|---|---|---|
 | `SupportChatApi` | The backend's chat: conversations, sending, and new messages as they arrive | `FakeSupportChatApi`: stores chats in IndexedDB ([FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device)) and replies as a support agent after a delay on the clock | The messages through the Ubigo backend's API in I04 ([FND-17](../decisions/project-foundation.md#fnd-17--contact-and-support), [FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)); live delivery decided in I05 ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now), [FND-35](../decisions/project-foundation.md#fnd-35--real-providers-are-chosen-in-i05)) |
 
-The port name and fake are **Approved (FND-44)**.
+The port name and fake are **Approved (FND-44)**. The port's methods, as built in I02
+(Implemented):
+
+```ts
+abstract class SupportChatApi {
+    openConversation(orderId: OrderId | null): Promise<Result<Conversation, OpenConversationFailure>>;
+    sendMessage(request: ISendMessageRequest): Promise<Result<IChatMessage, SendMessageFailure>>;
+    watchMessages(listener: (arrival: IMessageArrival) => void): ISubscription;
+}
+// ISendMessageRequest: conversationId, idempotencyKey, text.
+// IMessageArrival: conversationId, orderId (or null), message, isCatchUp.
+```
 
 ## Code map
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/domain/support/` | Conversations and messages | Planned |
-| `src/application-core/support/` | The `SupportChatApi` port | Planned |
-| `src/application/support/` | Use cases: open a conversation, send, retry, watch | Planned |
-| `src/infrastructure/support/` | `FakeSupportChatApi`, the auto-reply rules, and the persisted chat | Planned |
-| `src/ui/support/` | The chat screen and the help entry points | Planned |
+| `src/domain/support/` | Conversations, messages, their authors and delivery states, and the failure codes | Implemented |
+| `src/application-core/support/` | The `SupportChatApi` port, its request and `IMessageArrival` | Implemented |
+| `src/application/support/` | Use cases: open a conversation, send, retry, watch | Planned for I03 |
+| `src/infrastructure/support/` | `FakeSupportChatApi`, the chat and auto-reply rules, the `chats` store and the persisted chat | Implemented |
+| `src/ui/support/` | The chat screen and the help entry points; a placeholder until I03. The chat bubble is a design-system component | Planned for I03 |

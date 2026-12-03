@@ -4,9 +4,9 @@
 | --- | --- |
 | ID | `I02-E04-006` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | Proposed |
+| Status | In Progress |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Planned; Implemented |
 | Created | 2026-12-03 |
 | Last updated | 2026-12-03 |
 | Completed | Not completed |
@@ -39,3 +39,6 @@ location port whose fake returns a position picked on the synthetic map (FND-25,
 ## Status history
 
 - 2026-12-03 — Created as Proposed.
+- 2026-12-03 — In Progress. The code is built: `FakeAddressesApi`, `IndexedDbCurrentAddressStore`
+  and `FakeDeviceLocation` in `src/infrastructure/addresses/`. Not Done: the coordinator marks it
+  Done once the full `npm run check` passes for the I02 stage gate.
