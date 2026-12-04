@@ -1147,6 +1147,14 @@ Undecided, Superseded.
   I02-E07-001, 002, 003, 004, 008 and 009. I02 is closed again and I03 may start once the user
   says so.
 
+### FND-103 — No CLAUDE.md in the public repository
+
+- **Approved:** 2026-12-04, by the user.
+- **Decision:** The public repository holds no `CLAUDE.md`. The devbox rules exclude agent
+  instruction files, and this one is no exception, so the part of FND-94 that kept it is
+  superseded. The public-safety check fails when git tracks `CLAUDE.md`, as it does for
+  `AGENTS.md`.
+
 ## Proposals
 
 All proposals below are settled; each says which record approved it.

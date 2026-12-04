@@ -1,8 +1,7 @@
 # Backlog System
 
 Owns how the Markdown backlog is organized, read, and maintained. AI agents must
-consult it before changing backlog structure or records. The project's agent
-instructions ([CLAUDE.md](../../../CLAUDE.md)) link here.
+consult it before changing backlog structure or records.
 
 ## Status
 

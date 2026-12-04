@@ -113,8 +113,8 @@ accepted.
 
 `npm run check:public-safety`, also part of `npm run check`, fails on a `.env` file anywhere in
 the working folder outside `node_modules`, even one git ignores, and git ignores `.env*`. It also
-fails when git tracks `AGENTS.md`, `GEMINI.md`, `.cursorrules`, any `SKILL.md`, or a file in
-`.claude/`, `.cursor/` or `.github/workflows/`; `CLAUDE.md` stays.
+fails when git tracks `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, any `SKILL.md`, or a
+file in `.claude/`, `.cursor/` or `.github/workflows/`.
 
 ## Checking the pinned versions
 

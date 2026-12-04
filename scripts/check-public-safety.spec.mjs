@@ -67,6 +67,8 @@ it.each([
     'SKILL.md',
     'tools/review/SKILL.md',
     'skills/review/skill.md',
+    'CLAUDE.md',
+    'docs/CLAUDE.md',
     '.claude/settings.json',
     '.claude/skills/review/notes.md',
     'src/.claude/commands.md',
@@ -79,7 +81,6 @@ it.each([
 });
 
 it.each([
-    'CLAUDE.md',
     'README.md',
     'docs/design/README.md',
     'src/ui/agents.ts',

@@ -3,10 +3,9 @@
 // - text that looks private, in a file git would publish: an email address, a local path, a file
 //   URL, or a secret. It finds patterns only, so it is not enough on its own;
 // - a `.env` file anywhere in the working folder, ignored by git or not, outside node_modules;
-// - an agent, skill or workflow file that git tracks: AGENTS.md, GEMINI.md, .cursorrules, any
-//   SKILL.md, or a file in .claude/, .cursor/ or .github/workflows/. CLAUDE.md stays (answering
-//   U124 and U231). Files git does not track, such as a local tool folder it ignores, do not
-//   count.
+// - an agent, skill or workflow file that git tracks: AGENTS.md, CLAUDE.md, GEMINI.md,
+//   .cursorrules, any SKILL.md, or a file in .claude/, .cursor/ or .github/workflows/ (FND-103).
+//   Files git does not track, such as a local tool folder it ignores, do not count.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,7 +28,7 @@ const ENV_FILE = /^\.env(?:\..*)?$/i;
 /** Folders the `.env` search does not enter: installed packages, and git's own store. */
 const SKIPPED_FOLDERS = new Set(['node_modules', '.git']);
 /** Agent instruction and skill files, by name, in any folder. */
-const AGENT_FILE = /(?:^|\/)(?:AGENTS\.md|GEMINI\.md|\.cursorrules|SKILL\.md)$/i;
+const AGENT_FILE = /(?:^|\/)(?:AGENTS\.md|CLAUDE\.md|GEMINI\.md|\.cursorrules|SKILL\.md)$/i;
 /** Agent and workflow folders, at any depth. */
 const AGENT_FOLDER = /(?:^|\/)(?:\.claude|\.cursor|\.github\/workflows)\//i;
 

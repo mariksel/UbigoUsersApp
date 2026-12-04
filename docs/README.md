@@ -14,5 +14,3 @@ It works without tooling. The rules are written in the
 [document governance](design/governance/document-governance.md).
 How code is written is in [code style](design/governance/code-style.md), and
 what is still open is in [open decisions](design/governance/open-decisions.md).
-
-Agent instructions for this project are in [CLAUDE.md](../CLAUDE.md).

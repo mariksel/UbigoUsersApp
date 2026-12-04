@@ -117,9 +117,10 @@ home-folder paths, and no file URLs. Sibling repositories are named, not linked 
 DeliveriesSimulator for the reference project and Ubigo.BackendV0 for the backend.
 The public-safety check planned in I02-E01
 ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives))
-scans for them. It also fails on a `.env` file and on a tracked agent, skill or workflow file; only
-`CLAUDE.md` stays
+scans for them. It also fails on a `.env` file and on a tracked agent, skill or workflow file,
+`CLAUDE.md` included
 ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U231;
+[FND-103](../decisions/project-foundation.md#fnd-103--no-claudemd-in-the-public-repository);
 [code style](code-style.md#what-npm-run-check-runs)).
 
 ## Markdown line length
