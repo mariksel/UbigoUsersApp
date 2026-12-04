@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { AuthFailure } from '../../application-core/account/auth-failure';
 import { SignInCode } from '../../domain/account/sign-in-code';
 import { PhoneNumber } from '../../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../../domain/system/albania/dummy-phone-numbers';
 import { deepFrozen } from '../../domain/system/classes/deep-freeze.testing';
 import { Duration } from '../../domain/system/time/duration';
 import { Instant } from '../../domain/system/time/instant';
 import type { IPendingCode } from './code-rules';
 import { canSendCode, checkCode, codeRequestOf, sentCode } from './code-rules';
 
-const PHONE = PhoneNumber.create({ international: '+355690000001' });
+const PHONE = PhoneNumber.create({ international: dummyInternational(DummyMobile.DemoCustomer) });
 const CODE = SignInCode.create({ digits: '482913' });
 const WRONG = SignInCode.create({ digits: '111111' });
 const SENT_AT = Instant.ofEpochMilliseconds(1_000_000);

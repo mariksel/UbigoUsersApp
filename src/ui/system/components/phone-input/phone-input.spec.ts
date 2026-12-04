@@ -2,7 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
+import { DummyMobile, dummyNational } from '../../../../domain/system/albania/dummy-phone-numbers';
 import { PhoneInput } from './phone-input';
+
+/** A dummy number's parts (FND-104). */
+const { operator: OPERATOR, block: BLOCK, line: LINE } = DummyMobile.Other;
 
 async function render(inputs: Record<string, unknown>): Promise<ComponentFixture<PhoneInput>> {
     const fixture = TestBed.createComponent(PhoneInput);
@@ -35,9 +39,9 @@ describe('the phone input', () => {
     });
 
     it('shows the digits in groups', async () => {
-        const fixture = await render({ digits: '691234567' });
+        const fixture = await render({ digits: dummyNational(DummyMobile.Other) });
 
-        expect(inputOf(fixture).value).toBe('69 123 4567');
+        expect(inputOf(fixture).value).toBe(`${OPERATOR} ${BLOCK} ${LINE}`);
     });
 
     it('reports national digits only', async () => {

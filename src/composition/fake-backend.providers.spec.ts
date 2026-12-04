@@ -35,6 +35,7 @@ import { DemoService } from '../application/demo/demo-service';
 import { NotificationCentre } from '../application/notifications/notification-centre';
 import { SignInCode } from '../domain/account/sign-in-code';
 import { PhoneNumber } from '../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../domain/system/albania/dummy-phone-numbers';
 import { FakeAuthApi } from '../infrastructure/account/fake-auth-api';
 import { DEMO_CUSTOMER_ID } from '../infrastructure/account/persisted-account';
 import { FakeSignedInCustomer } from '../infrastructure/account/signed-in-customer';
@@ -54,7 +55,9 @@ import { ShellSlots } from '../ui/shell/shell-slots';
 import { ACCOUNT_DELETION_HOOKS } from './fakes/account.providers';
 import { FAKE_BACKEND_PROVIDERS } from './fake-backend.providers';
 
-const DEMO_PHONE = PhoneNumber.create({ international: '+355690000001' });
+const DEMO_PHONE = PhoneNumber.create({
+    international: dummyInternational(DummyMobile.DemoCustomer),
+});
 
 let opened: IndexedDbFakeBackendData | undefined;
 

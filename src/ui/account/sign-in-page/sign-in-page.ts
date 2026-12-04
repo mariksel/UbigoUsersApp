@@ -22,7 +22,7 @@ import type { ISignInView } from '../sign-in-view';
 
 /**
  * Sign-in by phone number and SMS code (FND-9), as the approved mockups show it: the phone step,
- * then the code step. The address chooses the step, `/sign-in?step=code&phone=691234567`, until
+ * then the code step. The address chooses the step, `/sign-in?step=code&phone=6xxxxxxxx`, until
  * I03 makes "Send code" and "Verify and continue" work; both are shown but inactive.
  */
 @Component({

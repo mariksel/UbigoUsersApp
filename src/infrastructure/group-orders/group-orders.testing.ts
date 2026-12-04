@@ -18,6 +18,7 @@ import { PublicRating } from '../../domain/restaurants/public-rating';
 import { RatingTally } from '../../domain/restaurants/rating-tally';
 import { Restaurant } from '../../domain/restaurants/restaurant';
 import { PhoneNumber } from '../../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../../domain/system/albania/dummy-phone-numbers';
 import type { RestaurantId } from '../../domain/system/ids/restaurant-id';
 import type { NetworkFailure } from '../../domain/system/results/network-failure';
 import type { Result } from '../../domain/system/results/result';
@@ -134,7 +135,7 @@ export async function withAccount(
     const account: IPersistedAccount = {
         schemaVersion: 1,
         customerId,
-        phoneNumber: '+355690000001',
+        phoneNumber: dummyInternational(DummyMobile.DemoCustomer),
         firstName,
         lastName,
         createdAt: '2026-11-01T09:00:00.000Z',
@@ -152,7 +153,9 @@ export async function signInAs(
 ): Promise<void> {
     await withAccount(fake, customerId, firstName, lastName);
     const sessionId = toSessionId(`session-of-${customerId}`);
-    const phoneNumber = PhoneNumber.create({ international: '+355690000001' });
+    const phoneNumber = PhoneNumber.create({
+        international: dummyInternational(DummyMobile.DemoCustomer),
+    });
     const startedAt = fake.clock.now();
     const session = Session.create({ sessionId, customerId, phoneNumber, startedAt });
     await fake.sessions.saveSession(session);

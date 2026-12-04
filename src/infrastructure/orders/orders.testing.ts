@@ -14,6 +14,7 @@ import { toMenuItemId } from '../../domain/restaurants/menu-item-id';
 import { toOptionId } from '../../domain/restaurants/option-id';
 import { City } from '../../domain/system/albania/city';
 import { PhoneNumber } from '../../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../../domain/system/albania/dummy-phone-numbers';
 import type { OrderId } from '../../domain/system/ids/order-id';
 import type { RestaurantId } from '../../domain/system/ids/restaurant-id';
 import { toCount } from '../../domain/system/math/math';
@@ -116,13 +117,15 @@ export async function signIn(
     await accounts.put({
         schemaVersion: 1,
         customerId,
-        phoneNumber: '+355690000001',
+        phoneNumber: dummyInternational(DummyMobile.DemoCustomer),
         firstName: 'Demo',
         lastName: 'Customer',
         createdAt: '2026-11-01T09:00:00.000Z',
         sessionIds: [sessionId],
     });
-    const phoneNumber = PhoneNumber.create({ international: '+355690000001' });
+    const phoneNumber = PhoneNumber.create({
+        international: dummyInternational(DummyMobile.DemoCustomer),
+    });
     const session = Session.create({
         sessionId,
         customerId,

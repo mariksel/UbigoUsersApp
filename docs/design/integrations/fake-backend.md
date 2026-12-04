@@ -136,7 +136,7 @@ the seeded and new scores together, as the backend would work it out
 mockups, the average is shown to one decimal and the number rounded down to ten, with a plus:
 "4.7" and "320+ ratings".
 
-**Demo customer.** One account is seeded: phone `+355 69 000 0001`, first name "Demo", last name
+**Demo customer.** One account is seeded: a dummy phone number ending 0001, first name "Demo", last name
 "Customer" ([REQ-SIGN-7](../requirements.md#sign-in-and-account)), the mockups' address saved as
 "Home", Rruga Myslym Shyri 24, Tirana, apartment 5, 2nd floor, and one delivered order from Kodra
 Burger Co., so history, the receipt, reorder and rating can be shown at once. Any other valid
@@ -152,7 +152,7 @@ name, code and card is fictional or an obvious test value
 Dated records are seeded relative to the moment of seeding, so they look the same after any
 reset.
 
-- **People.** Two sample friends, Ana (+355 69 000 0002) and Besnik (+355 69 000 0003), with
+- **People.** Two sample friends, Ana and Besnik (dummy numbers ending 0002 and 0003), with
   no session, who write reviews, buy gift cards and join the group order.
 - **No membership.** The demo customer starts without one, so the mockups' prices stay as they
   are; Demo can start one (U212).
@@ -391,7 +391,7 @@ bound ([UI](../ui/README.md#demo-controls)).
 | Send the support reply now | Delivers the pending auto-reply | Approved (FND-44) |
 | Show the last SMS code | Shows it again | Approved (FND-44) |
 | End the session | Signs the customer out as an expired session would | Approved (FND-44) |
-| Sign in as the demo customer | Signs +355 69 000 0001 in with no SMS code | [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations) |
+| Sign in as the demo customer | Signs the demo customer in with no SMS code | [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations) |
 | Place a sample order | Places the mockups' Pizzeria Vesa order, which then progresses on the simulated clock; refused with `restaurant.closed` while the restaurant is closed | [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations), [FND-51](../decisions/project-foundation.md#fnd-51--the-demo-sample-order-keeps-the-opening-hours-rule) |
 | Fill the sample cart, empty the cart | Keeps the mockups' sample cart on the device, or empties the cart there | [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations) |
 | Fail the next call | The next backend call returns `network.unavailable`; set in System's fake-backend registry, which every fake asks before answering | Approved (FND-44) |
@@ -662,10 +662,11 @@ removed instead (U211).
   cards, the payments made with them and their refunds, in the `saved-cards`, `card-payments` and
   `card-refunds` stores; orders are paid by card or cash, with credits on either
   ([FND-79](../decisions/project-foundation.md#fnd-79--orders-can-be-paid-by-card-or-cash)).
-  It accepts only three test numbers, 4242 4242 4242 4242 (Visa), 5555 5555 5555 4444
-  (Mastercard) and 4000 0000 0000 0002 (a Visa it always refuses), and keeps only the brand, the
+  It accepts only three test numbers, each three groups of 0000 and then the last four: 4242
+  (Visa), 4444 (Mastercard) and 0002 (a Visa it always refuses). It keeps only the brand, the
   last four digits and the expiry
-  ([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)).
+  ([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment),
+  [FND-104](../decisions/project-foundation.md#fnd-104--dummy-phone-and-card-numbers-are-joined-from-parts)).
   The sample data gives the demo customer the test Visa ending 4242, expiring 12/2030. A card is
   charged in full, and a refused charge takes nothing; refunds go back to the payment's card, up
   to what is left of it; one idempotency key never saves, charges or refunds twice

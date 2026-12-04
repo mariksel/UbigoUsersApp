@@ -20,10 +20,10 @@ const SHOWN_PARTS = /^(\d{2})(\d{3})(\d{4})$/;
 
 /**
  * An Albanian mobile number, which receives the sign-in code by SMS, kept with its +355 prefix
- * in the backend's form, such as +355691234567 (docs/design/modules/system.md).
+ * in the backend's form, such as +3556xxxxxxxx (docs/design/modules/system.md).
  */
 export class PhoneNumber {
-    /** A phone number as it is kept, such as +355691234567. A malformed one is a bug. */
+    /** A phone number as it is kept, such as +3556xxxxxxxx. A malformed one is a bug. */
     static create({ international }: FieldsOf<PhoneNumber>): PhoneNumber {
         if (!KEPT.test(international)) {
             throw new RangeError(`Invalid phone number: "${international}".`);
@@ -48,18 +48,18 @@ export class PhoneNumber {
     declare private readonly brand: never;
 
     private constructor(
-        /** The number with its country code and no spaces, such as +355691234567. */
+        /** The number with its country code and no spaces, such as +3556xxxxxxxx. */
         readonly international: string,
     ) {
         Object.freeze(this);
     }
 
-    /** The 9 digits after +355, such as 691234567, as the customer types them. */
+    /** The 9 digits after +355, such as 6xxxxxxxx, as the customer types them. */
     national(): string {
         return this.international.slice(ALBANIA_PREFIX.length);
     }
 
-    /** The number as the app shows it, such as +355 69 123 4567. */
+    /** The number as the app shows it, such as +355 6x xxx xxxx. */
     format(): string {
         const national = this.national();
         const shown = national.replace(SHOWN_PARTS, '$1 $2 $3');

@@ -11,6 +11,7 @@ import { Notification } from '../../domain/notifications/notification';
 import { chatTarget, orderTarget } from '../../domain/notifications/notification-target';
 import { toConversationId } from '../../domain/support/conversation-id';
 import { PhoneNumber } from '../../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../../domain/system/albania/dummy-phone-numbers';
 import { toOrderId } from '../../domain/system/ids/order-id';
 import { Instant } from '../../domain/system/time/instant';
 import { BannerTone } from '../system/components/notification-banner/banner';
@@ -28,7 +29,9 @@ const ORDER = orderTarget(ORDER_ID);
 const CHAT = chatTarget(CONVERSATION_ID);
 
 const SMS: ISmsMessage = {
-    phoneNumber: PhoneNumber.create({ international: '+355690000001' }),
+    phoneNumber: PhoneNumber.create({
+        international: dummyInternational(DummyMobile.DemoCustomer),
+    }),
     code: SignInCode.create({ digits: '482913' }),
     receivedAt: Instant.ofEpochMilliseconds(0),
     isSimulated: true,

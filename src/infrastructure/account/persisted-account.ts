@@ -3,6 +3,7 @@ import { PersonName } from '../../domain/account/person-name';
 import type { CustomerId } from '../../domain/account/customer-id';
 import { toCustomerId } from '../../domain/account/customer-id';
 import { PhoneNumber } from '../../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../../domain/system/albania/dummy-phone-numbers';
 import { isWellFormedId } from '../../domain/system/ids/branded-id';
 import { StorageDatabase } from '../system/fake-backend/storage-database';
 import type { IPersistedRecord, IStoreDefinition } from '../system/fake-backend/store-definition';
@@ -32,12 +33,12 @@ export interface IPersistedAccount extends IPersistedRecord {
 /** The demo customer's ID, seeded with the sample data. */
 export const DEMO_CUSTOMER_ID: CustomerId = toCustomerId('demo-customer');
 
-/** The demo customer's phone number, in international form: +355 69 000 0001. */
-export const DEMO_PHONE_NUMBER = '+355690000001';
+/** The demo customer's dummy phone number, in international form, ending 0001. */
+export const DEMO_PHONE_NUMBER = dummyInternational(DummyMobile.DemoCustomer);
 
 /**
- * The demo customer (docs/design/integrations/fake-backend.md#sample-data): +355 69 000 0001,
- * Demo Customer, with no session.
+ * The demo customer (docs/design/integrations/fake-backend.md#sample-data): the dummy number
+ * ending 0001, Demo Customer, with no session.
  */
 const DEMO_ACCOUNT: IPersistedAccount = {
     schemaVersion: ACCOUNT_SCHEMA_VERSION,
@@ -74,9 +75,13 @@ const friendAccount = (
     sessionIds: [],
 });
 
+/** The sample friends' dummy phone numbers, in international form, ending 0002 and 0003. */
+const ANA_PHONE_NUMBER = dummyInternational(DummyMobile.Ana);
+const BESNIK_PHONE_NUMBER = dummyInternational(DummyMobile.Besnik);
+
 const SAMPLE_FRIENDS: readonly IPersistedAccount[] = [
-    friendAccount(SampleFriendId.Ana, 'Ana', '+355690000002'),
-    friendAccount(SampleFriendId.Besnik, 'Besnik', '+355690000003'),
+    friendAccount(SampleFriendId.Ana, 'Ana', ANA_PHONE_NUMBER),
+    friendAccount(SampleFriendId.Besnik, 'Besnik', BESNIK_PHONE_NUMBER),
 ];
 
 const isText = (value: unknown): value is string => typeof value === 'string';

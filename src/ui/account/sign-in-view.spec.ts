@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import { formatWait, SignInStep, signInStep, signInView } from './sign-in-view';
+import {
+    DummyMobile,
+    dummyNational,
+    dummyShown,
+} from '../../domain/system/albania/dummy-phone-numbers';
+
+/** A dummy number's 9 digits, and how the app shows it (FND-104). */
+const OTHER_NATIONAL = dummyNational(DummyMobile.Other);
+const OTHER_SHOWN = dummyShown(DummyMobile.Other);
 
 describe('the sign-in step', () => {
     it.each([
@@ -41,9 +50,9 @@ describe('the sign-in view', () => {
     });
 
     it('says which number the code went to', () => {
-        const view = signInView('code', '691234567');
+        const view = signInView('code', OTHER_NATIONAL);
 
-        expect(view.sentTo).toBe('Sent to +355 69 123 4567');
+        expect(view.sentTo).toBe(`Sent to ${OTHER_SHOWN}`);
     });
 
     it('says the code went to the phone when no number is known', () => {

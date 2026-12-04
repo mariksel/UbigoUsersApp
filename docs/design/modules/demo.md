@@ -64,7 +64,7 @@ Serves [demo and fake backend](../requirements.md#demo-and-fake-backend).
   a control here, as the module list says.
 - The preview controls
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
-  sign in as the demo customer, +355 69 000 0001, with no SMS code; place the mockups' sample
+  sign in as the demo customer (a dummy number ending 0001) with no SMS code; place the mockups' sample
   order; keep the mockups' sample cart on the device; empty the cart. The sample order is 2×
   Pepperoni pizza (Medium, Extra mozzarella) and a Caesar salad from Pizzeria Vesa, 3,400 ALL, to
   the demo Home address, paid in cash. It goes through the normal rules, so it is refused with

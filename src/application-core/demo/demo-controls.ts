@@ -55,7 +55,7 @@ export abstract class DemoControls {
     /** The last sign-in code sent by SMS since the app started, or undefined for none. */
     abstract lastSmsCode(): SignInCode | undefined;
 
-    /** Signs the demo customer, +355 69 000 0001, in with no SMS code. */
+    /** Signs the demo customer, whose dummy number ends 0001, in with no SMS code. */
     abstract signInAsDemoCustomer(): Promise<DemoOutcome>;
 
     /** Signs the customer out, as an expired session would. */

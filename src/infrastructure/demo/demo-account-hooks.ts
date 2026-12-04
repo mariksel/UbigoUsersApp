@@ -10,8 +10,8 @@ export abstract class DemoAccountHooks {
     abstract lastSmsCode(): SignInCode | undefined;
 
     /**
-     * Signs the demo customer, +355 69 000 0001, in with no SMS code, and keeps the session on the
-     * device, replacing any other.
+     * Signs the demo customer, whose dummy number ends 0001, in with no SMS code, and keeps the
+     * session on the device, replacing any other.
      */
     abstract signInAsDemoCustomer(): Promise<DemoOutcome>;
 

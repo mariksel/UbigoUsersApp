@@ -9,6 +9,10 @@ import { fail } from '../../../domain/system/results/result';
 import { signedInProfileApi, signedOutProfileApi, StubProfileApi } from '../account.testing';
 import { ProfilePage } from './profile-page';
 import { PROFILE_SECTIONS } from './profile-sections';
+import { DummyMobile, dummyShown } from '../../../domain/system/albania/dummy-phone-numbers';
+
+/** The demo customer's dummy phone number as the profile shows it (FND-104). */
+const DEMO_PHONE_SHOWN = dummyShown(DummyMobile.DemoCustomer);
 
 /** A section another module would add. */
 @Component({
@@ -45,7 +49,7 @@ describe('the profile page', () => {
 
         expect(element.querySelector('h1')?.textContent).toBe('Profile');
         expect(element.querySelector('.name')?.textContent).toBe('Arta Hoxha');
-        expect(element.querySelector('.phone')?.textContent).toBe('+355 69 000 0001');
+        expect(element.querySelector('.phone')?.textContent).toBe(DEMO_PHONE_SHOWN);
     });
 
     it.each(['Sign out', 'Delete account'])('shows "%s", inactive', async (name) => {

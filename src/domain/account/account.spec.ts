@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { PhoneNumber } from '../system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../system/albania/dummy-phone-numbers';
 import { Instant } from '../system/time/instant';
 import { toCustomerId } from './customer-id';
 import { PersonName } from './person-name';
@@ -11,7 +12,7 @@ import { toSessionId } from './session-id';
 import { SIGN_IN_CODE_LENGTH, SignInCode } from './sign-in-code';
 import { SignInCodeFailure } from './sign-in-code-failure';
 
-const PHONE = PhoneNumber.create({ international: '+355690000001' });
+const PHONE = PhoneNumber.create({ international: dummyInternational(DummyMobile.DemoCustomer) });
 const CUSTOMER = toCustomerId('demo-customer');
 
 describe('a sign-in code', () => {

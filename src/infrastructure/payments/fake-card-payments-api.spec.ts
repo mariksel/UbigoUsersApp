@@ -26,6 +26,7 @@ import type { ITestPayments, StorageFactory } from './payments.testing';
 import { paymentsMadeIn, signIn, signOut, testPayments, valueOf } from './payments.testing';
 import { DEMO_CARD_ID } from './sample-cards';
 import { SAVED_CARDS_STORE } from './saved-cards-store';
+import { testCardNumber } from './test-cards';
 
 const DEMO_CARD = toCardId(DEMO_CARD_ID);
 const OTHER_CUSTOMER = toCustomerId('other-customer');
@@ -34,7 +35,10 @@ const ONE_MINUTE = Duration.ofMinutes(1);
 const THIRTY_DAYS = Duration.ofMinutes(30 * 24 * 60);
 
 /** A request to save a card, the test Mastercard unless told otherwise. */
-const saveRequest = (cardNumber = '5555 5555 5555 4444', key = 'save-1'): ISaveCardRequest => ({
+const saveRequest = (
+    cardNumber = testCardNumber('4444', ' '),
+    key = 'save-1',
+): ISaveCardRequest => ({
     cardNumber,
     expiryMonth: toExpiryMonth(8),
     expiryYear: toExpiryYear(2029),
@@ -42,8 +46,11 @@ const saveRequest = (cardNumber = '5555 5555 5555 4444', key = 'save-1'): ISaveC
 });
 
 const SAVE_MASTERCARD = saveRequest();
-const SAVE_REFUSED_VISA = saveRequest('4000-0000-0000-0002', 'save-2');
-const SAVE_UNKNOWN_NUMBER = saveRequest('4111 1111 1111 1112', 'save-3');
+/** The refused test Visa typed with dashes, and a number that is no test card (FND-104). */
+const REFUSED_VISA_NUMBER = testCardNumber('0002', '-');
+const UNKNOWN_NUMBER = testCardNumber('1112', ' ');
+const SAVE_REFUSED_VISA = saveRequest(REFUSED_VISA_NUMBER, 'save-2');
+const SAVE_UNKNOWN_NUMBER = saveRequest(UNKNOWN_NUMBER, 'save-3');
 /** The test Mastercard expiring at the end of November 2026, before the manual clock's start. */
 const SAVE_EXPIRED_IN_NOVEMBER: ISaveCardRequest = {
     ...SAVE_MASTERCARD,
@@ -149,7 +156,8 @@ describe('the Payments fake: saved cards', () => {
 
         const records = await backend.store(SAVED_CARDS_STORE).getAll();
         const stored = JSON.stringify(records);
-        expect(stored).not.toContain('555555555555');
+        const firstTwelve = testCardNumber('4444').slice(0, -4);
+        expect(stored).not.toContain(firstTwelve);
     });
 
     it('lists the saved cards oldest first', async () => {

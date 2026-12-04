@@ -17,6 +17,7 @@ import { SignInCode } from '../../domain/account/sign-in-code';
 import { NotificationEvent } from '../../domain/notifications/notification-event';
 import { sampleNotification } from '../../domain/notifications/notification.testing';
 import { PhoneNumber } from '../../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../../domain/system/albania/dummy-phone-numbers';
 import { Instant } from '../../domain/system/time/instant';
 import { BannerFeed } from './banner-feed';
 import { ShellSlots } from './shell-slots';
@@ -27,7 +28,9 @@ class TestSmsInbox extends SmsInbox {
 
     deliver(digits: string, isSimulated = true): void {
         const message: ISmsMessage = {
-            phoneNumber: PhoneNumber.create({ international: '+355690000001' }),
+            phoneNumber: PhoneNumber.create({
+                international: dummyInternational(DummyMobile.DemoCustomer),
+            }),
             code: SignInCode.create({ digits }),
             receivedAt: Instant.ofEpochMilliseconds(0),
             isSimulated,

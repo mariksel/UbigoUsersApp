@@ -136,8 +136,8 @@ describe('a stored group order', () => {
 });
 
 describe('a group order stored before join tokens were codes', () => {
-    const oldToken = '5f1c2a9e-8b7d-4c3e-9a1f-2b3c4d5e6f70';
-    const versionOne = { ...RECORD, schemaVersion: 1, joinToken: oldToken };
+    const oldJoinId = '00000000-0000-4000-8000-000000000001';
+    const versionOne = { ...RECORD, schemaVersion: 1, joinToken: oldJoinId };
 
     it('reads with a code worked out from its old token, the same each time', () => {
         const upgraded = upgradedRecord(versionOne, GROUP_ORDERS_STORE);

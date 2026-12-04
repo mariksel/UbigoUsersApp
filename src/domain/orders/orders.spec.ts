@@ -77,9 +77,9 @@ describe("an order's number and key", () => {
     });
 
     it('takes a GUID as an idempotency key', () => {
-        const key = toIdempotencyKey('2f1c6c1e-6a0b-4c55-9a43-5d2b0f6f7e11');
+        const key = toIdempotencyKey('00000000-0000-4000-8000-000000000003');
 
-        expect(key).toBe('2f1c6c1e-6a0b-4c55-9a43-5d2b0f6f7e11');
+        expect(key).toBe('00000000-0000-4000-8000-000000000003');
     });
 });
 

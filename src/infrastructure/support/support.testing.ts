@@ -6,6 +6,7 @@ import type { CustomerId } from '../../domain/account/customer-id';
 import { Session } from '../../domain/account/session';
 import { toSessionId } from '../../domain/account/session-id';
 import { PhoneNumber } from '../../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../../domain/system/albania/dummy-phone-numbers';
 import { IndexedDbSessionStore } from '../account/indexed-db-session-store';
 import type { IPersistedAccount } from '../account/persisted-account';
 import { ACCOUNTS_STORE, DEMO_CUSTOMER_ID } from '../account/persisted-account';
@@ -74,14 +75,16 @@ export async function signIn(
     await accounts.update(customerId, (current): IPersistedAccount => ({
         schemaVersion: 1,
         customerId,
-        phoneNumber: '+355690000001',
+        phoneNumber: dummyInternational(DummyMobile.DemoCustomer),
         firstName: null,
         lastName: null,
         createdAt: '2026-11-01T09:00:00.000Z',
         ...current,
         sessionIds: [sessionId],
     }));
-    const phoneNumber = PhoneNumber.create({ international: '+355690000001' });
+    const phoneNumber = PhoneNumber.create({
+        international: dummyInternational(DummyMobile.DemoCustomer),
+    });
     const startedAt = clock.now();
     const session = Session.create({ sessionId, customerId, phoneNumber, startedAt });
     await sessions.saveSession(session);

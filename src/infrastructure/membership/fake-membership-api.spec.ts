@@ -27,6 +27,7 @@ import { DEMO_CARD_ID } from '../payments/sample-cards';
 import type { IndexedDbFakeBackendData } from '../system/fake-backend/indexed-db-fake-backend-data';
 import { fromIsoTime, toIsoTime } from '../system/time/iso-time';
 import { FakeMembershipApi } from './fake-membership-api';
+import { testCardNumber } from '../payments/test-cards';
 
 const DEMO_CARD = toCardId(DEMO_CARD_ID);
 const OTHER_CUSTOMER = toCustomerId('other-customer');
@@ -187,7 +188,7 @@ describe('the Membership fake: joining', () => {
     it('refuses to start the trial with an expired card, though it charges nothing (U227)', async () => {
         const test = await testMembership();
         const saved = await test.payments.saveCard({
-            cardNumber: '5555 5555 5555 4444',
+            cardNumber: testCardNumber('4444', ' '),
             expiryMonth: toExpiryMonth(12),
             expiryYear: toExpiryYear(2026),
             idempotencyKey: toIdempotencyKey('save-december'),
@@ -205,7 +206,7 @@ describe('the Membership fake: joining', () => {
     it('refuses to rejoin with an expired card as expired, charging nothing (U209)', async () => {
         const test = await joinedMembership();
         const saved = await test.payments.saveCard({
-            cardNumber: '5555 5555 5555 4444',
+            cardNumber: testCardNumber('4444', ' '),
             expiryMonth: toExpiryMonth(12),
             expiryYear: toExpiryYear(2026),
             idempotencyKey: toIdempotencyKey('save-december'),

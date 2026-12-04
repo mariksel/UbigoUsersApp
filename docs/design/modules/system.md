@@ -37,7 +37,7 @@ DeliveriesSimulator. It knows no other module.
 | `math` | Branded counts, fractions and other numbers, and the small helpers that make them | [O-1](../decisions/project-foundation.md#o-1--deliveriessimulator-stack-and-style) |
 | `classes` | `FieldsOf<T>`, the fields a Domain class's `create` takes, and a deep-freeze helper for tests | [O-1](../decisions/project-foundation.md#o-1--deliveriessimulator-stack-and-style) |
 | `text` | The text catalogue: every piece of UI text in one place, in English; in UI only | [FND-10](../decisions/project-foundation.md#fnd-10--languages) |
-| `albania` | Albanian phone numbers with +355, and the 16 cities the backend accepts | [FND-11](../decisions/project-foundation.md#fnd-11--launch-market) |
+| `albania` | Albanian phone numbers with +355, and the 16 cities the backend accepts; the dummy numbers of the sample data and the tests, joined from parts (`dummy-phone-numbers.ts`) | [FND-11](../decisions/project-foundation.md#fnd-11--launch-market), [FND-104](../decisions/project-foundation.md#fnd-104--dummy-phone-and-card-numbers-are-joined-from-parts) |
 | `places` | `GeoPoint`, a latitude and longitude, and the straight-line distance between two | **Approved (FND-44)** |
 | `fake-backend` | The fake backend's two IndexedDB databases, `ubigo-fake-backend` and `ubigo-device`, the registry each module's fake adds its stores and sample data to, reset, and the switch that makes the next backend call fail. The rating tally moved to [Restaurants](restaurants.md) in I02 ([module map](README.md#dependency-graph)) | [FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device); the shape is **Approved (FND-44)** |
 
@@ -55,7 +55,7 @@ DeliveriesSimulator. It knows no other module.
   national numbers are valid (for example mobile numbers only) are **Approved (FND-44):** mobile
   numbers, `+355 6x xxx xxxx`, since the number receives an SMS code
   ([FND-9](../decisions/project-foundation.md#fnd-9--sign-up-and-sign-in-method)). It is kept as
-  `+355691234567` and shown as `+355 69 123 4567`.
+  `+3556xxxxxxxx` and shown as `+355 6x xxx xxxx`.
 - **Approved (FND-53):** a typed number is accepted with the country code in any usual
   form (`+355`, `00355` or `355`), with the national trunk `0`, or with nothing before the `6`;
   spaces, dashes, dots and brackets between digits are ignored. After that it must be `6` and 8

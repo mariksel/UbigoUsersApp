@@ -127,8 +127,8 @@ describe('a saved address', () => {
     });
 
     it('is saved with an idempotency key', () => {
-        const key = toIdempotencyKey('8a6d0c3e-1f2b-4c5d-9e8f-0a1b2c3d4e5f');
+        const key = toIdempotencyKey('00000000-0000-4000-8000-000000000002');
 
-        expect(key).toBe('8a6d0c3e-1f2b-4c5d-9e8f-0a1b2c3d4e5f');
+        expect(key).toBe('00000000-0000-4000-8000-000000000002');
     });
 });

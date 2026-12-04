@@ -230,7 +230,7 @@ distinguish tablet from phone. Portrait tablets use the same layout with a narro
   uses ([FND-11]), no decimals. Rejected: `1 200 L`, which is local but easy to misread in
   English text.
 - **Approved (FND-44):** times use the 24-hour clock (`19:52`);
-  ranges use an en dash (`25–35 min`); phone numbers show as `+355 69 123 4567`.
+  ranges use an en dash (`25–35 min`); phone numbers show as `+355 6x xxx xxxx`.
 
 ## Icons and imagery
 

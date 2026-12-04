@@ -1,12 +1,16 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
+import { DummyMobile, dummyShown } from '../src/domain/system/albania/dummy-phone-numbers';
+
 // The key screens on the fake backend's live data (FND-50), at every size the tests run at. The
 // browser's clock starts at 12:00 in Tirana, when every sample restaurant is open, so the tests
 // pass at any time of day (FND-51).
 
 /** 12:00 in Tirana, which is an hour ahead of UTC in December. */
 const NOON_IN_TIRANA = new Date('2026-12-03T11:00:00Z');
+/** The demo customer's dummy phone number as the profile shows it (FND-104). */
+const DEMO_PHONE_SHOWN = dummyShown(DummyMobile.DemoCustomer);
 /** Where the tablet layout starts. */
 const TABLET_MIN_WIDTH = 600;
 
@@ -147,7 +151,7 @@ test('the signed-in customer sees their profile', async ({ page }) => {
     await page.goto('/profile');
 
     const main = page.getByRole('main');
-    await expect(main).toContainText('+355 69 000 0001');
+    await expect(main).toContainText(DEMO_PHONE_SHOWN);
     await expect(main).toContainText('Rruga Myslym Shyri 24');
     const signOut = page.getByRole('button', { name: 'Sign out' });
     await expect(signOut).toBeVisible();

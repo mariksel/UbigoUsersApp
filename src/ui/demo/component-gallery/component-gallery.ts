@@ -38,6 +38,10 @@ import {
     SAMPLE_RESTAURANTS,
     SAMPLE_STEPS,
 } from './gallery-samples';
+import { DummyMobile, dummyNational } from '../../../domain/system/albania/dummy-phone-numbers';
+
+/** The phone field's dummy number in the gallery (FND-104). */
+const GALLERY_PHONE = dummyNational(DummyMobile.Other);
 
 /**
  * Every core component of the design system with its states, on sample data, for developers to
@@ -89,7 +93,7 @@ export class ComponentGallery {
     protected readonly icons = IconName;
     protected readonly iconSizes = IconSize;
     protected readonly white = LogoTone.White;
-    protected readonly phone = signal('691234567');
+    protected readonly phone = signal(GALLERY_PHONE);
     protected readonly code = signal('482');
     protected readonly search = signal('');
     protected readonly apartment = signal('');

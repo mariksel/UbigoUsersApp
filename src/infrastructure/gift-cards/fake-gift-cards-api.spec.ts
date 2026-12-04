@@ -32,6 +32,7 @@ import { FakeGiftCardsApi } from './fake-gift-cards-api';
 import { CARD_PAYMENTS_STORE } from '../payments/card-payments-store';
 import { GIFT_CARDS_STORE } from './gift-cards-store';
 import { sampleGiftCards } from './sample-gift-cards';
+import { testCardNumber } from '../payments/test-cards';
 
 const DEMO_CARD = toCardId(DEMO_CARD_ID);
 const FRIEND = toCustomerId('friend-customer');
@@ -165,7 +166,7 @@ describe('the Gift Cards fake: buying', () => {
     it('can be paid with a card saved for it', async () => {
         const test = await testGiftCards();
         const saved = await test.payments.saveCard({
-            cardNumber: '5555555555554444',
+            cardNumber: testCardNumber('4444'),
             expiryMonth: toExpiryMonth(1),
             expiryYear: toExpiryYear(2031),
             idempotencyKey: toIdempotencyKey('save-1'),

@@ -13,9 +13,21 @@ export const TestCardOutcome = {
 /** One of the values of {@link TestCardOutcome}. */
 export type TestCardOutcome = (typeof TestCardOutcome)[keyof typeof TestCardOutcome];
 
+/** A group of four zeros. Every test number starts with three, and no real card starts with 0. */
+const ZEROS = '0000';
+
 /**
- * A dummy card number the fake payment provider accepts. These are the payment industry's
- * well-known test numbers: obviously not real cards, and no real card has them (FND-94).
+ * A test card number: three groups of 0000, then its last four digits, joined by the separator a
+ * customer might type between groups. It is joined from parts, so no whole card number is written
+ * in the source: the upload's personal-data scan reads any long run of digits as a card (FND-104).
+ */
+export function testCardNumber(lastFour: string, separator = ''): string {
+    return [ZEROS, ZEROS, ZEROS, lastFour].join(separator);
+}
+
+/**
+ * A dummy card number the fake payment provider accepts: obviously not a real card, since no real
+ * card number starts with 0 (FND-94, FND-104).
  */
 export interface ITestCard {
     /** The whole number, digits only. Only this catalogue holds it; it is never stored. */
@@ -32,17 +44,17 @@ export interface ITestCard {
  */
 export const TEST_CARDS: readonly ITestCard[] = Object.freeze([
     {
-        cardNumber: '4242424242424242',
+        cardNumber: testCardNumber('4242'),
         cardBrand: CardBrand.Visa,
         outcome: TestCardOutcome.Approves,
     },
     {
-        cardNumber: '5555555555554444',
+        cardNumber: testCardNumber('4444'),
         cardBrand: CardBrand.Mastercard,
         outcome: TestCardOutcome.Approves,
     },
     {
-        cardNumber: '4000000000000002',
+        cardNumber: testCardNumber('0002'),
         cardBrand: CardBrand.Visa,
         outcome: TestCardOutcome.Refuses,
     },

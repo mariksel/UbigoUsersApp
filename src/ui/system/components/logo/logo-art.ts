@@ -20,7 +20,7 @@ export interface ILogoArt {
 export const LOGO_ART: Readonly<Record<LogoTone, ILogoArt>> = {
     [LogoTone.Colour]: {
         href: '/brand/ubigo-logo.svg',
-        viewBox: '624 297 1312 848',
+        viewBox: '624,297,1312,848',
         width: 2560,
         height: 1440,
     },

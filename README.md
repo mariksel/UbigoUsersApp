@@ -63,7 +63,7 @@ The build goes to `dist/`, and the preview serves it at `http://localhost:4173`.
 
 The app keeps its fake backend's data in the browser. The demo page, at `/demo`, holds the
 developer controls of that fake backend. The first ones sign in as the demo customer, whose phone
-number is the dummy `+355 69 000 0001`, show the last SMS code or end the session; place the
+number is a dummy ending 0001, show the last SMS code or end the session; place the
 sample order, fill or empty the cart; advance an order, decline the next one or cancel one as
 support; move the driver on and send the support reply now; set the simulated clock's speed; make
 the next call fail; and reset the demo data. Those of the extended features place a sample

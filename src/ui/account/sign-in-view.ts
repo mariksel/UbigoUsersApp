@@ -15,7 +15,7 @@ const SECONDS_PER_MINUTE = 60;
 export interface ISignInView {
     /** Whether it shows the code step; otherwise the phone step. */
     readonly isCodeStep: boolean;
-    /** Where the code went: `Sent to +355 69 123 4567`. */
+    /** Where the code went: `Sent to +355 6x xxx xxxx`. */
     readonly sentTo: string;
     /** When a new code can be asked for: `Resend code in 0:30`. */
     readonly resend: string;

@@ -4,6 +4,11 @@ import { MANUAL_CLOCK_START } from '../../application-core/system/time/manual-cl
 import { ACCOUNTS_STORE } from './persisted-account';
 import type { IPersistedSession } from './persisted-session';
 import { SESSION_KEY, SESSION_STORE } from './persisted-session';
+import {
+    dummyInternational,
+    DummyMobile,
+    dummyNational,
+} from '../../domain/system/albania/dummy-phone-numbers';
 
 const SEED = { now: MANUAL_CLOCK_START };
 const [DEMO] = ACCOUNTS_STORE.seed(SEED);
@@ -13,7 +18,7 @@ const SESSION: IPersistedSession = {
     key: SESSION_KEY,
     sessionId: 'session-1',
     customerId: 'demo-customer',
-    phoneNumber: '+355690000001',
+    phoneNumber: dummyInternational(DummyMobile.DemoCustomer),
     startedAt: '2026-11-01T09:00:00.000Z',
 };
 
@@ -38,7 +43,10 @@ describe('a kept account', () => {
         ['nothing', null],
         ['another schema version', { ...DEMO, schemaVersion: 2 }],
         ['a malformed ID', { ...DEMO, customerId: 'not an id' }],
-        ['a number not kept with +355', { ...DEMO, phoneNumber: '0690000001' }],
+        [
+            'a number not kept with +355',
+            { ...DEMO, phoneNumber: `0${dummyNational(DummyMobile.DemoCustomer)}` },
+        ],
         ['a first name without a last name', { ...DEMO, lastName: null }],
         ['an empty name', { ...DEMO, firstName: '' }],
         ['a name with spaces around it', { ...DEMO, firstName: ' Demo' }],

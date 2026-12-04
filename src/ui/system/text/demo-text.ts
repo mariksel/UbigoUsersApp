@@ -1,3 +1,5 @@
+import { DummyMobile, dummyShown } from '../../../domain/system/albania/dummy-phone-numbers';
+
 /**
  * The demo controls page's words (docs/design/modules/demo.md,
  * docs/design/ui/README.md#demo-controls).
@@ -318,7 +320,7 @@ export const DEMO_TEXT = {
             `${control} failed. ${sentence} (${code}).`,
         speedSet: (speed: number): string => `The clock runs at ${speed}× now.`,
         failNextArmed: 'The next backend call will fail.',
-        signedIn: 'Signed in as the demo customer, +355 69 000 0001.',
+        signedIn: `Signed in as the demo customer, ${dummyShown(DummyMobile.DemoCustomer)}.`,
         samplePlaced: 'Placed a sample order from Pizzeria Vesa. It moves on with the clock.',
         sampleClosed:
             'Pizzeria Vesa is closed now, so no sample order was placed. Try again while it is open.',

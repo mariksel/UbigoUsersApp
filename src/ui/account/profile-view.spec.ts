@@ -6,6 +6,7 @@ import { NetworkFailure } from '../../domain/system/results/network-failure';
 import { fail, succeed } from '../../domain/system/results/result';
 import { DEMO_PROFILE } from './account.testing';
 import { profileView, ProfileState } from './profile-view';
+import { DummyMobile, dummyShown } from '../../domain/system/albania/dummy-phone-numbers';
 
 describe('the profile view', () => {
     it('is loading before the profile is read', () => {
@@ -40,7 +41,7 @@ describe('the profile view', () => {
         expect(view).toEqual({
             state: ProfileState.Ready,
             name: 'Arta Hoxha',
-            phoneNumber: '+355 69 000 0001',
+            phoneNumber: dummyShown(DummyMobile.DemoCustomer),
             isSignedIn: true,
         });
     });

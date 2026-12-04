@@ -19,6 +19,7 @@ import { AppReload } from '../../system/app-reload';
 import { Button } from '../../system/components/button/button';
 import { Chip } from '../../system/components/chip/chip';
 import { DemoPage } from './demo-page';
+import { DummyMobile, dummyShown } from '../../../domain/system/albania/dummy-phone-numbers';
 
 /** The controls for the extended features, left out: they have their own tests. */
 @Component({
@@ -222,7 +223,7 @@ describe('the demo page', () => {
         [
             'Sign in as the demo customer',
             'signInAsDemoCustomer',
-            'Signed in as the demo customer, +355 69 000 0001.',
+            `Signed in as the demo customer, ${dummyShown(DummyMobile.DemoCustomer)}.`,
         ],
         [
             'Fill the sample cart',

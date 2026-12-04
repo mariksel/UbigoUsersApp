@@ -25,7 +25,7 @@ describe('the logo', () => {
     it('shows the full-colour logo through its artwork box', async () => {
         const element = await render();
 
-        expect(element.querySelector('svg')?.getAttribute('viewBox')).toBe('624 297 1312 848');
+        expect(element.querySelector('svg')?.getAttribute('viewBox')).toBe('624,297,1312,848');
         expect(element.querySelector('image')?.getAttribute('href')).toBe('/brand/ubigo-logo.svg');
     });
 

@@ -21,7 +21,7 @@ export interface IProfileView {
     readonly state: ProfileState;
     /** The customer's full name, or that there is none yet; empty unless ready. */
     readonly name: string;
-    /** The phone number as the app shows it: `+355 69 123 4567`; empty unless ready. */
+    /** The phone number as the app shows it: `+355 6x xxx xxxx`; empty unless ready. */
     readonly phoneNumber: string;
     /** Whether the account's actions, sign out and delete, are shown: only when signed in. */
     readonly isSignedIn: boolean;

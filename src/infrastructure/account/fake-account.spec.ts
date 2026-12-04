@@ -7,6 +7,7 @@ import type { CustomerId } from '../../domain/account/customer-id';
 import { PersonName } from '../../domain/account/person-name';
 import { SignInCode } from '../../domain/account/sign-in-code';
 import { PhoneNumber } from '../../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../../domain/system/albania/dummy-phone-numbers';
 import { NetworkFailure } from '../../domain/system/results/network-failure';
 import { Duration } from '../../domain/system/time/duration';
 import type { IAccountDeletionHook } from './account-deletion-hook';
@@ -15,8 +16,12 @@ import { testAccount } from './account.testing';
 import { DEMO_CUSTOMER_ID } from './persisted-account';
 import { FakeSignedInCustomer } from './signed-in-customer';
 
-const DEMO_PHONE = PhoneNumber.create({ international: '+355690000001' });
-const NEW_PHONE = PhoneNumber.create({ international: '+355671234567' });
+const DEMO_PHONE = PhoneNumber.create({
+    international: dummyInternational(DummyMobile.DemoCustomer),
+});
+const NEW_PHONE = PhoneNumber.create({
+    international: dummyInternational({ ...DummyMobile.Other, operator: '67' }),
+});
 const CODE = SignInCode.create({ digits: '482913' });
 const WRONG = SignInCode.create({ digits: '000000' });
 

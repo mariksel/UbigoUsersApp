@@ -1155,6 +1155,22 @@ Undecided, Superseded.
   superseded. The public-safety check fails when git tracks `CLAUDE.md`, as it does for
   `AGENTS.md`.
 
+### FND-104 — Dummy phone and card numbers are joined from parts
+
+- **Approved:** 2026-12-04, by the user, after the evaluation's upload scan flagged dummy data.
+- **Decision:** No whole phone or card number is written in the source, the docs or the mockups,
+  even a dummy one: the upload's personal-data scan reads any long run of digits as one.
+  - The dummy phone numbers of the sample data, the demo and the tests are kept in short parts and
+    joined when used (`src/domain/system/albania/dummy-phone-numbers.ts`). Docs name them by
+    their last four digits, and the mockups show `69 XXX XXXX`.
+  - The fake payment provider's test cards are three groups of 0000 and then the last four
+    (4242, 4444 and 0002), joined by `testCardNumber`. No real card number starts with 0.
+  - Made-up IDs in the tests are low-entropy UUIDs such as
+    `00000000-0000-4000-8000-000000000001`.
+  - The logo's SVG `viewBox` separates its numbers with commas.
+- **Consequence:** The values, brands and outcomes are unchanged apart from the card numbers'
+  first twelve digits, so every last four digits stays the same.
+
 ## Proposals
 
 All proposals below are settled; each says which record approved it.

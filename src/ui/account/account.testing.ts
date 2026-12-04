@@ -7,13 +7,16 @@ import { PersonName } from '../../domain/account/person-name';
 import { Profile } from '../../domain/account/profile';
 import type { Session } from '../../domain/account/session';
 import { PhoneNumber } from '../../domain/system/albania/phone-number';
+import { dummyInternational, DummyMobile } from '../../domain/system/albania/dummy-phone-numbers';
 import { fail, succeed } from '../../domain/system/results/result';
 import type { Result } from '../../domain/system/results/result';
 
 /** The demo customer's profile, as the fakes seed it. */
 export const DEMO_PROFILE = Profile.create({
     customerId: toCustomerId('customer-demo'),
-    phoneNumber: PhoneNumber.create({ international: '+355690000001' }),
+    phoneNumber: PhoneNumber.create({
+        international: dummyInternational(DummyMobile.DemoCustomer),
+    }),
     name: PersonName.create({ firstName: 'Arta', lastName: 'Hoxha' }),
 });
 

@@ -60,8 +60,8 @@ holder's name in `LICENSE` is approved by FND-95.
   folder, ignored by git or not, outside `node_modules` and `.git`, and `.gitignore` ignores
   `.env*`. Its spec covers the names and the search, and the check failed as it should with a
   `.env.local` added for a trial run. Observed: the git history, 6 commits, holds no `.env`
-  file; the phone numbers in the sample data and the tests are dummies such as
-  `+355 69 000 0001` and `+355 69 123 4567`, the card numbers are the usual test numbers such as
-  `4242 4242 4242 4242`, and the people and places are fictional, as I02-E08-026 also records.
+  file; the phone numbers in the sample data and the tests are dummies, the card numbers are
+  test numbers, and the people and places are fictional, as I02-E08-026 also records. Since
+  FND-104 the dummy phone and card numbers are joined from short parts in the source.
   In the passing `npm run check` the check read 1,635 files, with no finding and no `.env` file.
   The code style and document governance pages describe it.
