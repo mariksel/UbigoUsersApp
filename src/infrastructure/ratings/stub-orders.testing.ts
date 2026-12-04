@@ -257,6 +257,10 @@ export class StubDeliveryPartsApi extends DeliveryPartsApi {
         });
     }
 
+    getGroupOrderProgress(): Promise<never> {
+        return notUsed();
+    }
+
     cancelPart(): Promise<never> {
         return notUsed();
     }

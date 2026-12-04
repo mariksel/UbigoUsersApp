@@ -1,4 +1,3 @@
-import type { GroupPlacingFailure } from '../../application-core/orders/checkout-api';
 import type { IReturnCreditsRequest } from '../../application-core/credits/return-credits-request';
 import type { ISpendCreditsRequest } from '../../application-core/credits/spend-credits-request';
 import type { IChargeRequest } from '../../application-core/payments/charge-request';
@@ -8,7 +7,6 @@ import type { CustomerId } from '../../domain/account/customer-id';
 import { CreditFailure } from '../../domain/credits/credit-failure';
 import type { CreditSpendId } from '../../domain/credits/credit-spend-id';
 import { toCreditSpendId } from '../../domain/credits/credit-spend-id';
-import type { GroupOrderId } from '../../domain/group-orders/group-order-id';
 import type { IPriceDiscount } from '../../domain/orders/pricing/price-discount';
 import { PaymentFailure } from '../../domain/payments/payment-failure';
 import type { PaymentId } from '../../domain/payments/payment-id';
@@ -35,7 +33,6 @@ import type { IFreeDishToAdd, IOrderPromotionsRequest } from './order-promotions
 import { OrderPromotions } from './order-promotions';
 import type { ITestDeliveries } from './delivery-parts.testing';
 import { testDeliveries } from './delivery-parts.testing';
-import { OrderGroups } from './order-groups';
 import type { ITestOrders } from './orders.testing';
 import { WarehouseStops } from './warehouse-stops';
 import { FakeWarehouses } from '../restaurants/fake-warehouses';
@@ -324,43 +321,10 @@ export class MemoryPromotions extends OrderPromotions {
     }
 }
 
-/**
- * Group orders in memory: those marked placed, as host, group order and order. A test sets what
- * the check refuses with, and what marking refuses with, as when a group order closes between.
- */
-export class MemoryGroups extends OrderGroups {
-    /** The group orders marked placed. */
-    placed: readonly (readonly [CustomerId, GroupOrderId, OrderId])[] = [];
-    /** Why the check refuses, or null to allow. */
-    checkRefusal: GroupPlacingFailure | null = null;
-    /** Why marking refuses, or null to mark. */
-    markRefusal: GroupPlacingFailure | null = null;
-
-    checkPlacing(): Promise<Result<null, GroupPlacingFailure>> {
-        const checked = this.checkRefusal === null ? succeed(null) : fail(this.checkRefusal);
-        return Promise.resolve(checked);
-    }
-
-    markPlaced(
-        host: CustomerId,
-        groupOrderId: GroupOrderId,
-        orderId: OrderId,
-    ): Promise<Result<null, GroupPlacingFailure>> {
-        if (this.markRefusal !== null) {
-            const refused = fail(this.markRefusal);
-            return Promise.resolve(refused);
-        }
-        this.placed = [...this.placed, [host, groupOrderId, orderId]];
-        const marked = succeed(null);
-        return Promise.resolve(marked);
-    }
-}
-
 /** The Checkout fake over the Orders fake for a test, with its services in memory. */
 /** The Checkout fake for a test, over promotions of the test's choosing. */
 export interface ITestCheckoutOf<TPromotions extends OrderPromotions> extends ITestDeliveries {
     readonly checkout: FakeCheckoutApi;
-    readonly groups: MemoryGroups;
     readonly cards: MemoryCardPayments;
     readonly credits: MemoryCredits;
     readonly membership: MemoryMembership;
@@ -387,7 +351,7 @@ export function checkoutOver<TPromotions extends OrderPromotions>(
     test: ITestDeliveries,
     promotions: TPromotions,
 ): ITestCheckoutOf<TPromotions> {
-    const groups = new MemoryGroups();
+    const { groups } = test;
     const cards = new MemoryCardPayments();
     const credits = new MemoryCredits();
     const membership = new MemoryMembership();

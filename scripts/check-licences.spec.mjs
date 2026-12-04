@@ -1,6 +1,14 @@
 import { expect, it } from 'vitest';
 
-import { auditPackages, fontLicenceOf, isCopyleft, licenceOf } from './check-licences.mjs';
+import {
+    auditAssets,
+    auditPackages,
+    coveredCount,
+    fontLicenceOf,
+    isAssetFile,
+    isCopyleft,
+    licenceOf,
+} from './check-licences.mjs';
 
 it.each([
     'GPL-3.0',
@@ -75,6 +83,14 @@ it('lets a reviewed exception through when its licence still matches', () => {
     expect(audit).toEqual({ copyleft: [], excepted: [gpl], unknown: [] });
 });
 
+it('lets a reviewed package that names no licence through', () => {
+    const exceptions = [{ package: 'unnamed-tool', reason: 'Reviewed: MIT in its readme.' }];
+
+    const audit = auditPackages([unnamed, mit], exceptions);
+
+    expect(audit).toEqual({ copyleft: [], excepted: [unnamed], unknown: [] });
+});
+
 it('reports an excepted package again when its licence changes', () => {
     const exceptions = [{ package: 'gpl-tool', licence: 'GPL-2.0', reason: 'Reviewed.' }];
 
@@ -91,4 +107,77 @@ it.each([
     const found = fontLicenceOf(text);
 
     expect(found).toBe(licence);
+});
+
+it.each([
+    'public/fonts/poppins/poppins-latin-400-normal.woff2',
+    'public/brand/ubigo-logo.svg',
+    'public/favicon.svg',
+    'src/ui/assets/photo.PNG',
+    'docs/design/ui/mockups/screenshots/home-phone.png',
+    'public/fonts/other/other.ttf',
+])('takes %s for an asset file', (file) => {
+    const isFound = isAssetFile(file);
+
+    expect(isFound).toBe(true);
+});
+
+it.each(['public/fonts/poppins/OFL.txt', 'src/ui/styles.css', 'src/ui/svg-map.ts', 'README.md'])(
+    'does not take %s for an asset file',
+    (file) => {
+        const isFound = isAssetFile(file);
+
+        expect(isFound).toBe(false);
+    },
+);
+
+const fonts = { path: 'public/fonts/poppins/', licence: 'OFL-1.1' };
+const icons = { path: 'src/ui/icons.ts', licence: 'MIT' };
+const shipped = [
+    'public/fonts/poppins/a.woff2',
+    'public/fonts/poppins/OFL.txt',
+    'src/ui/icons.ts',
+    'src/ui/app.ts',
+];
+
+it('passes when every asset file is listed, under a licence that is not copyleft', () => {
+    const audit = auditAssets(shipped, [fonts, icons]);
+
+    expect(audit).toEqual({ unlisted: [], copyleft: [], unused: [] });
+});
+
+it('reports an asset file no entry covers', () => {
+    const files = [...shipped, 'public/brand/logo.svg', 'public/fonts/other/x.ttf'];
+
+    const audit = auditAssets(files, [fonts, icons]);
+
+    expect(audit.unlisted).toEqual(['public/brand/logo.svg', 'public/fonts/other/x.ttf']);
+});
+
+it('reports an asset under a copyleft licence', () => {
+    const copyleftFont = { path: 'public/fonts/poppins/', licence: 'GPL-3.0' };
+
+    const audit = auditAssets(shipped, [copyleftFont, icons]);
+
+    expect(audit.copyleft).toEqual([copyleftFont]);
+});
+
+it('reports an entry that covers no file', () => {
+    const gone = { path: 'public/brand/', licence: 'MIT' };
+
+    const audit = auditAssets(shipped, [fonts, icons, gone]);
+
+    expect(audit.unused).toEqual([gone]);
+});
+
+it('does not let a folder entry cover a file named like the folder', () => {
+    const audit = auditAssets(['public/fonts/poppins-extra.woff2'], [fonts]);
+
+    expect(audit.unlisted).toEqual(['public/fonts/poppins-extra.woff2']);
+});
+
+it('counts the files an entry covers', () => {
+    const count = coveredCount(fonts, shipped);
+
+    expect(count).toBe(2);
 });

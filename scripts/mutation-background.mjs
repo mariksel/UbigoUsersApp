@@ -4,6 +4,10 @@
 // once; `status` says whether the run is going, passed or failed, and shows the log's last lines.
 // The runner keeps its PID, log and exit code under reports/mutation-background/. It starts Node
 // itself, never a shell, so it works the same on Linux and Windows.
+// Stryker runs in incremental mode (stryker.config.json): it keeps the result of each mutant in
+// its incremental file, also when a run is stopped by a signal such as SIGTERM, and the next run
+// tests only the mutants with no result kept, so a stopped run resumes where it stopped (FND-100,
+// answering U231). `--force` tests every mutant again.
 import { spawn } from 'node:child_process';
 import {
     appendFileSync,
@@ -24,6 +28,8 @@ export const PID_FILE = `${FOLDER}/stryker.pid`;
 export const LOG_FILE = `${FOLDER}/stryker.log`;
 const EXIT_FILE = `${FOLDER}/stryker.exit`;
 const REPORT_FILE = 'reports/mutation/index.html';
+/** Stryker's incremental file, as `incrementalFile` in stryker.config.json names it. */
+export const INCREMENTAL_FILE = 'reports/stryker-incremental.json';
 const STRYKER_PACKAGE = 'node_modules/@stryker-mutator/core';
 const LOG_LINES_SHOWN = 20;
 
@@ -48,6 +54,20 @@ export function runStateOf({ pid, isAlive, exitCode }) {
         return exitCode === 0 ? RunState.Passed : RunState.Failed;
     }
     return isAlive ? RunState.Running : RunState.Stopped;
+}
+
+/**
+ * What to do after a run that stopped before it finished, or undefined for any other state. The
+ * run resumes from the incremental file when Stryker saved one; a hard stop, such as `kill -9` or
+ * `taskkill /F`, saves nothing new, and the next run starts from the last file saved, if any.
+ */
+export function resumeNoteOf(state, hasIncrementalFile) {
+    if (state !== RunState.Stopped) {
+        return undefined;
+    }
+    return hasIncrementalFile
+        ? `Start it again to resume where it stopped, from the results kept in ${INCREMENTAL_FILE}.`
+        : `No results were kept in ${INCREMENTAL_FILE}, so starting it again tests every mutant.`;
 }
 
 /** The last `count` lines of a text, without the empty line after its final line break. */
@@ -144,6 +164,11 @@ function status() {
     }
     if (state === RunState.Passed && existsSync(REPORT_FILE)) {
         console.log(`\nReport: ${REPORT_FILE}`);
+    }
+    const hasIncrementalFile = existsSync(INCREMENTAL_FILE);
+    const resumeNote = resumeNoteOf(state, hasIncrementalFile);
+    if (resumeNote !== undefined) {
+        console.log(`\n${resumeNote}`);
     }
     const isBad = state === RunState.Failed || state === RunState.Stopped;
     process.exitCode = isBad ? 1 : 0;

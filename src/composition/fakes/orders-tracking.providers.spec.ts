@@ -16,6 +16,8 @@ import { fail } from '../../domain/system/results/result';
 import { MapFailure } from '../../application-core/maps/map-failure';
 import { FakeDeliveryPartsApi } from '../../infrastructure/orders/fake-delivery-parts-api';
 import { FakeOrdersApi } from '../../infrastructure/orders/fake-orders-api';
+import { OrderGroups } from '../../infrastructure/orders/order-groups';
+import { MemoryGroups } from '../../infrastructure/orders/order-groups.testing';
 import { MemorySessionStore } from '../../infrastructure/orders/orders.testing';
 import { RidePlanner } from '../../infrastructure/orders/ride-planner';
 import { RoutePlanner } from '../../infrastructure/orders/route-planner';
@@ -51,6 +53,7 @@ function injector(): Injector {
             { provide: RandomSource, useValue: random },
             { provide: SessionStore, useClass: MemorySessionStore },
             { provide: MapProvider, useValue: maps },
+            { provide: OrderGroups, useClass: MemoryGroups },
         ],
     });
 }

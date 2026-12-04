@@ -1,4 +1,6 @@
 import type { CreditFailure } from '../../domain/credits/credit-failure';
+import type { PlacedGroupOrderFailure } from '../../domain/group-orders/group-order-failure';
+import type { GroupOrderId } from '../../domain/group-orders/group-order-id';
 import type { OrderFailure } from '../../domain/orders/order-failure';
 import type { DeliveryLimitFailure } from '../../domain/orders/parts/delivery-limits';
 import type { PartFailure } from '../../domain/orders/parts/part-failure';
@@ -6,7 +8,7 @@ import type { PaymentFailure } from '../../domain/payments/payment-failure';
 import type { OrderId } from '../../domain/system/ids/order-id';
 import type { RestaurantId } from '../../domain/system/ids/restaurant-id';
 import type { Result } from '../../domain/system/results/result';
-import type { IAddOnQuote, IDeliveryParts } from './delivery-parts';
+import type { IAddOnQuote, IDeliveryParts, IGroupOrderProgress } from './delivery-parts';
 import type {
     IAddOnRequest,
     IAddToDeliveryRequest,
@@ -16,6 +18,12 @@ import type { PlaceOrderFailure, QuoteFailure, ReadOrderFailure } from './orders
 
 /** Why a delivery from several restaurants could not be placed. */
 export type PlaceDeliveryFailure = PlaceOrderFailure | DeliveryLimitFailure;
+
+/**
+ * Why a member could not follow a placed group order (U233): not signed in, the call failed,
+ * no such group order, not one of its members, or not placed yet.
+ */
+export type FollowGroupOrderFailure = ReadOrderFailure | PlacedGroupOrderFailure;
 
 /** Why a part could not be cancelled. */
 export type CancelPartFailure =
@@ -67,6 +75,14 @@ export abstract class DeliveryPartsApi {
 
     /** The parts of one of the signed-in customer's orders, as they are now; one for most. */
     abstract getDeliveryParts(orderId: OrderId): Promise<Result<IDeliveryParts, ReadOrderFailure>>;
+
+    /**
+     * A placed group order the signed-in customer is a member of, as it goes, read only (FND-75,
+     * U231, U233): the host's friends follow the order through it, though it is the host's.
+     */
+    abstract getGroupOrderProgress(
+        groupOrderId: GroupOrderId,
+    ): Promise<Result<IGroupOrderProgress, FollowGroupOrderFailure>>;
 
     /**
      * Cancels one restaurant's part while it waits for that restaurant; the rest goes ahead, with

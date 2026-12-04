@@ -80,3 +80,8 @@ the order (FND-99).
   test with the manual clock covers the exact boundary.
 - 2026-12-04 — The combined-delivery chat and the fake driver's replies follow U206, which
   settled them; the criterion that left them out is replaced.
+- 2026-12-04 — Still Done; the full check it left to I02-E09 has run. From a clean `npm ci` under
+  Node 22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905 unit tests in 287
+  files, coverage 99.09% of statements, 96.17% of branches, 99.38% of functions and 99.08% of
+  lines, no architecture violation in 1,094 modules, and 110 end-to-end tests passing in the
+  installed Chrome, 25 skipped by viewport design; committed locally as `172c8bb`.

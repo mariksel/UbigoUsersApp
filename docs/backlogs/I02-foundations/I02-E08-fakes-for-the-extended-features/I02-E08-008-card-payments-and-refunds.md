@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-008` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -81,3 +81,11 @@ Module: Payments, a new module approved in FND-99 (I02-E08-001).
   arrives 5 days later on the simulated clock, the Scheduler waking the fake (U216), with Demo's
   `arriveRefundNow`; saving an expired card is refused (U223); rejoining the membership with an
   expired card is refused as `payment.cardExpired` (U209); a test pays a pickup order by card.
+- 2026-12-04 — Done. Every criterion that needs no screen holds: a card refund arrives 5 days later
+  on the simulated clock (U216); an already expired card is not saved (U223); a test pays a pickup
+  order by card. How a saved card is shown stays the builder's call, for approval at I02-E09; the
+  screens are I03-E18-002 (saved cards) and I03-E18-003 (paying by card, with refunds). From a
+  clean `npm ci` under Node 22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905
+  unit tests in 287 files, coverage 99.09% of statements, 96.17% of branches, 99.38% of functions
+  and 99.08% of lines, no architecture violation in 1,094 modules, and 110 end-to-end tests passing
+  in the installed Chrome, 25 skipped by viewport design; committed locally as `172c8bb`.

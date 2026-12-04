@@ -1103,6 +1103,21 @@ Undecided, Superseded.
   - Builder's calls under U226 for 18+ substitutes: an 18+ substitute is offered only when the
     customer has confirmed their age, the same rule as ordering an 18+ item, and an approved 18+
     substitute is ID-checked at handover like any 18+ line (answering U230).
+  - Builder's calls under U226 for the devbox items: an interrupted mutation run resumes where it
+    stopped, through Stryker's incremental file; the Poppins font's SIL Open Font License is
+    acceptable, as it binds only changes to the font itself, and the licence audit stays in npm
+    run check, as built; the files that count as agent, skill or workflow files are AGENTS.md,
+    GEMINI.md, .cursorrules, .claude/, .cursor/, .github/workflows/ and any SKILL.md, with
+    CLAUDE.md allowed (FND-94 as answered); a .env file anywhere fails the public-safety check and
+    is ignored by git; and once a group order is placed, its friends can read its live status, but
+    not act on it (answering U231).
+  - The 30 known vulnerabilities npm audit reports in the pinned build and test tools (1 critical,
+    3 high, 26 moderate) are left as they are: the tools run only on developer machines, and the
+    FND-101 versions stay (answering U232).
+  - Builder's call under U226: a friend reads a placed group order's live status through Orders,
+    over the approved Orders to Group Orders edge, so the module graph is unchanged; Orders checks
+    with Group Orders that the signed-in customer is a member, then answers the order's status,
+    arrival time and parts, read only (answering U233).
 
 ### FND-101 — Package versions for the devbox
 
@@ -1503,6 +1518,9 @@ repository):
 | U228 | Which builder's calls did the Orders gap work make? | U226 lets the builder settle obvious calls and list them at the gate | Answered 2026-12-04 — builder's calls, listed at the gate; FND-100 |
 | U229 | Which builder's calls did the Demo and sample-data gap work make? | U226 lets the builder settle obvious calls and list them at the gate | Answered 2026-12-04 — builder's calls; controls and sample data approved at the gate; FND-100 |
 | U230 | How do 18+ substitutes fit the age rules? | U228 gives a substitute its own 18+ mark | Answered 2026-12-04 — offered only with age confirmed; ID-checked at handover; FND-100 |
+| U231 | Which builder's calls close the devbox items and the group-order status? | I02-E07-004, 005, 006, 007 and I02-E08-018 left these open | Answered 2026-12-04 — builder's calls, listed at the gate; FND-100 |
+| U232 | Should the vulnerable tool versions be overridden? | npm ci reports 30 known vulnerabilities, all in build and test tools | Answered 2026-12-04 — leave as is; FND-100 |
+| U233 | Where do friends read a placed group order's status? | U231; Group Orders has no edge to Orders or Tracking, and one to Orders would make a cycle | Answered 2026-12-04 — through Orders; no graph change; FND-100 |
 | U36 | Do restaurants show a public star rating (as in the mockups), or are ratings private (as proposed in the requirements)? | Decides whether ratings feed a public score on cards and restaurant pages | Answered 2026-12-03 — public rating; FND-37 |
 | U37 | After sign-in at checkout, is the order placed in the same tap, or does the customer return to checkout first? | The mockup does both in one tap; the requirements propose returning to checkout | Answered 2026-12-03 — return to checkout; FND-38 |
 | U38 | Does the cart show only the subtotal, or also the delivery fee and total (as in the mockup)? | The requirements propose subtotal only in the cart | Answered 2026-12-03 — items, fee and total; FND-39 |

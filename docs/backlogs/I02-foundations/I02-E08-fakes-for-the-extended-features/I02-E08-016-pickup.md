@@ -65,3 +65,10 @@ Module: Orders.
   criteria now state the answers. Joining it to the other fakes is being finished.
 - 2026-12-04 — Done. Implemented; targeted checks pass; full npm run check by I02-E09. Whether
   Ubigo's store offers pickup is still open and is now on the open decisions page.
+- 2026-12-04 — Still Done; the full check it left to I02-E09 has run. From a clean `npm ci` under
+  Node 22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905 unit tests in 287
+  files, coverage 99.09% of statements, 96.17% of branches, 99.38% of functions and 99.08% of
+  lines, no architecture violation in 1,094 modules, and 110 end-to-end tests passing in the
+  installed Chrome, 25 skipped by viewport design; committed locally as `172c8bb`. Whether Ubigo's
+  store offers pickup was since settled by U220, delivery only, and is built: such a pickup is
+  refused as `order.pickupNotOffered`, with tests.

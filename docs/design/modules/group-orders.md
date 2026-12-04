@@ -47,9 +47,10 @@ Serves the group orders section of the [requirements](../requirements.md) (REQ-G
   ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)).
 - Implemented in the fake: the failure codes `groupOrder.notFound`, `groupOrder.itemNotFound`,
   `groupOrder.tooManyRestaurants`, `groupOrder.restaurantTooFar`, `groupOrder.full`,
-  `groupOrder.closed`, `groupOrder.notHost`, `groupOrder.notYours` and
-  `groupOrder.lineNotFound`. A member is listed once; joining again is harmless. A restaurant
-  left with no lines leaves the group order.
+  `groupOrder.closed`, `groupOrder.notHost`, `groupOrder.notYours`,
+  `groupOrder.lineNotFound`, and, when a member follows the placed order,
+  `groupOrder.notMember` and `groupOrder.notPlaced`. A member is listed once; joining again is
+  harmless. A restaurant left with no lines leaves the group order.
 - A friend can leave a group order, which removes their items; the host cannot leave, only
   cancel (`groupOrder.hostCannotLeave`). The invite is an app link with a random code, such as
   `/group/7K2M-QX9P`, shared through the phone's share sheet
@@ -62,8 +63,14 @@ Serves the group orders section of the [requirements](../requirements.md) (REQ-G
   with the invite code `7K2M-QX9P`, which the sample friend Ana has joined
   ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U212;
   [fake backend](../integrations/fake-backend.md#sample-data)).
-- Undecided, on the [open decisions](../governance/open-decisions.md) page: how friends read the
-  placed order's live status.
+- Members follow the placed order through Orders, over the approved Orders → Group Orders
+  edge, with no change to the graph (U231, U233, the builder's call):
+  `DeliveryPartsApi.getGroupOrderProgress(groupOrderId)` gives the order's status, its arrival
+  time and each part with its status, read only. The Orders fake asks Group Orders, read only,
+  for the order the group order was placed as, for the signed-in member
+  (`FakeGroupOrdersApi.placedOrderFor`), and refuses a customer not in it
+  (`groupOrder.notMember`), a group order not placed yet (`groupOrder.notPlaced`) or none
+  (`groupOrder.notFound`).
 
 ## Dependencies
 

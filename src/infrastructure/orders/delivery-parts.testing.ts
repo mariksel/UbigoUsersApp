@@ -12,6 +12,7 @@ import type { Instant } from '../../domain/system/time/instant';
 import type { ITestFakeBackend } from '../system/fake-backend/fake-backend.testing';
 import { UBIGO_STORE_ID } from '../restaurants/ubigo-store';
 import { FakeDeliveryPartsApi } from './fake-delivery-parts-api';
+import { MemoryGroups } from './order-groups.testing';
 import type { ITestOrders } from './orders.testing';
 import { testOrders } from './orders.testing';
 import type { RidePlanner } from './ride-planner';
@@ -51,6 +52,8 @@ export class StraightRoutePlanner extends RoutePlanner {
 export interface ITestDeliveries extends ITestOrders {
     readonly deliveries: FakeDeliveryPartsApi;
     readonly routes: RoutePlanner;
+    /** The group orders the deliveries fake and the Checkout fake reach, in memory. */
+    readonly groups: MemoryGroups;
 }
 
 /**
@@ -65,14 +68,16 @@ export function testDeliveries(
 ): ITestDeliveries {
     const test = testOrders(factory, start, rides);
     const random = new FixedRandomSource(DRAWS);
+    const groups = new MemoryGroups();
     const deliveries = new FakeDeliveryPartsApi(
         test.orders,
         test.backend,
         test.clock,
         random,
         routes,
+        groups,
     );
-    return { ...test, deliveries, routes };
+    return { ...test, deliveries, routes, groups };
 }
 
 /** Fries from Kodra Burger Co., 250 ALL. */

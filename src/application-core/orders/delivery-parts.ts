@@ -1,3 +1,5 @@
+import type { GroupOrderId } from '../../domain/group-orders/group-order-id';
+import type { OrderStatus } from '../../domain/orders/order-status';
 import type { DeliveryPart } from '../../domain/orders/parts/delivery-part';
 import type { PartVersion } from '../../domain/orders/parts/part-version';
 import type { PriceBreakdown } from '../../domain/orders/price-breakdown';
@@ -37,6 +39,25 @@ export interface IDeliveryParts {
     readonly prices: PriceBreakdown;
     /** When it should be delivered, while in progress; null once it has ended. */
     readonly estimatedDeliveryAt: Instant | null;
+    /** The moment this view is of. */
+    readonly asOf: Instant;
+}
+
+/**
+ * A placed group order as its members follow it, read only (FND-75, U231, U233): the order it
+ * was placed as, its status, when it should arrive, and each restaurant's part with its status.
+ */
+export interface IGroupOrderProgress {
+    /** The group order. */
+    readonly groupOrderId: GroupOrderId;
+    /** The order the host placed it as. */
+    readonly orderId: OrderId;
+    /** The order's status now. */
+    readonly status: OrderStatus;
+    /** When it should be delivered, while in progress; null once it has ended. */
+    readonly estimatedDeliveryAt: Instant | null;
+    /** Each part, in the order placed then added, with its status. */
+    readonly parts: readonly IPartSnapshot[];
     /** The moment this view is of. */
     readonly asOf: Instant;
 }

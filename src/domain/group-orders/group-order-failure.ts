@@ -30,7 +30,17 @@ export const GroupOrderFailure = {
     NotYours: 'groupOrder.notYours',
     /** No such line in the shared cart. */
     LineNotFound: 'groupOrder.lineNotFound',
+    /** The signed-in customer is not a member of the group order, so cannot follow it (U233). */
+    NotMember: 'groupOrder.notMember',
+    /** The host has not placed the group order as an order, so it has no status yet (U233). */
+    NotPlaced: 'groupOrder.notPlaced',
 } as const;
+
+/** Why a member could not follow the order their group order was placed as (U231, U233). */
+export type PlacedGroupOrderFailure =
+    | typeof GroupOrderFailure.NotFound
+    | typeof GroupOrderFailure.NotMember
+    | typeof GroupOrderFailure.NotPlaced;
 
 /** One of the values of {@link GroupOrderFailure}. */
 export type GroupOrderFailure = (typeof GroupOrderFailure)[keyof typeof GroupOrderFailure];

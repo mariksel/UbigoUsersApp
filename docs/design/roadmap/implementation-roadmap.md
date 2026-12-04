@@ -5,7 +5,7 @@ dependencies between them. Work lifecycle and item status belong in the backlog.
 
 ## Version and status
 
-- **Design version:** `D0.3.3`.
+- **Design version:** `D0.3.4`.
 - **Scope:** The five initiatives of
   [FND-18](../decisions/project-foundation.md#fnd-18--five-initiatives), decided by the user on
   2026-12-03. The epics of `I01` and `I02` are approved in
@@ -123,6 +123,12 @@ and [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-ex
   which is required until `I03` is complete. It runs on the devbox stack, Angular 21 on Node 22.21
   with Playwright 1.56.1
   ([FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)).
+  As built, `npm run check` also fails on a remote URL in the app, on a request outside the local
+  server on any route, on a copyleft package or shipped asset, on a `.env` file, and on a tracked
+  agent, skill or workflow file; mutation testing runs in the background and resumes where it
+  stopped; and the README gives the setup steps, as the
+  [code style](../governance/code-style.md#what-npm-run-check-runs) page lists. The run in the
+  devbox itself comes at the second stage gate.
 - `I02-E08` Fakes for the extended features: the ports and fakes the features of FND-55 to
   FND-97 need, including Ubigo's warehouses and products, as the
   [fake backend](../integrations/fake-backend.md#extended-features-i02-e08) page describes

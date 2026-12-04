@@ -449,6 +449,9 @@ abstract class DeliveryPartsApi {
         request: IPlaceDeliveryRequest,
     ): Promise<Result<IDeliveryParts, PlaceDeliveryFailure>>;
     getDeliveryParts(orderId: OrderId): Promise<Result<IDeliveryParts, ReadOrderFailure>>;
+    getGroupOrderProgress(
+        groupOrderId: GroupOrderId,
+    ): Promise<Result<IGroupOrderProgress, FollowGroupOrderFailure>>;
     cancelPart(
         orderId: OrderId,
         restaurantId: RestaurantId,
@@ -467,7 +470,14 @@ abstract class DeliveryPartsApi {
 // and PartVersion each), stopOrder, prices, estimatedDeliveryAt and asOf. IAddOnRequest:
 // restaurantId and items; IAddToDeliveryRequest adds confirmedArrivalAt and idempotencyKey.
 // IAddOnQuote: part, prices, estimatedDeliveryAt, currentDeliveryAt and shouldConfirm.
+// IGroupOrderProgress: groupOrderId, orderId, status, estimatedDeliveryAt, parts and asOf.
 ```
+
+`getGroupOrderProgress` lets the members of a placed group order follow the host's order, read
+only (U231, U233, the builder's call): the fake asks Group Orders through its `OrderGroups`
+seam, read only, which order the group order was placed as for the signed-in member, and
+refuses with `groupOrder.notMember`, `groupOrder.notPlaced` or `groupOrder.notFound`, besides
+`session.ended`, `order.notFound` and "fail the next call".
 
 `OrderArrangementsApi` and `SoldOutApi`, Implemented for I02-E08-015, I02-E08-016, I02-E08-020
 and I02-E08-024; their fakes are `FakeOrderArrangementsApi` and `FakeSoldOutApi`, which read the

@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | `I02-E07-002` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | Proposed |
+| Status | In Progress |
 | Priority | High |
 | Evidence | Approved; Implemented |
 | Created | 2026-12-04 |
@@ -60,3 +60,9 @@ the devbox has no internet (FND-101, U171).
   [FND-101](../../../design/decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox).
   The configuration now uses it, and the criteria say so. The end-to-end run in the devbox is
   still to be checked.
+- 2026-12-04 — In Progress. Every criterion holds on this machine: `@playwright/test`, `playwright`
+  and `playwright-core` are 1.56.1 only; the three Chromium projects use the `chrome` channel at
+  the phone, tablet (1366×1024) and desktop sizes; no test needed a change; and in the clean
+  `npm run check` 110 end-to-end tests pass in the installed Chrome in 72 s, with no browser
+  download, 25 skipped by viewport design. Simulated: Node 22.21.0 on Windows, clean `npm ci` and
+  `npm run check` pass; the run on the devbox itself awaits the user's decision at I02-E09.

@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-002` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -81,3 +81,12 @@ Module: Restaurants.
   `delivery-parts` to schema 3, older lines marked from the sample menus, with tests.
 - 2026-12-04 — Still In Progress. An approved sold-out substitute carries its own menu item's
   18+ mark (U228), kept on the prompt (`order-extras` schema 3, with a migration), with tests.
+- 2026-12-04 — Done. Every criterion that needs no screen holds: quote, order and substitute lines
+  carry the 18+ mark, kept with the order, with migrations and tests; shops have no price level
+  (U219). The list of shop kinds stays the builder's call, for approval at I02-E09. The screens are
+  I03-E03-003 (search finds shop products), I03-E03-004 (kinds of shop as categories), I03-E24-002
+  (shops and their products) and I03-E24-004 (the 18+ mark). From a clean `npm ci` under Node
+  22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905 unit tests in 287 files,
+  coverage 99.09% of statements, 96.17% of branches, 99.38% of functions and 99.08% of lines, no
+  architecture violation in 1,094 modules, and 110 end-to-end tests passing in the installed
+  Chrome, 25 skipped by viewport design; committed locally as `172c8bb`.

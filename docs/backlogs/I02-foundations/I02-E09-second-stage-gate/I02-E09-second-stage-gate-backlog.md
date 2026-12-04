@@ -8,4 +8,4 @@ passes in the devbox (FND-28, FND-94, FND-96). I03 starts after it, so I03 stays
 
 ## Items
 
-- [I02-E09-001 — Second I02 stage gate](I02-E09-001-second-i02-stage-gate.md) — Proposed — Priority: Critical — Last updated: 2026-12-04
+- [I02-E09-001 — Second I02 stage gate](I02-E09-001-second-i02-stage-gate.md) — In Progress — Priority: Critical — Last updated: 2026-12-04

@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E07-006` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | Proposed |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Observed; Implemented |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -47,3 +47,21 @@ holder's name in `LICENSE` is approved by FND-95.
 ## Status history
 
 - 2026-12-04 — Created as Proposed.
+- 2026-12-04 — In Progress. `npm run check:public-safety` runs in `npm run check` and passes (1,631
+  files, no finding); it fails on a private key, an access token, or a password, secret or key
+  value in any file git would publish, and, looking for patterns rather than names, it lets the
+  name in `LICENSE` and the street names pass. The git history, 6 commits, holds no `.env` file and
+  nothing those patterns match. Missing: the check does not fail on a `.env` file as such, and
+  `.gitignore` does not leave one out; the sample data and tests were not checked for dummy values
+  here (see I02-E08-026).
+- 2026-12-04 — Done. Settled by U231, a builder's call listed at the gate: a `.env` file
+  anywhere fails the public-safety check and is ignored by git. Built:
+  `npm run check:public-safety` also fails on a `.env` or `.env.*` file anywhere in the working
+  folder, ignored by git or not, outside `node_modules` and `.git`, and `.gitignore` ignores
+  `.env*`. Its spec covers the names and the search, and the check failed as it should with a
+  `.env.local` added for a trial run. Observed: the git history, 6 commits, holds no `.env`
+  file; the phone numbers in the sample data and the tests are dummies such as
+  `+355 69 000 0001` and `+355 69 123 4567`, the card numbers are the usual test numbers such as
+  `4242 4242 4242 4242`, and the people and places are fictional, as I02-E08-026 also records.
+  In the passing `npm run check` the check read 1,635 files, with no finding and no `.env` file.
+  The code style and document governance pages describe it.

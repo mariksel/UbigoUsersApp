@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E07-007` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | Proposed |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Observed; Implemented |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -38,3 +38,19 @@ out.
 ## Status history
 
 - 2026-12-04 — Created as Proposed.
+- 2026-12-04 — Still Proposed. Observed: `CLAUDE.md` is in the repository and the paths it names
+  exist, and the repository holds no `AGENTS.md`, `.github/` or `.claude/` folder and no skill or
+  workflow file; no check in `npm run check` fails when one is added. It awaits the user's decision
+  at I02-E09 on which paths count as skill and workflow files.
+- 2026-12-04 — Ready. Settled by U231, a builder's call listed at the gate: the files that
+  count are AGENTS.md, GEMINI.md, .cursorrules, .claude/, .cursor/, .github/workflows/ and any
+  SKILL.md, with CLAUDE.md allowed. Its dependency, I02-E01-009, is Done.
+- 2026-12-04 — In Progress. The check is built into the public-safety check.
+- 2026-12-04 — Done. `npm run check:public-safety` fails when git tracks `AGENTS.md`,
+  `GEMINI.md`, `.cursorrules` or `SKILL.md` in any folder, or a file in `.claude/`, `.cursor/` or
+  `.github/workflows/`. It reads `git ls-files`, so a local tool folder git does not track does
+  not fail it. Its spec covers each name, and lets `CLAUDE.md` through; the check failed as it
+  should with an `AGENTS.md` added to the index for a trial run. Observed: git tracks none of
+  these files, and the working folder has no `.claude/` folder; `CLAUDE.md` stays, and the paths
+  it names exist. The check passes in the passing `npm run check`, and the code style and
+  document governance pages describe it.

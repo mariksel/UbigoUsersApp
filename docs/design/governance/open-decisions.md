@@ -6,7 +6,7 @@ architecture.
 
 ## Version and status
 
-- **Design version:** `D0.2.5`.
+- **Design version:** `D0.2.6`.
 - **Status:** Known gaps based on the
   [project foundation decisions](../decisions/project-foundation.md) as of 2026-12-04, up to
   FND-53, and, for the [extended features](#extended-features-fnd-54-to-fnd-101), up to FND-101.
@@ -91,7 +91,13 @@ open:
 - a customer editing the text and stars of their public review, shown as Edited with the reply
   kept, or deleting it, at any time, the restaurant's rating following (U221);
 - the builder's readings for offer summaries, campaign credits, Ubigo's suggestions, renewal
-  days and review edits, and a membership trial refused on an expired card (U227).
+  days and review edits, and a membership trial refused on an expired card (U227);
+- a card refund arriving 5 days after it is made, the warehouse part with no status of its own,
+  the price filter taking several levels, shops with no price level, Ubigo's store delivering
+  only, so it offers no pickup, renewal by calendar month, an expired card not being saved,
+  adding to a placed order from acceptance to the first pick-up, sending in the driver chat until
+  1 hour after delivery, and the builder's calls on orders and on 18+ substitutes (U216 to U220,
+  U222 to U226, U228, U230), and friends reading a placed group order's status (U231, U233).
 
 What remains is below. The ports of the new modules and the fakes' details are the builder's
 call, marked Proposed on each module page, until the second I02 stage gate (I02-E09):
@@ -103,8 +109,7 @@ call, marked Proposed on each module page, until the second I02 stage gate (I02-
 | Combined deliveries | Up to three restaurants within 2 km, measured from the first; out-of-range ones flagged when the first is removed ([FND-57](../decisions/project-foundation.md#fnd-57--at-most-three-restaurants-close-together)); the fee when only Ubigo products remain and when the driver chat opens are settled ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U205, U206) | What the app offers when an item would add a fourth restaurant, or one out of range | [Requirements](../requirements.md#cart), [Orders](../modules/orders.md#key-business-rules) |
 | Cart total | The cart shows items, fee and total ([FND-39](../decisions/project-foundation.md#fnd-39--cart-totals)); a service fee exists ([FND-81](../decisions/project-foundation.md#fnd-81--a-service-fee-and-no-other-extra-fees)) | Whether the cart's total holds the service fee | [Requirements](../requirements.md#cart) |
 | Card payments | Charged in full at order; drops refunded to the card first ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U147, U148); saved cards deleted with the account (U191); an expired saved card cannot be charged, and past payments are kept anonymised (U209); a refund arrives 5 days after it is made (U216); an already expired card is not saved (U223), nor can a membership, trial or not, start on one (U227) | Nothing; the screens are I03's | [Payments](../modules/payments.md#key-business-rules) |
-| Group orders | Host and friends signed in, up to 10, own items only, the host closes it ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U173); a friend can leave, the host only cancels, and the invite is an app link with a random code (U207) | How friends read the placed order's live status | [Group Orders](../modules/group-orders.md#key-business-rules) |
-| Pickup from Ubigo's store | Pickup is from one restaurant ([FND-74](../decisions/project-foundation.md#fnd-74--pickup)); Ubigo's store is a shop open around the clock that stands at the warehouse serving the order ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U197, U204) | Whether Ubigo's store offers pickup; the fake does not refuse it | [Orders](../modules/orders.md#key-business-rules), [Restaurants](../modules/restaurants.md#key-business-rules) |
+| Group orders | Host and friends signed in, up to 10, own items only, the host closes it ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U173); a friend can leave, the host only cancels, and the invite is an app link with a random code (U207); friends read a placed order's live status through Orders, read only (U231, U233) | Nothing; the screens are I03's | [Group Orders](../modules/group-orders.md#key-business-rules) |
 
 ## Builder's calls approved at the I02 stage gate (FND-53)
 

@@ -1,6 +1,7 @@
 import type { GroupPlacingFailure } from '../../application-core/orders/checkout-api';
 import type { CustomerId } from '../../domain/account/customer-id';
 import type { GroupOrderId } from '../../domain/group-orders/group-order-id';
+import type { PlacedGroupOrderFailure } from '../../domain/group-orders/group-order-failure';
 import type { OrderId } from '../../domain/system/ids/order-id';
 import type { Result } from '../../domain/system/results/result';
 
@@ -30,4 +31,13 @@ export abstract class OrderGroups {
         groupOrderId: GroupOrderId,
         orderId: OrderId,
     ): Promise<Result<null, GroupPlacingFailure>>;
+
+    /**
+     * The order a group order was placed as, for one of its members, changing nothing (U231,
+     * U233): refused for no such group order, a customer not in it, or one not placed yet.
+     */
+    abstract placedOrderFor(
+        member: CustomerId,
+        groupOrderId: GroupOrderId,
+    ): Promise<Result<OrderId, PlacedGroupOrderFailure>>;
 }

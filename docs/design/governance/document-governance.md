@@ -5,7 +5,7 @@ written and maintained. Version labels are described separately in [versioning](
 
 ## Version and status
 
-- **Design version:** `D0.1.3`.
+- **Design version:** `D0.1.4`.
 - **Status:** Approved. These are DeliveriesSimulator's governance rules, adopted for this app in
   [FND-20](../decisions/project-foundation.md#fnd-20--docs-and-backlog-system). Changes made for
   this app were the builder's call and were approved at the I01 stage gate
@@ -113,7 +113,10 @@ home-folder paths, and no file URLs. Sibling repositories are named, not linked 
 DeliveriesSimulator for the reference project and Ubigo.BackendV0 for the backend.
 The public-safety check planned in I02-E01
 ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives))
-scans for them.
+scans for them. It also fails on a `.env` file and on a tracked agent, skill or workflow file; only
+`CLAUDE.md` stays
+([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U231;
+[code style](code-style.md#what-npm-run-check-runs)).
 
 ## Markdown line length
 

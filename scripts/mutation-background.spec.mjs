@@ -1,6 +1,14 @@
+import { readFileSync } from 'node:fs';
+
 import { expect, it } from 'vitest';
 
-import { lastLines, RunState, runStateOf } from './mutation-background.mjs';
+import {
+    INCREMENTAL_FILE,
+    lastLines,
+    resumeNoteOf,
+    RunState,
+    runStateOf,
+} from './mutation-background.mjs';
 
 it.each([
     [{ pid: undefined, isAlive: false, exitCode: undefined }, RunState.NotStarted],
@@ -29,3 +37,36 @@ it('keeps a short log whole', () => {
 
     expect(lines).toBe('only line');
 });
+
+it('runs Stryker in incremental mode, keeping its results where a stopped run resumes from', () => {
+    const configText = readFileSync('stryker.config.json', 'utf8');
+
+    const config = JSON.parse(configText);
+
+    expect(config.incremental).toBe(true);
+    expect(config.incrementalFile).toBe(INCREMENTAL_FILE);
+    const isInReports = INCREMENTAL_FILE.startsWith('reports/');
+    expect(isInReports).toBe(true);
+});
+
+it('says a stopped run resumes from the results kept', () => {
+    const note = resumeNoteOf(RunState.Stopped, true);
+
+    expect(note).toContain('resume where it stopped');
+    expect(note).toContain(INCREMENTAL_FILE);
+});
+
+it('says a stopped run with no results kept starts over', () => {
+    const note = resumeNoteOf(RunState.Stopped, false);
+
+    expect(note).toContain('tests every mutant');
+});
+
+it.each([RunState.NotStarted, RunState.Running, RunState.Passed, RunState.Failed])(
+    'says nothing of resuming when the run is %s',
+    (state) => {
+        const note = resumeNoteOf(state, true);
+
+        expect(note).toBeUndefined();
+    },
+);

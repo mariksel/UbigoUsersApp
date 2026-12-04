@@ -608,7 +608,11 @@ leave, which removes their items; the host cannot leave, only cancel
 (`groupOrder.hostCannotLeave`). The invite is the app link `/group/` and a random code of two
 groups of four letters and digits, such as `/group/7K2M-QX9P`, unique among stored group orders
 (U207). The store is at schema version 2: version 1 records' tokens become codes, worked out
-from the old token so each always gives the same code.
+from the old token so each always gives the same code. Members follow the placed order through
+the deliveries fake, `getGroupOrderProgress`, which asks the Group Orders fake, read only, for
+the order placed (`placedOrderFor`) and gives its status, arrival and parts; it is refused as
+`groupOrder.notMember`, `groupOrder.notPlaced` or `groupOrder.notFound`, and honours "fail the
+next call" (U231, U233).
 
 ### Sold-out items
 

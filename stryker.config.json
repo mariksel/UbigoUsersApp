@@ -21,5 +21,7 @@
     ],
     "reporters": ["clear-text", "progress", "html"],
     "htmlReporter": { "fileName": "reports/mutation/index.html" },
-    "tempDirName": ".stryker-tmp"
+    "tempDirName": ".stryker-tmp",
+    "incremental": true,
+    "incrementalFile": "reports/stryker-incremental.json"
 }

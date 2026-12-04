@@ -6,7 +6,7 @@ overview](../system/overview.md) and the [requirements](../requirements.md).
 
 ## Version and status
 
-- **Architecture version:** `A0.2.3`.
+- **Architecture version:** `A0.2.4`.
 - **Status:** Approved for the stack and style in
   [FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style) and
   [FND-31](../decisions/project-foundation.md#fnd-31--package-versions), with the devbox
@@ -127,7 +127,7 @@ This is the layout built in I02, as in DeliveriesSimulator
 | `*.spec.ts`, beside the code they test | Unit and component tests | Implemented |
 | `*.testing.ts`, beside the code they stand in for | Helpers for those tests, such as a manual clock | Implemented |
 | `e2e/` | End-to-end tests | Implemented |
-| `scripts/` | Project tools: the public-safety check, and the specs for core purity and layer folders | Implemented |
+| `scripts/` | Project tools: the public-safety, offline and licence checks, with the list of shipped assets and their licences (`asset-licences.json`); the version report; the background mutation runner; and the specs for core purity and layer folders | Implemented |
 | `capacitor.config.ts`, `android/`, `ios/` | Capacitor configuration and the native projects for `io.ubigo.app` | Planned for I05 ([FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)) |
 
 ## Operational architecture constraints

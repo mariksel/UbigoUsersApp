@@ -1,5 +1,6 @@
 import type { CustomerId } from '../../domain/account/customer-id';
 import type { GroupOrder } from '../../domain/group-orders/group-order';
+import type { PlacedGroupOrderFailure } from '../../domain/group-orders/group-order-failure';
 import type { GroupOrderId } from '../../domain/group-orders/group-order-id';
 import type { OrderId } from '../../domain/system/ids/order-id';
 import type { Result } from '../../domain/system/results/result';
@@ -35,5 +36,12 @@ export class GroupOrdersOrderGroups extends OrderGroups {
     ): Promise<Result<null, GroupPlacingFailure>> {
         const marked = await this.groupOrders.markPlacedAs(host, groupOrderId, orderId);
         return doneOrNot(marked);
+    }
+
+    placedOrderFor(
+        member: CustomerId,
+        groupOrderId: GroupOrderId,
+    ): Promise<Result<OrderId, PlacedGroupOrderFailure>> {
+        return this.groupOrders.placedOrderFor(member, groupOrderId);
     }
 }

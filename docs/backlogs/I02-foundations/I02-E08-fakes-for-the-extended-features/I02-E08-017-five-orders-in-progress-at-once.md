@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-017` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -63,3 +63,10 @@ Module: Orders.
 - 2026-12-04 — Still In Progress. Closed: `DeliveryPartsApi.placeDelivery` checks the limit of
   five like checkout (U152, U210), a retry under its key given back whatever the count, with
   tests.
+- 2026-12-04 — Done. Every criterion holds: `DeliveryPartsApi.placeDelivery` checks the limit of
+  five like checkout, with tests, and the orders page marks its old rule Superseded. The screens
+  are I03-E06-003 (a sixth order refused) and I03-E07-006 (several orders in progress). From a
+  clean `npm ci` under Node 22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905
+  unit tests in 287 files, coverage 99.09% of statements, 96.17% of branches, 99.38% of functions
+  and 99.08% of lines, no architecture violation in 1,094 modules, and 110 end-to-end tests passing
+  in the installed Chrome, 25 skipped by viewport design; committed locally as `172c8bb`.

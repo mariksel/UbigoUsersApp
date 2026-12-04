@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-003` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -77,3 +77,13 @@ Module: Restaurants.
   counts for a new customer only and a member-only deal as an offer for a member only; a test
   compares the summaries with checkout quotes. The price filter takes several levels (U218),
   and shops, with no price level, never pass it (U219). Waiting for the full check.
+- 2026-12-04 — Done. Every criterion that needs no screen holds: each listing's offer summary is
+  summed up for the signed-in customer, within the builder's calls of U227, and
+  `offer-summary-quote.spec.ts` compares the summaries with checkout quotes; the price filter takes
+  several levels (U218), and shops never pass it (U219). The screens are I03-E25-002 (the offers
+  badge, places keeping their position) and I03-E25-004 (the dietary dishes highlighted on the
+  place's page). From a clean `npm ci` under Node 22.21.0 (npm 10.9.4), the full `npm run check`
+  passes in 413 s: 4,905 unit tests in 287 files, coverage 99.09% of statements, 96.17% of
+  branches, 99.38% of functions and 99.08% of lines, no architecture violation in 1,094 modules,
+  and 110 end-to-end tests passing in the installed Chrome, 25 skipped by viewport design;
+  committed locally as `172c8bb`.

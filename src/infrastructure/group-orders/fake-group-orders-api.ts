@@ -24,6 +24,7 @@ import type { IGroupMember } from '../../domain/group-orders/group-member';
 import type { AddToGroupFailure, CloseGroupFailure } from '../../domain/group-orders/group-order';
 import { GroupOrder } from '../../domain/group-orders/group-order';
 import { GroupOrderFailure } from '../../domain/group-orders/group-order-failure';
+import type { PlacedGroupOrderFailure } from '../../domain/group-orders/group-order-failure';
 import type { GroupOrderId } from '../../domain/group-orders/group-order-id';
 import type { IGroupRestaurant } from '../../domain/group-orders/group-restaurant';
 import type { JoinToken } from '../../domain/group-orders/join-token';
@@ -230,6 +231,27 @@ export class FakeGroupOrdersApi extends GroupOrdersApi implements IAccountDeleti
      * fake checks before it charges (FND-100): refused when it is not theirs to place, or was
      * placed as another order or cancelled. No session, and "fail the next call" is left alone.
      */
+    /**
+     * The order a group order was placed as, for one of its members, changing nothing (U231,
+     * U233): through it Orders lets the host's friends follow it. Like the other hooks, it does
+     * not use up Demo's "fail the next call"; the Orders call does.
+     */
+    async placedOrderFor(
+        customerId: CustomerId,
+        groupOrderId: GroupOrderId,
+    ): Promise<Result<OrderId, PlacedGroupOrderFailure>> {
+        const record = await this.store.get(groupOrderId);
+        if (record === undefined) {
+            return fail(GroupOrderFailure.NotFound);
+        }
+        const { groupOrder } = fromPersistedGroupOrder(record);
+        if (!groupOrder.isMember(customerId)) {
+            return fail(GroupOrderFailure.NotMember);
+        }
+        const { orderId } = groupOrder;
+        return orderId === null ? fail(GroupOrderFailure.NotPlaced) : succeed(orderId);
+    }
+
     async checkPlacingAs(
         host: CustomerId,
         groupOrderId: GroupOrderId,

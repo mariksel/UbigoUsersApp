@@ -131,8 +131,11 @@ test('the promotions and restaurants controls act, and a reset restores the samp
     await act(page, /^Hide /u, /^Done: Hide\.$/u);
 
     await page.getByRole('button', { name: 'Reset demo data' }).click();
+    // A reset goes Home and then reloads the app; the reload's load event shows it is done.
+    const reloaded = page.waitForEvent('load');
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await page.waitForURL('/');
+    await reloaded;
+    await expect(page).toHaveURL('/');
     await page.goto('/demo');
 
     await expect(shopsSwitch).toHaveAttribute('aria-checked', 'false');

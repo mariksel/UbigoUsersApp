@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-014` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -83,3 +83,11 @@ Module: Orders.
   leaving the parts as they were, and a warehouse addition leaving the fee. Adding is allowed
   from acceptance until the first pick-up in route order (U224). `credits.noAmount` cannot
   arise on an addition, as choosing no credits spends none; a test shows that.
+- 2026-12-04 — Done. Every criterion that needs no screen holds: each refusal on adding, the added
+  restaurant's deals, a code's exclusion and the 5-minute boundary have tests, and adding is
+  allowed from acceptance until the first pick-up (U224). The screens are I03-E13-006 (the new
+  time, and asking to confirm) and I03-E30-004 (Ubigo products from tracking). From a clean
+  `npm ci` under Node 22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905 unit
+  tests in 287 files, coverage 99.09% of statements, 96.17% of branches, 99.38% of functions and
+  99.08% of lines, no architecture violation in 1,094 modules, and 110 end-to-end tests passing in
+  the installed Chrome, 25 skipped by viewport design; committed locally as `172c8bb`.

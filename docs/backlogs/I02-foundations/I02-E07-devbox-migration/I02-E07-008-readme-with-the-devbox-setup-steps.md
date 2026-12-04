@@ -4,9 +4,9 @@
 | --- | --- |
 | ID | `I02-E07-008` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | Proposed |
+| Status | In Progress |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
 | Completed | Not completed |
@@ -44,3 +44,18 @@ the design entry point rather than repeating it.
 ## Status history
 
 - 2026-12-04 — Created as Proposed.
+- 2026-12-04 — In Progress. `README.md` says what the app is and that it is under the MIT licence;
+  lists Node 22.21 with npm, the offline mirror and Chrome; says the app and its tests run offline;
+  gives the steps to install, run the app in Chrome, run `npm run check` and the end-to-end tests,
+  and run mutation testing in the background; its links resolve, and the public-safety check
+  passes. Missing: it links `docs/design/README.md`, not `docs/README.md`; it still says the
+  customer pays the driver in cash, while FND-79 adds cards, and its demo page paragraph names only
+  the first controls; and following it on a clean clone in the devbox is part of the devbox run
+  (I02-E07-009), which awaits the user's decision at I02-E09.
+- 2026-12-04 — Still In Progress. Closed: the README links `docs/README.md`; says the
+  customer pays by card, in cash or with credits; names every Demo control briefly, with a link
+  to the developer controls table of the fake backend page; adds `npm run report:versions` and
+  `npm run check` to the setup steps; and describes the `.env` and agent-file checks, the list of
+  shipped assets and their licences, and how a stopped mutation run resumes. Every link resolves,
+  and the public-safety check passes. Remaining: following it on a clean clone in the devbox,
+  part of the devbox run (I02-E07-009).

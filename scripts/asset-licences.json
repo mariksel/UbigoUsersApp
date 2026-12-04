@@ -1,0 +1,41 @@
+{
+    "$comment": "Every font, image and icon file the repository ships, by folder (ending in /) or by file, with its licence and where it comes from. scripts/check-licences.mjs fails on such a file that no entry covers, on an entry that covers nothing, on a copyleft licence, and on a licence file that does not hold the licence named. The Poppins font's SIL Open Font License is acceptable (FND-100, answering U231). LicenseRef-Ubigo-brand marks the Ubigo brand's own logo, which is under no open licence.",
+    "assets": [
+        {
+            "path": "public/fonts/poppins/",
+            "licence": "OFL-1.1",
+            "licenceFile": "public/fonts/poppins/OFL.txt",
+            "source": "Poppins, by the Poppins Project Authors, bundled so the app needs no network (FND-13, I02-E03-001)"
+        },
+        {
+            "path": "public/brand/",
+            "licence": "LicenseRef-Ubigo-brand",
+            "source": "The Ubigo logos, copied unchanged from docs/design/brand/ (design system, Brand assets)"
+        },
+        {
+            "path": "public/favicon.svg",
+            "licence": "LicenseRef-Ubigo-brand",
+            "source": "The green ub of the Ubigo mark, recoloured to the brand green (design system, FND-53)"
+        },
+        {
+            "path": "docs/design/brand/",
+            "licence": "LicenseRef-Ubigo-brand",
+            "source": "The Ubigo logos, from the brand folder (O-4), renamed and otherwise unchanged"
+        },
+        {
+            "path": "public/illustrations/",
+            "licence": "MIT",
+            "source": "Flat food illustrations drawn for this project, 13 for the mockups and 6 for the app (design system, FND-53)"
+        },
+        {
+            "path": "src/ui/system/components/icon/icon-shapes.ts",
+            "licence": "MIT",
+            "source": "Outline icons on a 24 px grid, drawn for this project (design system, FND-44, FND-53)"
+        },
+        {
+            "path": "docs/design/ui/mockups/screenshots/",
+            "licence": "MIT",
+            "source": "Screenshots of this project's own mockups, rendered with Playwright (mockups README)"
+        }
+    ]
+}

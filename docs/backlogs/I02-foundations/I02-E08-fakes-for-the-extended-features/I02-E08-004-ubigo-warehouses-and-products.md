@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-004` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -79,3 +79,13 @@ warehouses as the store's locations with stock (FND-99); the warehouse stop is i
   gives the products to suggest on the cart, checkout and tracking screens, those a warehouse in
   range has in stock; which ones each screen shows stays with I03-E30. Still needs a decision:
   the warehouse part's Preparing status against U161.
+- 2026-12-04 — Done. Every criterion that needs no screen holds: `ubigoSuggestions` gives the
+  products to suggest, and the warehouse part has no status of its own (U217), its ready time being
+  `null`. How the warehouse nearest the route is measured, and what happens when no one warehouse
+  has every product, stay the builder's call, for approval at I02-E09. The screens are I03-E30-002
+  (the store), I03-E30-003 (suggestions in the cart and checkout) and I03-E30-004 (adding from
+  tracking). From a clean `npm ci` under Node 22.21.0 (npm 10.9.4), the full `npm run check` passes
+  in 413 s: 4,905 unit tests in 287 files, coverage 99.09% of statements, 96.17% of branches,
+  99.38% of functions and 99.08% of lines, no architecture violation in 1,094 modules, and 110
+  end-to-end tests passing in the installed Chrome, 25 skipped by viewport design; committed
+  locally as `172c8bb`.

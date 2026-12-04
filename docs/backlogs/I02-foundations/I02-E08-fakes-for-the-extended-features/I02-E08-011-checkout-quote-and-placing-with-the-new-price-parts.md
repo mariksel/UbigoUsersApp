@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-011` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -79,3 +79,11 @@ Module: Orders.
 - 2026-12-04 — Still In Progress. Closed: tests for `payment.cardExpired` (nothing made, credits
   back), `order.tipNotOffered` on quoting and placing a pickup, the receipt under "fail the next
   call", and the 18+ mark on the quote's and the order's lines.
+- 2026-12-04 — Done. Every criterion that needs no screen holds: tests cover `payment.cardExpired`,
+  `order.tipNotOffered`, the receipt under "fail the next call" and the 18+ mark on the quote's and
+  the order's lines. The screens are I03-E06-002 (the price breakdown), I03-E08-002 (the receipt
+  summary, with no fiscal invoice) and I03-E23-004 (a tip after delivery). From a clean `npm ci`
+  under Node 22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905 unit tests in
+  287 files, coverage 99.09% of statements, 96.17% of branches, 99.38% of functions and 99.08% of
+  lines, no architecture violation in 1,094 modules, and 110 end-to-end tests passing in the
+  installed Chrome, 25 skipped by viewport design; committed locally as `172c8bb`.

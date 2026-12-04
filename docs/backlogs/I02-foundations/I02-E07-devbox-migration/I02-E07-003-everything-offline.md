@@ -4,9 +4,9 @@
 | --- | --- |
 | ID | `I02-E07-003` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | Proposed |
+| Status | In Progress |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
 | Completed | Not completed |
@@ -45,3 +45,17 @@ item proves the whole app and its tooling need no network, and keeps it so.
 ## Status history
 
 - 2026-12-04 — Created as Proposed.
+- 2026-12-04 — In Progress. Built: `npm run check:offline` (`scripts/check-offline.mjs`, with its
+  spec) fails on a remote URL in the app, its tests or their configs, and runs in `npm run check`
+  (1,210 files, no remote URL); no HTTP client or third-party SDK is used, the fakes being the only
+  backends; and an end-to-end test aborts every request outside the local server while Poppins
+  loads. Missing: that test covers the home page only, not every route; and the runs with the
+  network turned off, part of the devbox run (I02-E07-009), which awaits the user's decision at
+  I02-E09.
+- 2026-12-04 — Still In Progress. Closed: `e2e/offline.spec.ts` takes the routes from
+  `src/ui/shell/routes.ts` itself, 16 with the catch-all, places the sample order, opens each
+  route at the phone, tablet and desktop sizes, and aborts and records any request outside the
+  local server, failing on it. It passes at all three sizes in the passing `npm run check`
+  (438 s), and failed as it should when local SVG files were counted as outside for a trial
+  run. The code style page and the roadmap say what was built. Remaining: the runs with the
+  network turned off, part of the devbox run (I02-E07-009).

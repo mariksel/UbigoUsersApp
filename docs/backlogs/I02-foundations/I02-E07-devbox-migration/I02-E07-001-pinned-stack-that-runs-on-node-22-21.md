@@ -70,3 +70,8 @@ added (FND-94, FND-33).
   two criteria; it is not part of `npm run check`, as it reads the registry. Against the npm
   registry it flags none of the 37 direct dependencies or the 1,017 installed versions, pinned on
   2026-12-04. Still to do: `npm ci` from the devbox's offline mirror (I02-E07-009).
+- 2026-12-04 — Still In Progress. Simulated: Node 22.21.0 on Windows, clean `npm ci` and
+  `npm run check` pass; the run on the devbox itself awaits the user's decision at I02-E09. From a
+  clean install, `npm ci` took 71 s and `npm run check` 413 s, the production build inside its
+  end-to-end step; `npm run report:versions` flags none of the 37 direct dependencies or the 1,017
+  installed versions. Still to do: `npm ci` from the devbox's offline mirror (I02-E07-009).

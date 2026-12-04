@@ -1,11 +1,12 @@
 # Ubigo Users App
 
 The customer app of the Ubigo food-delivery platform in Albania. A customer chooses a delivery
-address, finds a restaurant, orders food, pays the driver in cash, and follows the order until it
-arrives. It is an Angular web app that runs in Chrome. Every outside service, the backend
-included, is an in-app fake, so the app and all its tests run fully offline.
+address, finds a restaurant, orders food, pays by card, in cash or with credits, and follows the
+order until it arrives. It is an Angular web app that runs in Chrome. Every outside service, the
+backend included, is an in-app fake, so the app and all its tests run fully offline.
 
-The design, the decisions and the backlog are in [docs/design/README.md](docs/design/README.md).
+The documentation, with the design, the decisions and the backlog, starts at
+[docs/README.md](docs/README.md).
 
 ## Licence
 
@@ -29,6 +30,18 @@ command below works offline once the dependencies are installed.
 
 3. Make sure Google Chrome is installed. The end-to-end tests run in the machine's installed
    Chrome (Playwright's `chrome` channel), so no browser is downloaded.
+4. Check that the mirror served the pinned versions, each allowing Node 22.21, as in
+   [Checking the pinned versions](#checking-the-pinned-versions):
+
+   ```sh
+   npm run report:versions
+   ```
+
+5. Run every check, the end-to-end tests included, to confirm the setup:
+
+   ```sh
+   npm run check
+   ```
 
 ## Running the app
 
@@ -49,9 +62,18 @@ The build goes to `dist/`, and the preview serves it at `http://localhost:4173`.
 ### The demo page
 
 The app keeps its fake backend's data in the browser. The demo page, at `/demo`, holds the
-developer controls of that fake backend: sign in as the demo customer, whose phone number is the
-dummy `+355 69 000 0001`, place a sample order, fill or empty the cart, move an order to its next
-status, change the simulated clock's speed, show the last SMS code, and reset the demo data.
+developer controls of that fake backend. The first ones sign in as the demo customer, whose phone
+number is the dummy `+355 69 000 0001`, show the last SMS code or end the session; place the
+sample order, fill or empty the cart; advance an order, decline the next one or cancel one as
+support; move the driver on and send the support reply now; set the simulated clock's speed; make
+the next call fail; and reset the demo data. Those of the extended features place a sample
+combined, scheduled or pickup order and answer its parts; make a delivery late, find an item sold
+out, mark a pickup collected or fail the ID check; write as the driver; refuse the next card
+charge or make a card refund arrive; start, end or renew a membership; expire credits or grant
+goodwill; add a promo code or a stamp; list the sample shops and set a warehouse's stock; reply to
+or hide a review; act as a friend in a group order; and approve a problem refund. What each does
+is in the
+[developer controls](docs/design/integrations/fake-backend.md#developer-controls) table.
 `/demo/components` shows the design system's components on sample data.
 
 ## Scripts
@@ -62,7 +84,7 @@ status, change the simulated clock's speed, show the last SMS code, and reset th
 | `npm run build` | Builds the app into `dist/` |
 | `npm run preview` | Serves the built app |
 | `npm run check` | Runs every check below, in order, stopping at the first that fails |
-| `npm run check:public-safety` | Fails on text that looks private in any file git would publish |
+| `npm run check:public-safety` | Fails on text that looks private in any file git would publish, on a `.env` file anywhere outside `node_modules`, and on an agent, skill or workflow file git tracks |
 | `npm run check:offline` | Fails when the app, its tests or its configs name a remote URL |
 | `npm run check:format` | Prettier's format check; `npm run format` fixes the format |
 | `npm run check:styles` | Stylelint on the app's CSS |
@@ -72,7 +94,7 @@ status, change the simulated clock's speed, show the last SMS code, and reset th
 | `npm run test` | The unit tests, with Vitest |
 | `npm run test:coverage` | The unit tests, failing below the coverage thresholds |
 | `npm run test:e2e` | The end-to-end tests, with Playwright, in Chromium, on a production build |
-| `npm run check:licences` | Fails when an installed package is under a copyleft licence |
+| `npm run check:licences` | Fails when an installed package or a shipped font, image or icon is under a copyleft licence, or names none |
 | `npm run report:versions` | Lists each dependency's version, publish date and Node range |
 | `npm run test:mutation` | Mutation testing with Stryker, in the foreground |
 | `npm run test:mutation:background` | Starts mutation testing in the background |
@@ -83,9 +105,16 @@ What each check enforces is on the
 
 `npm run check:licences`, part of `npm run check`, reads every package in `node_modules`, for
 production and development, and fails on a GPL, LGPL, AGPL, EPL, EUPL, CDDL, CC-BY-SA or SSPL
-licence. A copyleft package that has been reviewed and accepted is listed, with its reason, in
-`scripts/licence-exceptions.json`. The script reports the bundled fonts apart, since they are not
-npm packages.
+licence, or on a package that names no licence. Such a package that has been reviewed and
+accepted is listed, with its reason, in `scripts/licence-exceptions.json`. The fonts, images and icons the repository ships are not npm
+packages: `scripts/asset-licences.json` lists each, by folder or file, with its licence and
+source, and the audit fails on one it does not list. The Poppins font's SIL Open Font License is
+accepted.
+
+`npm run check:public-safety`, also part of `npm run check`, fails on a `.env` file anywhere in
+the working folder outside `node_modules`, even one git ignores, and git ignores `.env*`. It also
+fails when git tracks `AGENTS.md`, `GEMINI.md`, `.cursorrules`, any `SKILL.md`, or a file in
+`.claude/`, `.cursor/` or `.github/workflows/`; `CLAUDE.md` stays.
 
 ## Checking the pinned versions
 
@@ -144,5 +173,14 @@ npm run test:mutation:background -- --mutate src/domain/orders/order.ts
 A `--mutate` option replaces the configured list in `stryker.config.json`, including the patterns
 that leave out the tests, so name source files only.
 
+Stryker runs in incremental mode: it keeps each mutant's result in
+`reports/stryker-incremental.json`, and the next run tests only the mutants whose code or tests
+changed or that have no result kept. A run that stops before it finishes therefore resumes where
+it stopped when it is started again; the status command says so. To test every mutant again,
+start it with `npm run test:mutation:background -- --force`.
+
 To stop a run, end the process named in `stryker.pid` and the processes it started: on Linux,
-`kill -- -<pid>` ends its whole process group; on Windows, `taskkill /PID <pid> /T /F`.
+`kill -- -<pid>` ends its whole process group, and Stryker saves the results so far before it
+exits. On Windows, `taskkill /PID <pid> /T /F` stops it at once, without saving them, so the next
+run starts from the results of the last run that saved any. A hard stop on Linux, `kill -9`, is
+the same.

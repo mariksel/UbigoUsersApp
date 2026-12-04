@@ -281,6 +281,8 @@ export const DEMO_TEXT = {
         'groupOrder.hostCannotLeave': 'The host cannot leave, only cancel',
         'groupOrder.notYours': 'The line is another member’s',
         'groupOrder.lineNotFound': 'There is no such line in the group order',
+        'groupOrder.notMember': 'The customer is not in the group order',
+        'groupOrder.notPlaced': 'The host has not placed the group order yet',
         'problemReport.notFound': 'There is no such problem report',
         'problemReport.notDelivered': 'The order is not delivered yet',
         'problemReport.windowClosed': 'More than 24 hours have passed since the delivery',

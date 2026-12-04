@@ -3,10 +3,16 @@ import type {
     AddOnPaymentFailure,
     AddToDeliveryFailure,
     CancelPartFailure,
+    FollowGroupOrderFailure,
     PlaceDeliveryFailure,
 } from '../../application-core/orders/delivery-parts-api';
 import { DeliveryPartsApi } from '../../application-core/orders/delivery-parts-api';
-import type { IAddOnQuote, IDeliveryParts } from '../../application-core/orders/delivery-parts';
+import type {
+    IAddOnQuote,
+    IDeliveryParts,
+    IGroupOrderProgress,
+} from '../../application-core/orders/delivery-parts';
+import type { GroupOrderId } from '../../domain/group-orders/group-order-id';
 import type {
     IAddOnRequest,
     IAddToDeliveryRequest,
@@ -64,6 +70,8 @@ import {
 } from './delivery-rules';
 import { deliveryTimelineOf } from './delivery-timeline';
 import type { FakeOrdersApi, IOrderToStore } from './fake-orders-api';
+import type { OrderGroups } from './order-groups';
+import { snapshotAt } from './order-snapshots';
 import { statusAt } from './order-timeline';
 import { ORDERS_STORE } from './orders-store';
 import type { IStoredOrder } from './persisted-order';
@@ -203,6 +211,7 @@ export class FakeDeliveryPartsApi extends DeliveryPartsApi {
         private readonly clock: Clock,
         private readonly random: RandomSource,
         private readonly routes: RoutePlanner,
+        private readonly groups: OrderGroups,
     ) {
         super();
         this.store = backend.store(DELIVERY_PARTS_STORE);
@@ -272,6 +281,39 @@ export class FakeDeliveryPartsApi extends DeliveryPartsApi {
         }
         const parts = await this.partsOf(found.value);
         return succeed(parts);
+    }
+
+    async getGroupOrderProgress(
+        groupOrderId: GroupOrderId,
+    ): Promise<Result<IGroupOrderProgress, FollowGroupOrderFailure>> {
+        const failure = this.backend.takeNetworkFailure();
+        if (failure !== undefined) {
+            return failure;
+        }
+        const customerId = await this.orders.currentCustomer();
+        if (customerId === undefined) {
+            return fail(AccountFailure.SessionEnded);
+        }
+        const placed = await this.groups.placedOrderFor(customerId, groupOrderId);
+        if (!placed.isOk) {
+            return placed;
+        }
+        const stored = await this.orders.storedOrder(placed.value);
+        if (stored === undefined) {
+            return fail(OrderFailure.NotFound);
+        }
+        const delivery = await this.partsOf(stored);
+        const snapshot = snapshotAt(stored, delivery.asOf);
+        const progress: IGroupOrderProgress = {
+            groupOrderId,
+            orderId: delivery.orderId,
+            status: snapshot.version.status(),
+            estimatedDeliveryAt: delivery.estimatedDeliveryAt,
+            parts: delivery.parts,
+            asOf: delivery.asOf,
+        };
+        const frozen = Object.freeze(progress);
+        return succeed(frozen);
     }
 
     async cancelPart(

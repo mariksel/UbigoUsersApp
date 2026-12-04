@@ -1,4 +1,4 @@
 {
-    "$comment": "Copyleft packages reviewed and accepted, each with its name, its licence as its package.json names it, and the reason. scripts/check-licences.mjs reads this list.",
+    "$comment": "Copyleft packages, and packages that name no licence, reviewed and accepted, each with its name, its licence as its package.json names it (left out when it names none), and the reason. scripts/check-licences.mjs reads this list.",
     "exceptions": []
 }

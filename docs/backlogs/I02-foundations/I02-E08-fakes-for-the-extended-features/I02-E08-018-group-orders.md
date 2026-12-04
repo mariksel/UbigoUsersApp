@@ -78,3 +78,13 @@ for the shared cart; Orders uses it when the host places the order.
   handles a failed `markPlaced`: a refusal (`groupOrder.notFound`, `notHost`, `closed`) makes
   nothing, and if marking fails after the order is made it is withdrawn and the money given
   back (the builder's call), with tests.
+- 2026-12-04 — Still Done; the full check it left to I02-E09 has run. From a clean `npm ci` under
+  Node 22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905 unit tests in 287
+  files, coverage 99.09% of statements, 96.17% of branches, 99.38% of functions and 99.08% of
+  lines, no architecture violation in 1,094 modules, and 110 end-to-end tests passing in the
+  installed Chrome, 25 skipped by viewport design; committed locally as `172c8bb`. How friends read
+  the placed order's live status is still open, on the open decisions page, for the user's answer
+  at I02-E09.
+- 2026-12-04 — Still Done. How friends read the placed order's live status is settled (U231,
+  U233) and built: members follow it through Orders' `getGroupOrderProgress`, read only, with
+  tests; it is no longer open.

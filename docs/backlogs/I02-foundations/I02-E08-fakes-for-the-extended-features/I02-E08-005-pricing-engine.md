@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-005` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -96,3 +96,11 @@ Module: Orders.
   a delivery placed directly, through checkout, after a part drops, and with Ubigo products
   added has the fee of checkout's bill, with tests. The warehouse part has no status of its own
   (U217), and Ubigo's store refuses pickup as `order.pickupNotOffered` (U220).
+- 2026-12-04 — Done. Every criterion that needs no screen holds: `pricesOfParts` adds nothing for a
+  warehouse part, so every way of placing gives checkout's fee; the fee when only Ubigo products
+  remain was settled by U205 and is built; Ubigo's store refuses pickup (U220). Showing the fees
+  and the tip's choices is I03-E23. From a clean `npm ci` under Node 22.21.0 (npm 10.9.4), the full
+  `npm run check` passes in 413 s: 4,905 unit tests in 287 files, coverage 99.09% of statements,
+  96.17% of branches, 99.38% of functions and 99.08% of lines, no architecture violation in 1,094
+  modules, and 110 end-to-end tests passing in the installed Chrome, 25 skipped by viewport design;
+  committed locally as `172c8bb`.

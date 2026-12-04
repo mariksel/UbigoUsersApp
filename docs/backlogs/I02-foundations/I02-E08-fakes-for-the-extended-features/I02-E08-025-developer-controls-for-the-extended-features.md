@@ -84,3 +84,10 @@ Module: Demo.
   code from the text catalogue, with the code in brackets; and "Make a card refund arrive now"
   is built (U216). Remaining: the user's approval of the list of controls, and no automated
   axe audit, since the project has no such package.
+- 2026-12-04 — Still In Progress, awaiting the user's approval at I02-E09. Every other criterion
+  holds, the end-to-end test that drives each control among them. From a clean `npm ci` under Node
+  22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905 unit tests in 287 files,
+  coverage 99.09% of statements, 96.17% of branches, 99.38% of functions and 99.08% of lines, no
+  architecture violation in 1,094 modules, and 110 end-to-end tests passing in the installed
+  Chrome, 25 skipped by viewport design; committed locally as `172c8bb`. The list of controls is
+  put to the user at the gate (U229).

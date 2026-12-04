@@ -81,3 +81,9 @@ Module: System, through each module's fake.
   (`reviews` seed version 3); and a sample problem report waits for review
   (`problem-reports` seed version 2). The mockups' prices and screens are unchanged. Remaining:
   the user's approval of the sample data, the builder's call.
+- 2026-12-04 — Still In Progress, awaiting the user's approval at I02-E09. Every other criterion
+  holds. From a clean `npm ci` under Node 22.21.0 (npm 10.9.4), the full `npm run check` passes in
+  413 s: 4,905 unit tests in 287 files, coverage 99.09% of statements, 96.17% of branches, 99.38%
+  of functions and 99.08% of lines, no architecture violation in 1,094 modules, and 110 end-to-end
+  tests passing in the installed Chrome, 25 skipped by viewport design; committed locally as
+  `172c8bb`. The sample data is put to the user at the gate (U229).

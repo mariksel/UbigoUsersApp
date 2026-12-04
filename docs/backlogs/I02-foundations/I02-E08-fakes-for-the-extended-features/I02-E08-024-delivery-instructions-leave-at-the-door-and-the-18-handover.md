@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-024` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented; Planned |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -78,3 +78,12 @@ Module: Addresses and Orders.
 - 2026-12-04 — Still In Progress. An approved 18+ substitute is ID-checked at handover like any
   18+ line, and an 18+ substitute is offered only to a customer who confirmed their age (U230),
   with tests.
+- 2026-12-04 — Done. Every criterion that needs no screen holds: tests cover the money after a
+  failed ID check, refunded on a card order and off the cash due on a cash order, and 18+
+  substitutes follow U230. Where leave at the door is remembered was since settled by U209, each
+  saved address's last choice, and is built. The screens are I03-E06-003 (the age confirmation),
+  I03-E24-004, I03-E28-002 (instructions) and I03-E28-003 (leave at the door). From a clean
+  `npm ci` under Node 22.21.0 (npm 10.9.4), the full `npm run check` passes in 413 s: 4,905 unit
+  tests in 287 files, coverage 99.09% of statements, 96.17% of branches, 99.38% of functions and
+  99.08% of lines, no architecture violation in 1,094 modules, and 110 end-to-end tests passing in
+  the installed Chrome, 25 skipped by viewport design; committed locally as `172c8bb`.

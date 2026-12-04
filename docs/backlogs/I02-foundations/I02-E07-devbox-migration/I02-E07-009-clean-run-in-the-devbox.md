@@ -4,7 +4,7 @@
 | --- | --- |
 | ID | `I02-E07-009` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | Proposed |
+| Status | In Progress |
 | Priority | High |
 | Evidence | Approved; Planned |
 | Created | 2026-12-04 |
@@ -45,3 +45,10 @@ until now, so scripts must also work on Linux.
 ## Status history
 
 - 2026-12-04 — Created as Proposed.
+- 2026-12-04 — In Progress. Simulated: Node 22.21.0 on Windows, clean `npm ci` and `npm run check`
+  pass; the run on the devbox itself awaits the user's decision at I02-E09. From a clean `npm ci`
+  (71 s), `npm run check` passed in 413 s, the production build inside its end-to-end step. The
+  helper scripts start Node directly, with no shell syntax, but have not run on Linux. Still to do
+  in the devbox, on a clean clone, following the README, with no network: `npm ci` from the mirror,
+  `npm run build`, `npm run check` and a background mutation run, each timed, and the app in Chrome
+  from the dev server and the production build.
