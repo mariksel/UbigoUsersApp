@@ -5,7 +5,7 @@ Each module has its own page, created from the [module template](_module-templat
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** The capabilities are the first-release scope approved in
   [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope), from the journey in
   [P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release), with the
@@ -17,8 +17,8 @@ Each module has its own page, created from the [module template](_module-templat
   ([FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)).
   Implemented in the foundations initiative (I02): every module has its folders, and the
   architecture check enforces the graph below. The edge from Ratings to Restaurants was added in
-  I02 and is **Proposed (builder's call)**, pending the I02 stage gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  I02 and is **Approved (FND-53)** at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
   The [implementation roadmap](../roadmap/implementation-roadmap.md) says which initiative builds
   each part.
 
@@ -75,8 +75,8 @@ capability must do.
 ## Dependency graph
 
 Each module, what it uses, and why. Proposed on 2026-12-03 and **Approved (FND-44)** at the I01
-stage gate, except the Ratings ──> Restaurants edge, added in I02 and **Proposed (builder's
-call)** until the I02 stage gate. The architecture check reads this block, as
+stage gate, except the Ratings ──> Restaurants edge, added in I02 and **Approved (FND-53)** at
+the I02 stage gate. The architecture check reads this block, as
 DeliveriesSimulator's does
 ([O-1](../decisions/project-foundation.md#o-1--deliveriessimulator-stack-and-style)), so keep its
 format: a module's name on its own line, then one indented line per module it uses.
@@ -116,7 +116,7 @@ Every module uses System. Besides it, System, Account, Restaurants and Maps use 
 
 Three consequences of the graph. The first two are **Approved (FND-44)**; the third applies
 [FND-37](../decisions/project-foundation.md#fnd-37--public-restaurant-ratings) and is
-**Proposed (builder's call)**, pending the I02 stage gate:
+**Approved (FND-53)** at the I02 stage gate:
 
 - **A place is a System value.** Restaurants finds the restaurants that deliver to an address, but
   may use neither Addresses nor Maps. So the plain position, latitude and longitude, is a System

@@ -5,8 +5,8 @@ export const SUPPORT_TEXT = {
     general: 'Ubigo support',
     generalText: 'Questions about the app or your account',
     aboutOrder: (orderNumber: number, restaurant: string): string =>
-        `Order #${orderNumber} · ${restaurant}`,
-    chatAboutOrder: (orderNumber: number): string => `Chat about order #${orderNumber}`,
+        `Order UB-${orderNumber} · ${restaurant}`,
+    chatAboutOrder: (orderNumber: number): string => `Chat about order UB-${orderNumber}`,
     noMessages: 'No messages yet',
     youWrote: (text: string): string => `You: ${text}`,
     empty: 'Write to us and Ubigo support will reply here.',

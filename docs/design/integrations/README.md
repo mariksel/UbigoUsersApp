@@ -6,7 +6,7 @@ is designed in [fake backend](fake-backend.md).
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** Approved: every outside service is a port with a fake until its real provider is
   chosen in I05
   ([FND-21](../decisions/project-foundation.md#fnd-21--how-the-backend-is-mocked),
@@ -96,7 +96,7 @@ screens for them are built now:
 **Approved
 ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)):**
 the code's names replace the `auth.signedOut` and `auth.codeInvalid` that I01 gave as examples.
-Each module page lists the codes its port returns, as **Proposed (builder's call)**.
+Each module page lists the codes its port returns, as **Approved (FND-53)**.
 - **A device permission refused** (location, notifications): a typed result each port names; the
   fakes always grant.
 

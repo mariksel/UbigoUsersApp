@@ -14,8 +14,8 @@ export const DEMO_TEXT = {
         none: 'No order is in progress.',
         refresh: 'Refresh the list',
         choose: 'Choose an order',
-        label: (number: number, restaurant: string, status: string): string =>
-            `#${number} · ${restaurant} · ${status}`,
+        label: (number: string, restaurant: string, status: string): string =>
+            `${number} · ${restaurant} · ${status}`,
         advance: 'Advance to the next step',
         cancelAsSupport: 'Cancel as support',
         moveDriverOn: 'Move the driver on',

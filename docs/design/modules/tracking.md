@@ -5,7 +5,7 @@ map, and the estimated arrival.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** The port and its fake with the simulated driver are Implemented in I02
   ([I02-E04-009](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-009-tracking-fake-with-driver-movement.md));
   the tracking screen, read-only, is Implemented in I02
@@ -19,10 +19,10 @@ map, and the estimated arrival.
   the [module map](README.md). The port and its fake, with the simulated driver, are built in the
   foundations initiative (I02), the screens in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details first
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -54,7 +54,7 @@ Serves [order tracking](../requirements.md#order-tracking).
   - The estimated arrival is a time of day, worked out by the backend from the preparation time and
     the route, and updated as the driver moves.
   - Positions arrive every few seconds; between them, the screen moves the driver smoothly.
-- **Proposed (builder's call):**
+- **Approved (FND-53):**
   - In the fake, the estimated arrival is the time of the order's delivered step, planned when
     it is placed. It changes only when Demo advances the order or moves the driver on, since the
     simulated driver keeps to the plan. It is `null` once the order has ended.
@@ -64,7 +64,7 @@ Serves [order tracking](../requirements.md#order-tracking).
     an order passes Orders' `order.notFound` and Account's `session.ended` through. They keep the
     names the code uses
     ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
-- **Proposed (builder's call)**, the read-only tracking screen of I02
+- **Approved (FND-53)**, the read-only tracking screen of I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
   - The screen is Tracking's tracking panel, which Orders' order page shows for an order in
     progress through `OrderParts`, bound by the route

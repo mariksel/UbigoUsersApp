@@ -5,7 +5,7 @@ status, and the history, receipt and reorder after it.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.2`.
 - **Status:** The port, its fake with the simulated progress, and reorder are Implemented in I02
   ([I02-E04-008](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-008-orders-fake.md));
   checkout, the orders list, the order page and the receipt are Implemented read-only in I02
@@ -23,10 +23,10 @@ status, and the history, receipt and reorder after it.
   simulated progress, are built in the foundations initiative (I02), the screens and use cases in
   I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details first
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -96,7 +96,7 @@ Serves [checkout](../requirements.md#checkout), [order tracking](../requirements
   - The receipt shows the restaurant, the items with options, the delivery fee, the total paid in
     cash, the address and the times.
   - Several orders can be in progress at once; the app does not limit it.
-- **Proposed (builder's call):**
+- **Approved (FND-53):**
   - The quote also gives the delivery time as a range counted from acceptance, such as 25–35
     min, as discovery shows it ([Restaurants](restaurants.md)).
   - Reorder is a pure step, `reorderCart(order, restaurant, menu)`, which gives the new cart at
@@ -122,7 +122,7 @@ Serves [checkout](../requirements.md#checkout), [order tracking](../requirements
 - Checkout asks for a full delivery address even while the other screens browse at the device's
   location
   ([FND-52](../decisions/project-foundation.md#fnd-52--with-no-address-chosen-browse-at-the-devices-location)).
-- **Proposed (builder's call)**, the read-only screens of I02
+- **Approved (FND-53)**, the read-only screens of I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)),
   where they differ from the approved mockups or the mockups leave them open:
   - Checkout shows no map above the address, as the mockup does, since Orders may not use Maps.
@@ -181,5 +181,5 @@ abstract class OrdersApi {
 | `src/application-core/orders/` | The `OrdersApi` port, its requests and results, and `reorderCart` | Implemented |
 | `src/application/orders/` | Use cases: quote, place, cancel, history, receipt, reorder | Planned for I03 |
 | `src/infrastructure/orders/` | `FakeOrdersApi`, the timeline and pricing rules, `RidePlanner`, the sample past order, the `orders` store and the persisted order | Implemented |
-| `src/ui/orders/` | Read-only: checkout, the orders list, the order page with its `OrderParts` slot for the tracking panel and the rating form, the receipt, their view functions, and `OrderStripFeed`, which fills the shell's order strip with the newest order in progress | Implemented read-only; actions Planned for I03 |
+| `src/ui/orders/` | Read-only: checkout, the orders list, the order page with its `OrderParts` slot for the tracking panel and the rating form, the receipt, their view functions, and `OrderStripFeed`, which fills the shell's order strip with the newest order in progress; the shell's `App` starts it as the app opens, and starting it again does nothing; `order-format.ts`, with `orderNumberText`, the `UB-…` number the orders screens and the Demo page show | Implemented read-only; actions Planned for I03 |
 | `src/ui/system/text/checkout-text.ts`, `order-screens-text.ts` | The checkout's and the order screens' words, two of the text catalogue's per-module files | Implemented |

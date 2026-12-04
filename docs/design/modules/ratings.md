@@ -5,7 +5,7 @@ restaurant's public rating.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** The port and its fake are Implemented in I02
   ([I02-E04-010](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-010-ratings-fake.md));
   the rating form, read-only, is Implemented in I02
@@ -17,10 +17,10 @@ restaurant's public rating.
   what a rating holds is Approved (FND-44). The port and its fake are built in the foundations
   initiative (I02), the screens in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details first
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -57,19 +57,19 @@ Serves [after delivery](../requirements.md#after-delivery) (rate).
   restaurant's tally, which the Restaurants fake owns (`FakeRatingTallies`) and adds to the seeded
   ratings ([fake backend](../integrations/fake-backend.md#sample-data)). Ratings uses Restaurants
   for this; Restaurants never reads ratings ([module map](README.md#dependency-graph); the edge is
-  **Proposed (builder's call)**, pending the I02 stage gate).
-- **Proposed (builder's call):** the failure codes are `rating.notDelivered` (the order is not
+  **Approved (FND-53)** at the I02 stage gate).
+- **Approved (FND-53):** the failure codes are `rating.notDelivered` (the order is not
   delivered: declined, cancelled or still in progress), `rating.alreadyRated` and
   `rating.commentTooLong` (over 500 characters). Orders' `order.notFound` and Account's
   `session.ended` pass through unchanged, as reading the order gives them. They keep the names the
   code uses
   ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
   A comment is trimmed, and a blank one is kept as none.
-- **Proposed (builder's call):** deleting the account erases the customer's ratings
+- **Approved (FND-53):** deleting the account erases the customer's ratings
   ([Account](account.md#key-business-rules)). Ratings does not use Account, so the composition
   root adapts the Ratings fake to Account's deletion hook; Ratings' hook runs after Orders' and
   Addresses' and before Support's, and never stops the deletion.
-- **Proposed (builder's call)**, the read-only rating form of I02
+- **Approved (FND-53)**, the read-only rating form of I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
   the form shows on a delivered order's page, from Orders' order page through `OrderParts`,
   bound by the route ([UI](../ui/README.md#parts-from-other-modules)), since Orders may not use

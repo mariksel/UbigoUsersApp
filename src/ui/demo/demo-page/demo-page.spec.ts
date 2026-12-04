@@ -163,7 +163,7 @@ describe('the demo page', () => {
     it('lists the orders in progress, the first chosen', async () => {
         const { element } = await renderPage();
 
-        const chosen = button(element, '#1042 · Pizzeria Vesa · Preparing');
+        const chosen = button(element, 'UB-1042 · Pizzeria Vesa · Preparing');
 
         const isPressed = chosen.getAttribute('aria-pressed');
         expect(isPressed).toBe('true');
@@ -175,7 +175,7 @@ describe('the demo page', () => {
         ['Cancel as support', 'cancelAsSupport'],
     ] as const)('"%s" acts on the chosen order', async (text, control) => {
         const { element, recorded, fixture } = await renderPage();
-        await click(fixture, element, '#1042 · Pizzeria Vesa · Preparing');
+        await click(fixture, element, 'UB-1042 · Pizzeria Vesa · Preparing');
 
         await click(fixture, element, text);
 

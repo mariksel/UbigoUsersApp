@@ -6,7 +6,7 @@ overview](overview.md).
 
 ## Version and status
 
-- **Architecture version:** `A0.2.0`.
+- **Architecture version:** `A0.2.1`.
 - **Status:** Approved in
   [FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style) as
   DeliveriesSimulator's layers
@@ -19,9 +19,9 @@ overview](overview.md).
   and the purity specs in `scripts/`. Details marked **Approved (FND-44)** were the builder's call,
   approved at the I01 stage gate
   ([FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)).
-  Details first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02
-  stage gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  Details first settled in the I02 code were the builder's call and are marked
+  **Approved (FND-53)**: the user approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Layer model
 
@@ -97,7 +97,7 @@ browser page (`src/ui/system/app-reload.ts`). The [Demo](../modules/demo.md) con
 only with the fakes, so a build against the real backend has no demo controls. How a build
 chooses its group (for example a Vite mode) is decided in I04.
 
-**Proposed (builder's call):** the fakes start through one app initializer, in this order: the
+**Approved (FND-53):** the fakes start through one app initializer, in this order: the
 simulated clock loads its stored anchor, so the time goes on from where it was; the shell's Demo
 badge shows the clock's speed and follows its changes; then `NotificationCentre.start()` loads
 the device's list and starts receiving, so changes made while the app was closed are listed
@@ -133,7 +133,7 @@ The detailed timeline is in [fake backend](../integrations/fake-backend.md).
   may use. The Orders fake owns the whole order timeline; the Tracking fake works out the driver's
   position from that timeline and the map, so Orders never calls Tracking. Notifications watches
   the Orders and Support fakes and turns their changes into banners.
-- **Seams only the fakes use stay in Infrastructure.** **Proposed (builder's call):** where one
+- **Seams only the fakes use stay in Infrastructure.** **Approved (FND-53):** where one
   fake needs another that its module may use, but no real adapter will, the seam is an abstract
   class in the fake's own Infrastructure folder, bound by the composition root, not a port in
   Application.Core: the Orders fake's `RidePlanner`, served by Tracking's `MapRidePlanner`, and

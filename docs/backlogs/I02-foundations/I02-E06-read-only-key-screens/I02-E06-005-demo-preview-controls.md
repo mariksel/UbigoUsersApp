@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E06-005` |
 | Parent | [I02-E06 — Read-only key screens](I02-E06-read-only-key-screens-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned; Implemented |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -40,3 +40,4 @@ actions that would get there come in I03.
 - 2026-12-03 — In Progress. The code is built: the preview controls in `src/infrastructure/demo/`,
   `src/application/demo/` and the page at `/demo`. Not Done: the coordinator marks it Done after
   the full check for the I02 stage gate.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

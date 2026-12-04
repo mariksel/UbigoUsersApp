@@ -127,6 +127,29 @@ describe('the shell on a phone', () => {
 
         expect(element.querySelector('app-demo-badge')?.textContent).toBe('Demo · 10×');
     });
+
+    it('puts the demo badge on top of the bottom bar, so it never covers the strip', async () => {
+        const fixture = await render(false);
+
+        TestBed.inject(ShellSlots).demo.set({ clockSpeed: 1 });
+        const element = await settle(fixture);
+
+        const badge = element.querySelector('.bottom > app-demo-badge');
+        expect(badge?.classList).toContain('is-above-bottom-bar');
+        const badges = element.querySelectorAll('app-demo-badge');
+        expect(badges).toHaveLength(1);
+    });
+
+    it('puts the demo badge in the corner on a screen without the bottom bar', async () => {
+        const fixture = await render(false, '/checkout');
+
+        TestBed.inject(ShellSlots).demo.set({ clockSpeed: 1 });
+        const element = await settle(fixture);
+
+        const badge = element.querySelector('app-demo-badge');
+        expect(badge?.parentElement).toBe(element);
+        expect(badge?.classList).not.toContain('is-above-bottom-bar');
+    });
 });
 
 describe('the shell on a tablet', () => {

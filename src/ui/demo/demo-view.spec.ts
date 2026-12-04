@@ -52,8 +52,8 @@ describe('the demo view', () => {
         const view = demoView(STATE);
 
         expect(view.orders).toEqual([
-            { orderId: FIRST, label: '#1042 · Pizzeria Vesa · Preparing', isSelected: false },
-            { orderId: SECOND, label: '#1043 · Pizzeria Vesa · On the way', isSelected: true },
+            { orderId: FIRST, label: 'UB-1042 · Pizzeria Vesa · Preparing', isSelected: false },
+            { orderId: SECOND, label: 'UB-1043 · Pizzeria Vesa · On the way', isSelected: true },
         ]);
         expect(view.canActOnOrder).toBe(true);
     });

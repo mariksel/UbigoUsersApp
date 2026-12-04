@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E02-001` |
 | Parent | [I02-E02 — Architecture skeleton](I02-E02-architecture-skeleton-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -45,3 +45,4 @@ the composition root outside them that binds each port to its adapter, as the la
   Infrastructure roots must hold module folders only; it had said no layer root holds any other
   folder, which the UI root's `shell/` breaks. `scripts/layer-folders.spec.mjs` checks each root.
   Still In Progress until the full `npm run check` passes.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

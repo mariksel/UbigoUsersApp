@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E06-002` |
 | Parent | [I02-E06 — Read-only key screens](I02-E06-read-only-key-screens-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned; Implemented |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -42,3 +42,4 @@ the orders fake.
 - 2026-12-03 — In Progress. The code is built: the cart page in `src/ui/cart/` and checkout in
   `src/ui/orders/`. Not Done: the coordinator marks it Done after the full check for the I02 stage
   gate.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

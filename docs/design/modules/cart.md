@@ -5,7 +5,7 @@ and notes, kept on the device.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** The cart's domain, its store and the cart page, read-only, are Implemented in I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
   [I02-E06-002](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-002-cart-and-checkout-screens.md));
@@ -15,9 +15,9 @@ and notes, kept on the device.
   the module's boundary is approved in the [module map](README.md). Its store is built in the
   foundations initiative (I02), the screens and use cases in I03
   ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  first settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the
+  user approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -57,15 +57,15 @@ Serves [cart](../requirements.md#cart).
   - Prices in the cart are those the menu showed; checkout gets the current prices from the backend
     and says if any changed or an item is no longer available.
   - The cart is emptied when its order is placed, and kept if placing fails.
-- **Proposed (builder's call):** the failure codes are `cart.otherRestaurant`, for an item from
+- **Approved (FND-53):** the failure codes are `cart.otherRestaurant`, for an item from
   another restaurant, and `storage.full`, when the device cannot keep the change. They keep the
   names the code uses
   ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
-- **Proposed (builder's call):** `IndexedDbCartStore` keeps the cart in the `ubigo-device`
+- **Approved (FND-53):** `IndexedDbCartStore` keeps the cart in the `ubigo-device`
   database through System's fake-backend engine, which also holds the fakes' database. When the
   fakes go in I04, the part of the engine that serves `ubigo-device` stays
   ([persistence](../data/persistence.md#current-design)).
-- **Proposed (builder's call)**, the read-only cart page of I02
+- **Approved (FND-53)**, the read-only cart page of I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)),
   where it differs from the approved cart mockup or the mockup leaves it open:
   - The quantity stepper shows a trash icon at quantity 1, since a tap there removes the line;

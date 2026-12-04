@@ -5,7 +5,7 @@ picking a location.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** The ports and fakes are Implemented in I02
   ([I02-E04-006](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-006-addresses-and-location-fake.md));
   the address picker and the profile's saved addresses are Implemented read-only in I02
@@ -22,10 +22,10 @@ picking a location.
   module's boundary is approved in the [module map](README.md). The ports and fakes are built in
   the foundations initiative (I02), the screens and use cases in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details first
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -63,7 +63,7 @@ Serves [delivery address](../requirements.md#delivery-address).
   - The fake device location grants permission and returns the position last picked on the
     synthetic map, or central Tirana at first
     ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)).
-- **Proposed (builder's call):**
+- **Approved (FND-53):**
   - An address's street is up to 100 characters; the building number, floor and apartment up to
     20 each; the instructions up to 300; the label up to 30. Central Tirana, for the fake device
     location, is Skanderbeg Square.
@@ -81,7 +81,7 @@ Serves [delivery address](../requirements.md#delivery-address).
   `CurrentAddress`, in `src/ui/addresses/`, gives the current address, or the place at the
   device's location before one is chosen, or nothing when neither is known; the shell asks it
   for those screens ([UI](../ui/README.md#delivery-place)).
-- **Proposed (builder's call)**, the read-only screens of I02
+- **Approved (FND-53)**, the read-only screens of I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
   - The profile's saved addresses are a section in `src/ui/addresses/profile-addresses/`, which
     the profile route gives the profile page

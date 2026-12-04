@@ -7,6 +7,8 @@ import type { Page } from '@playwright/test';
 
 /** 12:00 in Tirana, which is an hour ahead of UTC in December. */
 const NOON_IN_TIRANA = new Date('2026-12-03T11:00:00Z');
+/** Where the tablet layout starts. */
+const TABLET_MIN_WIDTH = 600;
 
 /** Collects the page's errors and console errors from now on. */
 function errorsOf(page: Page): string[] {
@@ -28,6 +30,28 @@ async function useDemoControl(page: Page, control: string, outcome: string): Pro
     const status = page.getByRole('status');
     await expect(status).toContainText(outcome);
 }
+
+/** The names on the map, of roads or the river, that overlap a marker on the screen. */
+const namesUnderMarkers = (page: Page): Promise<string[]> =>
+    page.evaluate(() => {
+        const boxOf = (element: Element): DOMRect => element.getBoundingClientRect();
+        const markers = [...document.querySelectorAll('svg .restaurant, svg .home, svg .driver')];
+        const markerBoxes = markers.map(boxOf);
+        const isUnder = (name: DOMRect): boolean =>
+            markerBoxes.some(
+                (marker) =>
+                    name.left < marker.right &&
+                    name.right > marker.left &&
+                    name.top < marker.bottom &&
+                    name.bottom > marker.top,
+            );
+        return [...document.querySelectorAll('svg text.label')]
+            .filter((name) => {
+                const box = boxOf(name);
+                return isUnder(box);
+            })
+            .map((name) => name.textContent.trim());
+    });
 
 const signInAsDemoCustomer = (page: Page): Promise<void> =>
     useDemoControl(page, 'Sign in as the demo customer', 'Signed in as the demo customer');
@@ -172,4 +196,26 @@ test('a sample order moved on once is tracked on its map', async ({ page }) => {
     await expect(map).toBeVisible();
     const main = page.getByRole('main');
     await expect(main).toContainText('Accepted by Pizzeria Vesa');
+    const roadName = map.locator('text.label', { hasText: 'Rruga e Kavajës' });
+    await expect(roadName).toBeVisible();
+    const hidden = await namesUnderMarkers(page);
+    expect(hidden).toEqual([]);
+});
+
+test('on a phone, the Demo badge sits above the order strip and the bottom bar', async ({
+    page,
+    viewport,
+}) => {
+    test.skip(viewport!.width >= TABLET_MIN_WIDTH, 'Phone layout only');
+    await useDemoControl(page, 'Place a sample order', 'Placed a sample order');
+
+    await page.goto('/');
+
+    const strip = page.locator('app-order-strip');
+    await expect(strip).toContainText('Order in progress');
+    const badge = await page.locator('app-demo-badge a').boundingBox();
+    const stripBox = await strip.boundingBox();
+    const navBox = await page.getByRole('navigation', { name: 'Main' }).boundingBox();
+    expect(badge!.y + badge!.height).toBeLessThanOrEqual(stripBox!.y);
+    expect(stripBox!.y + stripBox!.height).toBeLessThanOrEqual(navBox!.y);
 });

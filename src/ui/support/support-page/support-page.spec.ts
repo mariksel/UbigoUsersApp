@@ -64,10 +64,10 @@ describe('a support chat', () => {
 
         const bubbles = element.querySelectorAll('app-chat-bubble');
         expect(element.querySelector('.subtitle')?.textContent).toBe(
-            'Order #1042 · Pizzeria Vesa',
+            'Order UB-1042 · Pizzeria Vesa',
         );
         expect(bubbles).toHaveLength(3);
-        expect(bubbles[0]?.textContent).toContain('Chat about order #1042');
+        expect(bubbles[0]?.textContent).toContain('Chat about order UB-1042');
     });
 
     it('shows the composer, inactive', async () => {

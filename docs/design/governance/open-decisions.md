@@ -6,12 +6,15 @@ architecture.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** Known gaps based on the
-  [project foundation decisions](../decisions/project-foundation.md) as of 2026-12-03, up to
-  FND-52. Each row links the record or page that will settle it. The builder's calls first
-  settled in the I02 code are listed [below](#builders-calls-pending-the-i02-stage-gate) until
-  the I02 stage gate, as [document governance](document-governance.md#decision-records) asks.
+  [project foundation decisions](../decisions/project-foundation.md) as of 2026-12-04, up to
+  FND-53. Each row links the record or page that will settle it.
+- **After the I02 stage gate:** the user approved every builder's call first settled in the I02
+  code as built
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)). They are kept
+  [below](#builders-calls-approved-at-the-i02-stage-gate-fnd-53) as a settled record, and no
+  longer open.
 - **After the I01 stage gate:** the user approved the key screen mockups
   ([FND-36](../decisions/project-foundation.md#fnd-36--key-screen-mockups-approved)), settled
   where they differed from the requirements (FND-37 to FND-41), approved the brand colours
@@ -47,10 +50,11 @@ architecture.
 |---|---|---|---|
 | Notifying a support cancellation | Support cancels an accepted order ([FND-16](../decisions/project-foundation.md#fnd-16--customer-cancellation)); the notifying events are accepted, declined, on the way, delivered and support replies (REQ-NOT-1, REQ-NOT-2) | Whether an order cancelled by support also notifies the customer, which REQ-NOT-1 leaves out. The I02 fake does not notify it | [Requirements](../requirements.md#notifications), [Notifications](../modules/notifications.md) |
 
-## Builder's calls pending the I02 stage gate
+## Builder's calls approved at the I02 stage gate (FND-53)
 
-Each is marked **Proposed (builder's call)** on its page. None is approved until the user says so
-at the I02 stage gate.
+Settled: the user approved each as built at the I02 stage gate on 2026-12-04
+([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)), and each is marked
+**Approved (FND-53)** on its page. They stay listed here as a record; none is open.
 
 | Topic | The builder's call | Page |
 |---|---|---|
@@ -73,15 +77,15 @@ at the I02 stage gate.
 | Chat auto-replies | Greeting only for the first message; general chats get the thanks for *cancel* and *where*; a reply's words fixed when sent; no message length limit | [Fake backend](../integrations/fake-backend.md#chat-auto-replies), [Support](../modules/support.md#key-business-rules) |
 | Notification details | None for a placed or cancelled order; support notifications only for the signed-in customer's chats; the 6-second banner on the simulated clock | [Notifications](../modules/notifications.md#key-business-rules) |
 | Synthetic map layout | Street spacing, Tirana's river, diagonal and park, one town plan for the other cities, 25 km/h | [Maps](../modules/maps.md#key-business-rules) |
-| Street names in the other 15 cities | Left to the I02 stage gate by FND-48; made-up names for now | [Maps](../modules/maps.md#key-business-rules) |
-| Component gallery map | The gallery shows no map, since Demo may not use Maps. The other choices: add a Demo ──> Maps edge, or move the gallery to the shell | [Design system](../ui/design-system.md#core-components), [Demo](../modules/demo.md#key-business-rules) |
+| Street names in the other 15 cities | Left to the I02 stage gate by FND-48; made-up names, kept by FND-53 | [Maps](../modules/maps.md#key-business-rules) |
+| Component gallery map | The gallery shows no map, since Demo may not use Maps, kept by FND-53. The other choices were a Demo ──> Maps edge, or moving the gallery to the shell | [Design system](../ui/design-system.md#core-components), [Demo](../modules/demo.md#key-business-rules) |
 | Banner order and duration | The reset notice first, then the Demo SMS code, then notifications; the reset notice and the SMS banner stay until tapped or dismissed, not 6 seconds | [UI](../ui/README.md#notification-banners) |
 | "Cancelled by you" | The words for an order the customer cancelled, beside the approved "Cancelled by support" | [UI](../ui/README.md#accessibility-and-text) |
 | Checkbox corner | `--radius-xs`, 4 px, where the mockups draw 6 px | [Design system](../ui/design-system.md#radii) |
 | SMS-code input | One one-time-code field drawn as six boxes | [Design system](../ui/design-system.md#core-components) |
 | Delivery place on the routes | The routes of Home, search, a restaurant and the cart resolve the place (FND-52) with `resolveDeliveryPlace` and give it to the page as its `place` input; `null` when neither an address nor the device's location is known | [UI](../ui/README.md#delivery-place), [Restaurants](../modules/restaurants.md#key-business-rules), [Cart](../modules/cart.md#key-business-rules), [Addresses](../modules/addresses.md#key-business-rules) |
 | Parts from other modules | A screen gets a part drawn by a module it may not use from its route: `OrderParts` brings Tracking's panel and Ratings' form into Orders' order page; `PROFILE_SECTIONS` brings Addresses' saved addresses and Notifications' settings into Account's profile | [UI](../ui/README.md#parts-from-other-modules), [Orders](../modules/orders.md#key-business-rules), [Account](../modules/account.md#key-business-rules) |
-| Home bell marker | The home bell has no unread marker, since Restaurants may not use Notifications. The other choice: move the marker into the shell | [UI](../ui/README.md#shell-and-navigation), [Restaurants](../modules/restaurants.md#key-business-rules) |
+| Home bell marker | The home bell has no unread marker, since Restaurants may not use Notifications. The other choice was moving the marker into the shell | [UI](../ui/README.md#shell-and-navigation), [Restaurants](../modules/restaurants.md#key-business-rules) |
 | How the read-only screens are built | Screens read the ports themselves through pure view functions, with no application services until I03, except Support's chat list | [UI](../ui/README.md#read-only-screens) |
 | Inactive actions on cart and checkout | Shown but doing nothing until I03, not drawn disabled, to keep the mockups' look | [Cart](../modules/cart.md#key-business-rules), [Orders](../modules/orders.md#key-business-rules) |
 | Discovery and menu against the mockups | No tablet "Sign in" or "See all" on Home; no "Search the menu"; no tablet cart panel beside the menu; "320 ratings", not "320+"; one illustration per dish key | [Restaurants](../modules/restaurants.md#key-business-rules), [UI](../ui/README.md#shell-and-navigation) |
@@ -96,6 +100,7 @@ at the I02 stage gate.
 | An address's floor | Shown as the customer typed it | [Addresses](../modules/addresses.md#key-business-rules) |
 | Demo preview controls | The sample order is placed for whoever is signed in, signing the demo customer in only when nobody is; sign-in and placing use fake-only calls; the cart controls go through `DemoCartHooks`, with no Demo ──> Cart edge | [Demo](../modules/demo.md#key-business-rules) |
 | Per-module text files | Each module's screen words in a file of their own in `src/ui/system/text/`, gathered by `TEXT` | [UI](../ui/README.md#accessibility-and-text) |
+| Small fixes before the gate, approved by FND-53 | Main road names move along their road clear of the markers, or are left out, and a river's name is left out under a marker; on a phone the Demo badge sits on top of the bottom bar and the order strip, and in the corner above the cart and action bars elsewhere; the tab icon is the green "ub" of `ubigo-mark.svg` recoloured to `#1E6F4D`; the key screens' end-to-end tests run at 12:00 in Tirana | [Maps](../modules/maps.md#key-business-rules), [UI](../ui/README.md#demo-controls), [Design system](../ui/design-system.md#brand-assets), [code style](code-style.md#tests) |
 | New design-system pieces | 6 illustrations drawn for the app beside the mockups' 13, and `<app-food-art>`; the switch; `flow-page.css`; the sheet's media slot; the Phone and Cash icons | [Design system](../ui/design-system.md#icons-and-imagery), [Design system](../ui/design-system.md#core-components) |
 
 ## Rule for resolving an unknown

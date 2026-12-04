@@ -4,7 +4,7 @@ Owns the only way a customer gets help: the in-app chat with Ubigo support.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** The port and its fake with auto-replies are Implemented in I02
   ([I02-E04-011](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-011-support-chat-fake-with-auto-replies.md));
   the chat screen, read-only, and the service that lists the customer's chats are Implemented in
@@ -17,10 +17,10 @@ Owns the only way a customer gets help: the in-app chat with Ubigo support.
   module's boundary is approved in the [module map](README.md). The port and its fake, with
   auto-replies, are built in the foundations initiative (I02), the screens in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details first
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -49,7 +49,7 @@ Serves [support chat](../requirements.md#support-chat).
     retry cannot send it twice.
   - The fake support agent replies automatically ([fake
     backend](../integrations/fake-backend.md#chat-auto-replies)).
-- **Proposed (builder's call):**
+- **Approved (FND-53):**
   - A customer has one conversation per order and one general conversation; opening one that
     does not exist yet starts it empty.
   - A message has no length limit; a blank one is refused.
@@ -60,7 +60,7 @@ Serves [support chat](../requirements.md#support-chat).
   - The fake agent's auto-replies follow the rules on the
     [fake backend](../integrations/fake-backend.md#chat-auto-replies) page, including those first
     settled in I02.
-- **Proposed (builder's call)**, the read-only chat screen of I02
+- **Approved (FND-53)**, the read-only chat screen of I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
   - The port has no call that lists a customer's conversations. `SupportConversations`, an
     application service in `src/application/support/support-conversations.ts`, opens the general

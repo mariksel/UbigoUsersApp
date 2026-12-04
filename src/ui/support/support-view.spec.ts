@@ -34,7 +34,7 @@ describe('a conversation row', () => {
     it("shows an order's chat with its latest message", () => {
         const row = conversationRow(ORDER_ENTRY);
 
-        expect(row.title).toBe('Order #1042 · Pizzeria Vesa');
+        expect(row.title).toBe('Order UB-1042 · Pizzeria Vesa');
         expect(row.preview).toBe('Sorry, it is already being prepared.');
         expect(row.when).toBe('19:21');
         expect(row.icon).toBe(IconName.Orders);
@@ -71,9 +71,9 @@ describe("a conversation's screen", () => {
     it("opens an order's chat with a note naming the order, then the bubbles", () => {
         const view = conversationView(ORDER_ENTRY);
 
-        expect(view.title).toBe('Order #1042 · Pizzeria Vesa');
+        expect(view.title).toBe('Order UB-1042 · Pizzeria Vesa');
         expect(view.messages).toEqual([
-            { author: ChatAuthor.System, text: 'Chat about order #1042', time: '' },
+            { author: ChatAuthor.System, text: 'Chat about order UB-1042', time: '' },
             { author: ChatAuthor.Customer, text: 'Can I add a drink?', time: '19:20' },
             {
                 author: ChatAuthor.Support,
@@ -120,7 +120,7 @@ describe('the support chat', () => {
         const view = supportConversationView(read);
 
         expect(view.state).toBe(SupportState.Conversation);
-        expect(view.conversation?.title).toBe('Order #1042 · Pizzeria Vesa');
+        expect(view.conversation?.title).toBe('Order UB-1042 · Pizzeria Vesa');
     });
 
     it('says when a chat is not found', () => {

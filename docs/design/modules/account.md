@@ -5,7 +5,7 @@ signing out, and deleting the account.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** The ports and fakes are Implemented in I02
   ([I02-E04-004](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-004-account-fake.md));
   the sign-in screen and the profile are Implemented read-only in I02
@@ -17,10 +17,10 @@ signing out, and deleting the account.
   module's boundary is approved in the [module map](README.md). The ports and fakes are built in
   the foundations initiative (I02), the screens and use cases in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details first
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -68,7 +68,7 @@ Serves [sign-in and account](../requirements.md#sign-in-and-account) and
   - The name can be changed; the phone number cannot (REQ-PROF-1, REQ-PROF-2).
   - The profile shows no language setting, since English is the only language
     ([FND-10](../decisions/project-foundation.md#fnd-10--languages)).
-- **Proposed (builder's call):** the failure codes are `signIn.resendTooSoon`,
+- **Approved (FND-53):** the failure codes are `signIn.resendTooSoon`,
   `signIn.noCodeSent`, `signIn.wrongCode`, `signIn.codeExpired` and `signIn.tooManyTries` for
   sign-in; `signInCode.invalid` for a code that is not 6 digits; `name.firstMissing`,
   `name.lastMissing` and `name.tooLong` for a name; `session.ended` when no one is signed in or the
@@ -76,14 +76,14 @@ Serves [sign-in and account](../requirements.md#sign-in-and-account) and
   They keep the names the code uses
   ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
   A code used up by wrong tries, or past its lifetime, is refused even when right.
-- **Proposed (builder's call):** the fake SMS inbox keeps only the last message, in memory, for
+- **Approved (FND-53):** the fake SMS inbox keeps only the last message, in memory, for
   Demo to show again; the banner says "Demo SMS · simulated". Each other fake that keeps data
   about a customer erases it when the account is deleted, through a deletion hook the
   composition root gives `FakeProfileApi`; the Orders fake keeps the orders, as the rule above
   says. The hooks are asked in the order Orders, Addresses, Ratings, Support: first whether an
   order is active, then to erase. Ratings does not use Account, so the composition root joins it
   through an adapter, `RatingsDeletionHook` in `src/composition/fakes/ratings.providers.ts`.
-- **Proposed (builder's call)**, the read-only screens of I02
+- **Approved (FND-53)**, the read-only screens of I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
   - The sign-in screen's step comes from its address, so each step can be previewed:
     `/sign-in` shows the phone step and `/sign-in?step=code&phone=…` the code step for that

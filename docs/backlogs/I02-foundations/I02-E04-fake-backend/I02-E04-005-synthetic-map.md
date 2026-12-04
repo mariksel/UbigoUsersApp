@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E04-005` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned; Implemented |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -40,3 +40,4 @@ The maps port with its synthetic adapter: a map model of the delivery area on Sy
 - 2026-12-03 — In Progress. The code is built: `SyntheticMapProvider` in `src/infrastructure/maps/`
   and `SyntheticMapView` in `src/ui/maps/`, with real Tirana street names (FND-48). Not Done: the
   coordinator marks it Done once the full `npm run check` passes for the I02 stage gate.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

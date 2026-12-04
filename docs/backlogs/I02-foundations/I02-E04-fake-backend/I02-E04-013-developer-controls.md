@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E04-013` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned; Implemented |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -51,3 +51,4 @@ System's fake-backend registry, since Demo does not use every module.
   `src/infrastructure/demo/`, `DemoService`, and the page at `/demo`. The link from Profile comes
   with the profile screen in I03. Not Done: the coordinator marks it Done once the full
   `npm run check` passes for the I02 stage gate.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E04-007` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned; Implemented |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -53,3 +53,5 @@ restaurant page, menus, items, options and add-ons.
   `src/infrastructure/restaurants/`. The delivery time uses the straight-line ride, a builder's
   call pending the I02 stage gate (restaurants page). Not Done: the coordinator marks it Done once
   the full `npm run check` passes for the I02 stage gate.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).
+  The straight-line delivery time before ordering is approved as built.

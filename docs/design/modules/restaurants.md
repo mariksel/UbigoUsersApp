@@ -5,7 +5,7 @@ ratings, menus, items, options and add-ons.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** The port, its fake, the sample data and the rating tally are Implemented in I02
   ([I02-E04-007](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-007-restaurants-and-menus-fake.md));
   Home, search, the restaurant page and the item sheet are Implemented read-only in I02
@@ -17,10 +17,10 @@ ratings, menus, items, options and add-ons.
   and 4); the module's boundary is approved in the [module map](README.md). The port and its fake,
   with sample data, are built in the foundations initiative (I02), the screens and use cases in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details first
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -57,11 +57,11 @@ menu](../requirements.md#restaurant-and-menu).
     required or optional, single or multiple choice, with a minimum and maximum, and each choice
     may add to the price.
   - Search matches restaurant names, categories and item names.
-  - **Proposed (builder's call):** search looks only at the restaurants that deliver to the
+  - **Approved (FND-53):** search looks only at the restaurants that deliver to the
     place. A name matches when it holds the searched text, ignoring case, accents and extra
     spaces, so "fergese" finds "Fërgesë"; blank text finds nothing. Restaurants whose name or
     category matches, and dishes whose name matches, are listed apart, open restaurants first.
-  - **Proposed (builder's call):** discovery lists the open restaurants first, then the closed
+  - **Approved (FND-53):** discovery lists the open restaurants first, then the closed
     ones, soonest to open first, and gives the categories that have a restaurant delivering to
     the place, whichever category was asked for.
 - A restaurant's public rating is the average of the food scores customers gave its delivered
@@ -70,7 +70,7 @@ menu](../requirements.md#restaurant-and-menu).
   [REQ-DISC-8](../requirements.md#discover-restaurants)). The backend works it out and returns it
   with the restaurant; Restaurants does not read ratings itself, since it may not use Ratings
   ([module map](README.md#dependency-graph)).
-- **Proposed (builder's call):** in the fakes, Restaurants owns each restaurant's rating tally:
+- **Approved (FND-53):** in the fakes, Restaurants owns each restaurant's rating tally:
   `FakeRatingTallies`, in the fake backend's `rating-tallies` store, keeps the number and sum of
   new food scores. The Ratings fake adds each food score to it, through the Ratings ──>
   Restaurants edge, and the Restaurants fake adds the tally to the seeded ratings
@@ -80,12 +80,12 @@ menu](../requirements.md#restaurant-and-menu).
   started kilometre after that; the fake's values are on the
   [fake backend](../integrations/fake-backend.md#sample-data) page
   ([FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)).
-- **Proposed (builder's call):** the fake's delivery time is the preparation time plus a ride
+- **Approved (FND-53):** the fake's delivery time is the preparation time plus a ride
   along the straight line at 25 km/h, not along the synthetic streets, because Restaurants may
   not use Maps. The order's own timeline uses the route on the map
   ([Orders](orders.md)), so the arrival the tracking screen shows may differ slightly from the
   range shown before ordering.
-- **Proposed (builder's call):** the failure codes are `restaurant.notFound`, and, for a choice of
+- **Approved (FND-53):** the failure codes are `restaurant.notFound`, and, for a choice of
   an item's options, `item.unavailable`, `options.unknown`, `options.repeated`, `options.tooFew`
   and `options.tooMany`. Discovery and search fail only with `network.unavailable`. They keep the
   names the code uses
@@ -96,11 +96,11 @@ menu](../requirements.md#restaurant-and-menu).
   ([FND-52](../decisions/project-foundation.md#fnd-52--with-no-address-chosen-browse-at-the-devices-location)).
   Restaurants may not use Addresses, so the shell resolves the place and gives it to these
   screens ([UI](../ui/README.md#delivery-place)).
-- **Proposed (builder's call)**, the read-only screens of I02
+- **Approved (FND-53)**, the read-only screens of I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)),
   where they differ from the approved mockups:
   - Home's bell has no unread marker, since Home is Restaurants' and Restaurants may not use
-    Notifications. Moving the marker into the shell is the other choice at the I02 stage gate.
+    Notifications. Moving the marker into the shell was the other choice.
   - Home on a tablet has no "Sign in" button and no "See all" link; the restaurant page has no
     "Search the menu" field, and on a tablet no cart panel beside the menu.
   - The rating's count is the exact number, such as "320 ratings", not "320+".

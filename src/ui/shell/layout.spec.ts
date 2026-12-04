@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { Layout, layoutFor, pathOf, shellView, StripPlace, TABLET_MEDIA_QUERY } from './layout';
+import {
+    BadgePlace,
+    Layout,
+    layoutFor,
+    pathOf,
+    shellView,
+    StripPlace,
+    TABLET_MEDIA_QUERY,
+} from './layout';
 
 describe('layoutFor', () => {
     it('uses the phone layout below 600 px', () => {
@@ -69,7 +77,20 @@ describe('shellView', () => {
             isBottomNavShown: false,
             isSideNavShown: true,
             orderStrip: StripPlace.None,
+            demoBadge: BadgePlace.Corner,
         });
+    });
+
+    it('puts the demo badge on top of the bottom bar and its strip on a phone', () => {
+        const view = shellView(false, '/', true);
+
+        expect(view.demoBadge).toBe(BadgePlace.AboveBottomBar);
+    });
+
+    it('puts the demo badge in the corner on a phone screen without the bottom bar', () => {
+        const view = shellView(false, '/restaurants/vesa', true);
+
+        expect(view.demoBadge).toBe(BadgePlace.Corner);
     });
 
     it('puts the order strip above the bottom bar on a phone', () => {

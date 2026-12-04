@@ -5,7 +5,7 @@ dependencies between them. Work lifecycle and item status belong in the backlog.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Scope:** The five initiatives of
   [FND-18](../decisions/project-foundation.md#fnd-18--five-initiatives), decided by the user on
   2026-12-03. The epics of `I01` and `I02` are approved in
@@ -32,7 +32,7 @@ a date ([FND-19](../decisions/project-foundation.md#fnd-19--dates-and-urgency)).
 | Phase | Scope | Approved-plan status | Current evidence |
 |---|---|---|---|
 | `I01` | Design and requirements: decisions, requirements, design docs, visual design, backlog | Approved (FND-18), epics approved (P-4), done; due 2026-12-03 (FND-19) | Docs written and approved at the I01 stage gate on 2026-12-03 (FND-36 to FND-44); no source |
-| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend, read-only key screens | Approved (FND-18), epics approved (P-4, amended by FND-33; I02-E06 by FND-50), in progress; due 2026-12-03 (FND-19) | Implemented: the tooling, the layers, the shell and design system in code, the fake backend, and the read-only key screens; its stage gate is next |
+| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend, read-only key screens | Approved (FND-18), epics approved (P-4, amended by FND-33; I02-E06 by FND-50), done; due 2026-12-03 (FND-19) | Implemented: the tooling, the layers, the shell and design system in code, the fake backend, and the read-only key screens; approved at the I02 stage gate on 2026-12-04 (FND-53) |
 | `I03` | Features on the mock: every journey step built on the fakes | Approved (FND-18), epics approved (FND-44), not started | No source |
 | `I04` | Backend integration: HTTP adapters for Ubigo.BackendV0 in place of the fakes | Approved (FND-18), epics approved (FND-44), not started | No source |
 | `I05` | Production readiness: native apps, real providers, release | Approved (FND-18), epics approved (FND-44), not started | No source |

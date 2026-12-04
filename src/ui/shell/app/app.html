@@ -18,11 +18,13 @@
 </main>
 @if (view().isBottomNavShown) {
 <div class="bottom">
-    @if (view().orderStrip === stripPlace.Bottom) { @if (slots.orderInProgress(); as order) {
+    @if (view().demoBadge === badgePlace.AboveBottomBar) { @if (slots.demo(); as demo) {
+    <app-demo-badge class="demo-badge is-above-bottom-bar" [clockSpeed]="demo.clockSpeed" />
+    } } @if (view().orderStrip === stripPlace.Bottom) { @if (slots.orderInProgress(); as order) {
     <app-order-strip [order]="order" />
     } }
     <app-bottom-nav [items]="sections" />
 </div>
-} @if (slots.demo(); as demo) {
+} @if (view().demoBadge === badgePlace.Corner) { @if (slots.demo(); as demo) {
 <app-demo-badge class="demo-badge" [clockSpeed]="demo.clockSpeed" />
-}
+} }

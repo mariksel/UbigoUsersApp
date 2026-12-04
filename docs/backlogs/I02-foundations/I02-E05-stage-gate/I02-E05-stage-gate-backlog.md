@@ -5,4 +5,4 @@ Closes I02 when the user approves, the docs match the code, and the full `npm ru
 
 ## Items
 
-- [I02-E05-001 — I02 stage gate](I02-E05-001-i02-stage-gate.md) — Proposed — Priority: Critical — Last updated: 2026-12-03
+- [I02-E05-001 — I02 stage gate](I02-E05-001-i02-stage-gate.md) — Done — Priority: Critical — Last updated: 2026-12-04

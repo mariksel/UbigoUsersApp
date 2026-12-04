@@ -6,7 +6,7 @@ screens exist and how users move between them is owned by the [UI page](README.m
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.2`.
 - **Status:** The design initiative must produce a design system and key screen mockups
   ([FND-23]). The font is Approved in [FND-13]. The brand colours, from the brand assets
   ([O-4]), are Approved in [FND-42]. Light theme only, with every colour a token ([FND-29]).
@@ -16,9 +16,9 @@ screens exist and how users move between them is owned by the [UI page](README.m
   `src/ui/system/components/`. The read-only key screens
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
   I02-E06) added the food illustrations, the switch, the shared flow-page styles, the sheet's
-  media slot and two icons. Details first settled in the I02 code are marked **Proposed
-  (builder's call)**, pending the I02 stage gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  media slot and two icons. Details first settled in the I02 code were the builder's call and are
+  marked **Approved (FND-53)**: the user approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 - **Mockups:** [mockups/README.md](mockups/README.md), with a
   [component gallery](mockups/components.html) that renders every token and component below.
 
@@ -54,6 +54,10 @@ Copied from the brand folder described in [O-4], renamed, and otherwise unchange
 - **Approved (FND-44):** the logo appears in the phone home header,
   at the top of the tablet side navigation, and inside the notification banner's app icon.
   Other screens show the restaurant or task instead.
+- **Approved (FND-53):** the browser's tab icon is `public/favicon.svg`, linked from
+  `index.html`: the green "ub" and dot of `ubigo-mark.svg`, recoloured to the brand green
+  `#1E6F4D` on a clear square, without the orange "igo". It stands in until the app icon and
+  single-letter mark in the open questions exist.
 
 ## Colour
 
@@ -175,7 +179,7 @@ A 4 px base: `--space-0` 0, `--space-1` 4, `--space-2` 8, `--space-3` 12, `--spa
 `--radius-lg` 16 (cards, images), `--radius-xl` 24 (sheets, dialogs), `--radius-pill` 999 px
 (search, chips, steppers). **Approved (FND-44).**
 
-**Proposed (builder's call):** the mockups draw the option selector's checkbox with a 6 px
+**Approved (FND-53):** the mockups draw the option selector's checkbox with a 6 px
 corner, which has no token; the code uses `--radius-xs`, 4 px, rather than add a token for one
 control.
 
@@ -235,13 +239,13 @@ distinguish tablet from phone. Portrait tablets use the same layout with a narro
 - **Approved (FND-44):** restaurant and dish images are 16:9 on cards
   and 1:1 on menu rows. Until real photos exist, flat illustrations on a soft tinted background
   stand in. Where real photos come from is Undecided.
-- **Proposed (builder's call):** the illustrations are SVG files in `public/illustrations/`, one
+- **Approved (FND-53):** the illustrations are SVG files in `public/illustrations/`, one
   per key, such as `pizza.svg`: 13 taken from the mockups and 6 drawn for the app in the same
   style. `<app-food-art>`, in `src/ui/system/components/food-art/`, shows one by its key, filling
   its box and cropping the sides in a square box; it is decorative, since the card or row that
   holds it names the food. Which key each category and dish uses is Restaurants'
   ([Restaurants](../modules/restaurants.md#key-business-rules)).
-- **Proposed (builder's call):** the read-only screens added two icons in the same style: Phone,
+- **Approved (FND-53):** the read-only screens added two icons in the same style: Phone,
   for sign-in, and Cash, for paying in cash.
 
 ## Core components
@@ -252,16 +256,16 @@ Angular CDK, as in DeliveriesSimulator, in `src/ui/system/components/`, and show
 at `/demo/components` ([UI](README.md#routes)). They are Implemented. The map is not one of
 them: it is Maps' `<app-map-view>`, in `src/ui/maps/` ([Maps](../modules/maps.md)).
 
-**Proposed (builder's call):** the component gallery shows no map, since the gallery is Demo's
+**Approved (FND-53):** the component gallery shows no map, since the gallery is Demo's
 and Demo may not use Maps ([module map](../modules/README.md#dependency-graph)). The other
-choices, open at the I02 stage gate, are a Demo ──> Maps edge, or moving the gallery to the
-shell.
+choices were a Demo ──> Maps edge, or moving the gallery to the shell; the user kept the gallery
+without a map at the I02 stage gate.
 
-**Proposed (builder's call):** the SMS-code input is one field, with the browser's one-time-code
+**Approved (FND-53):** the SMS-code input is one field, with the browser's one-time-code
 autofill, drawn as six boxes, one digit each, so a pasted or autofilled code fills every box at
 once.
 
-**Proposed (builder's call)**, added for the read-only key screens of I02
+**Approved (FND-53)**, added for the read-only key screens of I02
 ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
 
 - **Switch.** An on-off switch, `button[appSwitch]` in `src/ui/system/components/switch/`: a
@@ -296,7 +300,7 @@ once.
 | Notification banner | Card at the top with the app icon, source, time, title and text | Stands in for push notifications ([FND-27]); top right on tablet |
 | Bottom navigation | Home, Search, Orders, Profile; active item in a green pill | Phone, top-level tabs only |
 | Side navigation | Logo, the same four items, support chat at the bottom | Tablet and web |
-| Synthetic map | Drawn street grid with blocks, parks, a river, a main road and a roundabout | Restaurant: white with green ring; customer: green pin; driver: orange with halo; remaining route solid green, travelled route dotted ([FND-25]). Built as Maps' `<app-map-view>` in `src/ui/maps/`, not among the core components |
+| Synthetic map | Drawn street grid with blocks, parks, a river, a main road and a roundabout | Restaurant: white with green ring; customer: green pin; driver: orange with halo; remaining route solid green, travelled route dotted ([FND-25]). Shows its whole view fitted in its holder, with more map around where the holder's shape differs; street names move clear of the markers or are left out ([Maps](../modules/maps.md#key-business-rules)). Built as Maps' `<app-map-view>` in `src/ui/maps/`, not among the core components |
 
 ## Accessibility
 

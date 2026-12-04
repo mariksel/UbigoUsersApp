@@ -5,6 +5,7 @@ import { CLOCK_SPEEDS } from '../../application-core/system/time/clock-speed';
 import type { SignInCode } from '../../domain/account/sign-in-code';
 import { OrderFailure } from '../../domain/orders/order-failure';
 import type { OrderId } from '../../domain/system/ids/order-id';
+import { orderNumberText } from '../orders/order-format';
 import { TEXT } from '../system/text/text';
 
 /** A clock speed as the page offers it. */
@@ -23,7 +24,10 @@ export interface ISpeedOption {
 export interface IOrderOption {
     /** The order. */
     readonly orderId: OrderId;
-    /** Its number, restaurant and status: `#1042 · Pizzeria Vesa · Preparing`. */
+    /**
+     * Its number, as the orders screens write it, its restaurant and its status:
+     * `UB-1042 · Pizzeria Vesa · Preparing`.
+     */
     readonly label: string;
     /** Whether it is the chosen order. */
     readonly isSelected: boolean;
@@ -62,7 +66,8 @@ function orderOption(snapshot: IOrderSnapshot, chosen: OrderId | undefined): IOr
     const { order, version } = snapshot;
     const status = version.status();
     const statusText = TEXT.orders.status[status];
-    const label = TEXT.demo.orders.label(order.number, order.restaurantName, statusText);
+    const number = orderNumberText(order);
+    const label = TEXT.demo.orders.label(number, order.restaurantName, statusText);
     return { orderId: order.id, label, isSelected: order.id === chosen };
 }
 

@@ -33,8 +33,34 @@ const VERTICAL_LABEL_OFFSET = 14;
 const VERTICAL_LABEL_AT = 0.55;
 const RIVER_LABEL_OFFSET = 4;
 const QUARTER_TURN = 90;
+/**
+ * A label's size in drawing units, for its 11 px Poppins text (`--font-size-2xs`): the font's
+ * reach above and below the line, and a letter's width, a little more than its average, so the
+ * room a label takes is never too small.
+ */
+const LABEL_ASCENT = 12;
+const LABEL_DESCENT = 4;
+const LETTER_WIDTH = 6.8;
+/** How far a label moves along its street at each try to clear the markers. */
+const LABEL_STEP = 10;
 /** How many ways blocks are split, picked by their place in the list. */
 const BLOCK_PATTERNS = 4;
+
+/** The edges of a part of the drawing. */
+interface IBounds {
+    readonly left: number;
+    readonly top: number;
+    readonly right: number;
+    readonly bottom: number;
+}
+
+/**
+ * How far each marker reaches from its point, as the template draws it, with a little room
+ * around: the restaurant's ring and shadow, the address's pin and shadow, and the driver's halo.
+ */
+const RESTAURANT_REACH: IBounds = { left: -24, top: -24, right: 24, bottom: 26 };
+const HOME_REACH: IBounds = { left: -20, top: -22, right: 20, bottom: 33 };
+const DRIVER_REACH: IBounds = { left: -34, top: -34, right: 34, bottom: 34 };
 
 /** A rectangle of the drawing: a block, a park, or the land splitting a block. */
 export interface ISceneRect {
@@ -208,42 +234,147 @@ function streetsPath(
         .join('');
 }
 
-/** A main road's name, written along it inside the view: below a road running across. */
+const boundsAround = (point: IDrawingPoint, reach: IBounds): IBounds => ({
+    left: point.x + reach.left,
+    top: point.y + reach.top,
+    right: point.x + reach.right,
+    bottom: point.y + reach.bottom,
+});
+
+/** What the markers cover: the restaurant, the address and the driver, each when shown. */
+function markerBounds(
+    restaurant: IDrawingPoint | null,
+    home: IDrawingPoint | null,
+    driver: IDrawingPoint | null,
+): readonly IBounds[] {
+    const markers: readonly [IDrawingPoint | null, IBounds][] = [
+        [restaurant, RESTAURANT_REACH],
+        [home, HOME_REACH],
+        [driver, DRIVER_REACH],
+    ];
+    return markers.flatMap(([point, reach]) =>
+        point === null ? [] : [boundsAround(point, reach)],
+    );
+}
+
+/** Whether a part of the drawing is clear of every marker. */
+const isClearOf = (bounds: IBounds, markers: readonly IBounds[]): boolean =>
+    markers.every(
+        (marker) =>
+            bounds.right <= marker.left ||
+            bounds.left >= marker.right ||
+            bounds.bottom <= marker.top ||
+            bounds.top >= marker.bottom,
+    );
+
+const labelLength = (text: string): number => text.length * LETTER_WIDTH;
+
+/** What a label written across covers, from the start of its line. */
+const acrossBounds = (at: IDrawingPoint, length: number): IBounds => ({
+    left: at.x,
+    top: at.y - LABEL_ASCENT,
+    right: at.x + length,
+    bottom: at.y + LABEL_DESCENT,
+});
+
+/** What a label turned to run down covers: its letters' tops face right. */
+const downBounds = (at: IDrawingPoint, length: number): IBounds => ({
+    left: at.x - LABEL_DESCENT,
+    top: at.y,
+    right: at.x + LABEL_ASCENT,
+    bottom: at.y + length,
+});
+
+/** Where along a road its name may start: inside the view, on the road, with room for the name. */
+function stretchFor(
+    viewStart: number,
+    viewLength: number,
+    roadEnds: readonly [number, number],
+    length: number,
+): { readonly from: number; readonly to: number } {
+    const roadStart = Math.min(...roadEnds);
+    const roadEnd = Math.max(...roadEnds);
+    const from = Math.max(viewStart + LABEL_INSET, roadStart);
+    const last = Math.min(viewStart + viewLength - LABEL_INSET, roadEnd);
+    return { from, to: last - length };
+}
+
+/** The places from one point to another a step apart, the nearest to the preferred one first. */
+function placesBetween(from: number, to: number, preferred: number): readonly number[] {
+    if (to < from) {
+        return [];
+    }
+    const count = Math.floor((to - from) / LABEL_STEP) + 1;
+    const notBefore = Math.max(preferred, from);
+    const best = Math.min(notBefore, to);
+    const steps = Array.from({ length: count }, (_, index) => from + index * LABEL_STEP);
+    return [best, ...steps].toSorted(
+        (first, second) => Math.abs(first - best) - Math.abs(second - best),
+    );
+}
+
+/** A name written at a point, kept to a tenth of a unit, turned by an angle. */
+const labelOf = (text: string, at: IDrawingPoint, angle: number): ISceneLabel => ({
+    id: text,
+    text,
+    at: { x: rounded(at.x), y: rounded(at.y) },
+    angle,
+});
+
+/**
+ * A main road's name, written along it inside the view: below a road running across, starting
+ * near the view's left edge, and beside a road running down, a little below the view's middle.
+ * When a marker is in the way, the name moves along the road to the nearest clear place; with
+ * none, it is left out, so a name never hides under a marker.
+ */
 function mainRoadLabel(
     projection: LocalProjection,
     street: Street,
     view: IViewBox,
+    markers: readonly IBounds[],
 ): ISceneLabel | undefined {
     const [start, end] = streetLine(projection, street);
     if (start === undefined || end === undefined || !isLineInView([start, end], view)) {
         return undefined;
     }
+    const length = labelLength(street.name);
     if (start.y === end.y) {
-        const at = { x: view.x + LABEL_INSET, y: start.y + LABEL_OFFSET };
-        return { id: street.name, text: street.name, at, angle: 0 };
+        const y = start.y + LABEL_OFFSET;
+        const { from, to } = stretchFor(view.x, view.width, [start.x, end.x], length);
+        const x = placesBetween(from, to, from).find((place) => {
+            const bounds = acrossBounds({ x: place, y }, length);
+            return isClearOf(bounds, markers);
+        });
+        return x === undefined ? undefined : labelOf(street.name, { x, y }, 0);
     }
     if (start.x === end.x) {
-        const at = {
-            x: start.x + VERTICAL_LABEL_OFFSET,
-            y: view.y + view.height * VERTICAL_LABEL_AT,
-        };
-        return { id: street.name, text: street.name, at, angle: QUARTER_TURN };
+        const x = start.x + VERTICAL_LABEL_OFFSET;
+        const { from, to } = stretchFor(view.y, view.height, [start.y, end.y], length);
+        const preferred = view.y + view.height * VERTICAL_LABEL_AT;
+        const y = placesBetween(from, to, preferred).find((place) => {
+            const bounds = downBounds({ x, y: place }, length);
+            return isClearOf(bounds, markers);
+        });
+        return y === undefined ? undefined : labelOf(street.name, { x, y }, QUARTER_TURN);
     }
     return undefined;
 }
 
-/** A river's name, written on it near the view's left edge. */
+/** A river's name, written on it near the view's left edge, and left out under a marker. */
 function riverLabel(
     name: string,
     course: readonly IDrawingPoint[],
     view: IViewBox,
+    markers: readonly IBounds[],
 ): ISceneLabel | undefined {
     const first = course.find((point) => point.x >= view.x + LABEL_INSET);
     if (first === undefined || first.y < view.y || first.y > view.y + view.height) {
         return undefined;
     }
     const at = { x: first.x, y: first.y + RIVER_LABEL_OFFSET };
-    return { id: name, text: name, at, angle: 0 };
+    const length = labelLength(name);
+    const bounds = acrossBounds(at, length);
+    return isClearOf(bounds, markers) ? labelOf(name, at, 0) : undefined;
 }
 
 function markerAt(projection: LocalProjection, position: GeoPoint | null): IDrawingPoint | null {
@@ -285,12 +416,16 @@ export function sceneOf(map: StreetMap, content: IMapContent): ISyntheticScene {
         name: water.name,
         course: water.course.toArray().map((point) => toDrawing(projection, point)),
     }));
+    const restaurant = markerAt(projection, content.restaurant);
+    const home = markerAt(projection, content.home);
+    const driver = markerAt(projection, content.driver);
+    const markers = markerBounds(restaurant, home, driver);
     const labels = [
         ...map.streets
             .toArray()
             .filter((street) => street.kind === StreetKind.Main)
-            .map((street) => mainRoadLabel(projection, street, viewBox)),
-        ...waters.map((water) => riverLabel(water.name, water.course, viewBox)),
+            .map((street) => mainRoadLabel(projection, street, viewBox, markers)),
+        ...waters.map((water) => riverLabel(water.name, water.course, viewBox, markers)),
     ].filter((label) => label !== undefined);
     const { travelled, remaining } = routePaths(projection, content);
     return {
@@ -305,9 +440,9 @@ export function sceneOf(map: StreetMap, content: IMapContent): ISyntheticScene {
         labels,
         travelledRoute: travelled,
         remainingRoute: remaining,
-        restaurant: markerAt(projection, content.restaurant),
-        home: markerAt(projection, content.home),
-        driver: markerAt(projection, content.driver),
+        restaurant,
+        home,
+        driver,
     };
 }
 

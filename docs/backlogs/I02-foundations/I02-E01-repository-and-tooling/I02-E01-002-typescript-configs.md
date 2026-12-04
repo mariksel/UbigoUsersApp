@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E01-002` |
 | Parent | [I02-E01 — Repository and tooling](I02-E01-repository-and-tooling-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -45,3 +45,4 @@ page says.
   `package.json` as an alias of `check:types`. Still In Progress until it is there and passes.
 - 2026-12-03 — The `typecheck` script is in `package.json`, running `check:types`, and the full
   `npm run check` passes. Still In Progress: the coordinator marks it Done.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

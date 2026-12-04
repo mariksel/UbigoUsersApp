@@ -406,6 +406,15 @@ Undecided, Superseded.
   The shell resolves the place for these screens, since Restaurants and Cart may not use
   Addresses.
 
+### FND-53 — I02 stage gate passed
+
+- **Approved:** 2026-12-04, by the user, answering U49.
+- **Decision:** The user ran the app in Chrome and approved the foundations stage. Every
+  builder's call and mockup difference listed as pending the I02 stage gate in the open-decisions
+  page is approved as built, including the street names of the other 15 cities (made up) and the
+  component gallery without a map; the pages that marked them "Proposed (builder's call)" now
+  mark them "Approved (FND-53)". I02 is closed and I03 may start.
+
 ## Proposals
 
 All proposals below are settled; each says which record approved it.
@@ -607,6 +616,7 @@ repository):
 | U46 | How should the foundations show what the app will look like? | Most routes were placeholders after I02-E01 to E04 | Answered 2026-12-03 — real screens, read-only, on live fake data; FND-50 |
 | U47 | What does the demo sample order do while Pizzeria Vesa is closed? | The order uses the mockups' Vesa order; Vesa is open 11:00 to 23:00 | Answered 2026-12-03 — keep the rule and refuse; FND-51 |
 | U48 | What does Home show before the customer has chosen an address? | Saving an address only works from I03; Restaurants may not use Addresses | Answered 2026-12-03 — use the device's location; FND-52 |
+| U49 | Does the user approve the I02 stage, with every builder's call pending its gate? | All I02 code passes `npm run check`; the user ran the app | Answered 2026-12-04 — approve all and close I02; FND-53 |
 | U36 | Do restaurants show a public star rating (as in the mockups), or are ratings private (as proposed in the requirements)? | Decides whether ratings feed a public score on cards and restaurant pages | Answered 2026-12-03 — public rating; FND-37 |
 | U37 | After sign-in at checkout, is the order placed in the same tap, or does the customer return to checkout first? | The mockup does both in one tap; the requirements propose returning to checkout | Answered 2026-12-03 — return to checkout; FND-38 |
 | U38 | Does the cart show only the subtotal, or also the delivery fee and total (as in the mockup)? | The requirements propose subtotal only in the cart | Answered 2026-12-03 — items, fee and total; FND-39 |

@@ -28,12 +28,18 @@
     z-index: 40;
 }
 
-/* Above the bottom bar, and above the cart and action bars on screens without it. */
+/* In the corner, above the cart and action bars of phone screens without the bottom bar. */
 .demo-badge {
     position: fixed;
     right: var(--space-4);
     bottom: calc(var(--size-bottom-nav) + var(--space-8) + env(safe-area-inset-bottom));
     z-index: 35;
+}
+
+/* On top of the bottom bar and the order strip over it, whatever their height. */
+.demo-badge.is-above-bottom-bar {
+    position: absolute;
+    bottom: calc(100% + var(--space-3));
 }
 
 /* From 600 px: the side navigation on the left, the whole capped at 1440 px and centred. */

@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E01-008` |
 | Parent | [I02-E01 — Repository and tooling](I02-E01-repository-and-tooling-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | Normal |
-| Evidence | Approved; Planned; Implemented |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -40,3 +40,4 @@ DeliveriesSimulator (O-1).
 - 2026-12-03 — Stryker ran on core code, `src/domain/system/ids/branded-id.ts`: mutation score
   100%, 16 mutants killed and none survived, with the report by file. Still In Progress: the
   coordinator marks it Done.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

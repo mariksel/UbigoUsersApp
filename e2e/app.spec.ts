@@ -74,3 +74,16 @@ test('Poppins loads from the app itself, with the network off', async ({ page })
     const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
     expect(family).toContain('Poppins');
 });
+
+test('the page links the Ubigo favicon, and the app serves it', async ({ page, request }) => {
+    await page.goto('/');
+
+    const icon = page.locator('link[rel="icon"]');
+    await expect(icon).toHaveAttribute('href', '/favicon.svg');
+    await expect(icon).toHaveAttribute('type', 'image/svg+xml');
+    const response = await request.get('/favicon.svg');
+    const status = response.status();
+    expect(status).toBe(200);
+    const body = await response.text();
+    expect(body).toContain('#1E6F4D');
+});

@@ -5,7 +5,7 @@ the clock's speed.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.2`.
 - **Status:** Implemented in I02
   ([I02-E04-013](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-013-developer-controls.md)):
   the port, its fake, the use cases and the demo page. Reset of the demo data is approved in
@@ -25,10 +25,10 @@ the clock's speed.
   ([FND-51](../decisions/project-foundation.md#fnd-51--the-demo-sample-order-keeps-the-opening-hours-rule)).
   Built in the foundations initiative (I02)
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details first
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -66,6 +66,8 @@ Serves [demo and fake backend](../requirements.md#demo-and-fake-backend).
   `restaurant.closed` while Pizzeria Vesa is closed; the clock-speed control is the way to reach
   opening time
   ([FND-51](../decisions/project-foundation.md#fnd-51--the-demo-sample-order-keeps-the-opening-hours-rule)).
+  The page then says so in plain words, from `TEXT.demo.outcome.sampleClosed`, rather than
+  showing the failure code.
 - **Approved (FND-44):**
   - The controls exist only while the fakes are bound: a build against the real backend has no Demo
     module ([layers](../architecture/layers.md#composition-root)).
@@ -79,20 +81,22 @@ Serves [demo and fake backend](../requirements.md#demo-and-fake-backend).
   - The controls are reached from the profile and from a small "Demo" badge in the shell
     ([UI](../ui/README.md#demo-controls)). The profile's read-only screen, built in I02, links
     to `/demo`.
-- **Proposed (builder's call):**
+- **Approved (FND-53):**
   - The "decline the next order" request is kept in memory only: a reset, or closing and
     reopening the app, forgets it.
   - The order controls act on the signed-in customer's orders in progress, which the page lists,
-    newest first. A control that cannot act returns the module's own failure code, such as
-    `order.nothingToAdvance`, `order.cannotCancel` or `tracking.noDriverRiding`, and the page
-    shows it.
+    newest first, each by its number as the orders screens write it, such as `UB-2`, with Orders'
+    `orderNumberText` (Demo ──> Orders), then its restaurant and status. A control that cannot
+    act returns the module's own failure code, such as `order.nothingToAdvance`,
+    `order.cannotCancel` or `tracking.noDriverRiding`, and the page shows it.
   - The controls reach the Orders, Tracking, Support and Account fakes through demo hooks, abstract
     classes in `src/infrastructure/demo/` that the composition root binds to those fakes, for
     controls the backend's API does not have. No hook asks the "fail the next call" switch, so a
     control never uses up a failure meant for the screens.
   - The design system's component gallery is a developer page at `/demo/components`. It shows
-    no map, since Demo may not use Maps; whether to add a Demo ──> Maps edge, move the gallery
-    to the shell, or leave it without a map is open at the I02 stage gate.
+    no map, since Demo may not use Maps. Adding a Demo ──> Maps edge or moving the gallery to
+    the shell were the other choices; the user kept the gallery without a map at the I02 stage
+    gate.
   - After a reset, the page goes to Home and loads the app again (`AppReload`), so nothing the
     app held in memory, such as the session or the cart, outlives the reset.
   - The sample order is placed for whoever is signed in; only when nobody is does the page sign

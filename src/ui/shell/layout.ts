@@ -22,12 +22,22 @@ export const StripPlace = { Bottom: 'bottom', Top: 'top', None: 'none' } as cons
 /** One of the strip's places. */
 export type StripPlace = (typeof StripPlace)[keyof typeof StripPlace];
 
+/**
+ * Where the demo badge goes: on top of the bottom bar and the strip over it, so it never covers
+ * them, or in the corner, above the cart and action bars of screens without the bottom bar.
+ */
+export const BadgePlace = { AboveBottomBar: 'aboveBottomBar', Corner: 'corner' } as const;
+
+/** One of the demo badge's places. */
+export type BadgePlace = (typeof BadgePlace)[keyof typeof BadgePlace];
+
 /** How the shell is laid out for a screen width and an address. */
 export interface IShellView {
     readonly layout: Layout;
     readonly isBottomNavShown: boolean;
     readonly isSideNavShown: boolean;
     readonly orderStrip: StripPlace;
+    readonly demoBadge: BadgePlace;
 }
 
 const SECTION_LINKS = SECTIONS.map((section) => section.link);
@@ -47,7 +57,8 @@ export function pathOf(url: string): string {
  * The shell for a width and an address. A phone shows the bottom bar on the four top-level
  * sections only; screens opened over them, such as a restaurant, checkout, tracking and chat,
  * hide it to give themselves the room. The order-in-progress strip sits above the bottom bar on a
- * phone, so only where the bar is, and at the top of the content on a tablet.
+ * phone, so only where the bar is, and at the top of the content on a tablet. The demo badge sits
+ * on top of the bottom bar and the strip, wherever the bar is, and in the corner elsewhere.
  */
 export function shellView(isTabletWidth: boolean, url: string, hasOrder: boolean): IShellView {
     const layout = layoutFor(isTabletWidth);
@@ -59,6 +70,7 @@ export function shellView(isTabletWidth: boolean, url: string, hasOrder: boolean
         isBottomNavShown,
         isSideNavShown: isTablet,
         orderStrip: stripPlace(hasOrder, isTablet, isBottomNavShown),
+        demoBadge: isBottomNavShown ? BadgePlace.AboveBottomBar : BadgePlace.Corner,
     };
 }
 

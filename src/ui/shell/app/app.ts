@@ -13,7 +13,7 @@ import { TEXT } from '../../system/text/text';
 import { BannerFeed } from '../banner-feed';
 import { BottomNav } from '../bottom-nav/bottom-nav';
 import { DemoBadge } from '../demo-badge/demo-badge';
-import { shellView, StripPlace, TABLET_MEDIA_QUERY } from '../layout';
+import { BadgePlace, shellView, StripPlace, TABLET_MEDIA_QUERY } from '../layout';
 import type { IShellView } from '../layout';
 import { OrderStrip } from '../order-strip/order-strip';
 import { SECTIONS, SUPPORT_CHAT } from '../sections';
@@ -45,6 +45,7 @@ export class App {
     protected readonly sections = SECTIONS;
     protected readonly footItems = [SUPPORT_CHAT];
     protected readonly stripPlace = StripPlace;
+    protected readonly badgePlace = BadgePlace;
     protected readonly view = computed((): IShellView => {
         const isTabletWidth = this.isTabletWidth();
         const url = this.url();

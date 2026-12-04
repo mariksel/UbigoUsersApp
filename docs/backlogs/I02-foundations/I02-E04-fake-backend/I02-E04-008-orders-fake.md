@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E04-008` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned; Implemented |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -48,3 +48,4 @@ status progresses to delivered; history and receipts (FND-8, FND-15, FND-16).
 - 2026-12-03 — In Progress. The code is built: `FakeOrdersApi` in `src/infrastructure/orders/`,
   with the timeline rules and the `RidePlanner` that Tracking serves. Not Done: the coordinator
   marks it Done once the full `npm run check` passes for the I02 stage gate.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

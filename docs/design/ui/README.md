@@ -6,7 +6,7 @@ screen shows is owned by its module page; colours, type, spacing and components 
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.2`.
 - **Status:** Approved for the platforms and the mobile-first layout in
   [FND-1](../decisions/project-foundation.md#fnd-1--product-and-platforms), the stack in
   [FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style) and
@@ -33,9 +33,9 @@ screen shows is owned by its module page; colours, type, spacing and components 
   I03 adds the actions to them. With no address chosen, the screens browse at the device's
   location
   ([FND-52](../decisions/project-foundation.md#fnd-52--with-no-address-chosen-browse-at-the-devices-location)).
-  Details first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02
-  stage gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  Details first settled in the I02 code were the builder's call and are marked
+  **Approved (FND-53)**: the user approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current design
 
@@ -87,19 +87,21 @@ least 48 px in both. The end-to-end tests run Chromium at a phone, a tablet and 
 - **Notifications.** Home's header has a bell that opens the notifications list, with a marker
   while any notification is unread
   ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list),
-  [Notifications](../modules/notifications.md)). **Proposed (builder's call):** as built in I02,
+  [Notifications](../modules/notifications.md)). **Approved (FND-53):** as built in I02,
   the bell has no marker, since Home is Restaurants' and Restaurants may not use Notifications;
-  moving the marker into the shell is the other choice at the I02 stage gate.
+  moving the marker into the shell was the other choice.
 - **Cart.** The cart is not a section. When it has items, a "View cart" bar shows the restaurant,
   the item count and the items subtotal above the bottom bar on a phone
   ([REQ-CART-7](../requirements.md#cart)). On a tablet, the restaurant page
   shows the cart as a panel beside the menu. The cart page and the tablet panel show the items
   subtotal, the delivery fee and the total
-  ([FND-39](../decisions/project-foundation.md#fnd-39--cart-totals)). **Proposed (builder's
-  call):** the read-only restaurant page of I02 has no tablet cart panel yet
+  ([FND-39](../decisions/project-foundation.md#fnd-39--cart-totals)). **Approved (FND-53):** the
+  read-only restaurant page of I02 has no tablet cart panel yet
   ([Restaurants](../modules/restaurants.md#key-business-rules)).
 - **Order in progress.** While an order is in progress, a strip above the bottom bar (phone) or at
-  the top of the content (tablet) shows its status and opens its tracking screen.
+  the top of the content (tablet) shows its status and opens its tracking screen. The shell's
+  `App` starts Orders' `OrderStripFeed` as the app opens, so the strip shows on any screen
+  without an order screen being visited first; starting it again does nothing.
 - **Detail screens.** A restaurant, checkout, tracking, the receipt and the chat open over their
   section with a back button. On a phone the bottom bar shows on the four top-level sections only,
   and every screen opened over them hides it to give itself the room, as the approved mockups
@@ -120,7 +122,7 @@ for a full address. The shell resolves the place for these screens, since Restau
 not use Addresses
 ([FND-52](../decisions/project-foundation.md#fnd-52--with-no-address-chosen-browse-at-the-devices-location)).
 
-**Proposed (builder's call):** the routes of `/`, `/search`, `/restaurants/:restaurantId` and
+**Approved (FND-53):** the routes of `/`, `/search`, `/restaurants/:restaurantId` and
 `/cart` resolve it with `resolveDeliveryPlace`, in `src/ui/shell/delivery-place.ts`, and give it
 to the page as its `place` input, in the shape Restaurants defines (`ICurrentDeliveryPlace`: the
 position, the city and the header's line). It asks Addresses' `CurrentAddress` for the current
@@ -129,7 +131,7 @@ the cart can show a fee before the customer has a full address.
 
 ## Parts from other modules
 
-**Proposed (builder's call):** a screen that shows a part drawn by a module it may not use gets
+**Approved (FND-53):** a screen that shows a part drawn by a module it may not use gets
 that part from its route, which may use both. The screen declares a slot, and the route binds it
 to loaders that each load the part's component in its own chunk when first shown:
 
@@ -146,7 +148,7 @@ Every key screen is on its route in I02 with the real components and live fake d
 works, and the actions are shown but come alive in I03
 ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)).
 The Demo page's preview controls put the fakes into states the screens can show
-([Demo](../modules/demo.md#key-business-rules)). **Proposed (builder's call):**
+([Demo](../modules/demo.md#key-business-rules)). **Approved (FND-53):**
 
 - The screens read the ports themselves and shape what they show with pure, tested view
   functions; application services come with I03's use cases. The one exception is Support's
@@ -172,15 +174,15 @@ Each section is on a lazy-loaded route, as in DeliveriesSimulator
 | `/restaurants/:restaurantId` | Restaurant and menu | [Restaurants](../modules/restaurants.md) | No ([FND-14](../decisions/project-foundation.md#fnd-14--when-sign-in-is-required)) |
 | `/addresses/pick` | Address picker with the map pin | [Addresses](../modules/addresses.md) | No ([FND-14](../decisions/project-foundation.md#fnd-14--when-sign-in-is-required)) |
 | `/notifications` | Notifications list, opened from the bell ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)) | [Notifications](../modules/notifications.md) | No; the list is empty when signed out |
-| `/cart` | Cart | [Cart](../modules/cart.md) | No ([FND-14](../decisions/project-foundation.md#fnd-14--when-sign-in-is-required)) |
+| `/cart` | Cart: the tab's title is "Cart" and the page's heading "Your cart" | [Cart](../modules/cart.md) | No ([FND-14](../decisions/project-foundation.md#fnd-14--when-sign-in-is-required)) |
 | `/checkout` | Checkout | [Orders](../modules/orders.md) | To place the order ([FND-14](../decisions/project-foundation.md#fnd-14--when-sign-in-is-required)) |
-| `/sign-in` | Phone number, SMS code, first and last name; `/sign-in?step=code&phone=…` shows the code step. **Proposed (builder's call)** | [Account](../modules/account.md) | No |
+| `/sign-in` | Phone number, SMS code, first and last name; `/sign-in?step=code&phone=…` shows the code step. **Approved (FND-53)** | [Account](../modules/account.md) | No |
 | `/orders` | Orders in progress and history | [Orders](../modules/orders.md) | Yes |
 | `/orders/:orderId` | Tracking while in progress; the receipt and rating after | [Tracking](../modules/tracking.md), [Orders](../modules/orders.md), [Ratings](../modules/ratings.md) | Yes |
 | `/support`, `/support/:conversationId` | Support chat | [Support](../modules/support.md) | Yes |
 | `/profile` | Profile, addresses, notification settings, help, sign out, delete account | [Account](../modules/account.md), [Addresses](../modules/addresses.md), [Notifications](../modules/notifications.md) | For the account parts |
 | `/demo` | Demo controls | [Demo](../modules/demo.md) | No |
-| `/demo/components` | The design system's component gallery, for developers, with no map, since Demo may not use Maps. **Proposed (builder's call)** | [Demo](../modules/demo.md) | No |
+| `/demo/components` | The design system's component gallery, for developers, with no map, since Demo may not use Maps. **Approved (FND-53)** | [Demo](../modules/demo.md) | No |
 
 A route that needs sign-in sends a signed-out customer to `/sign-in` and back afterwards. The
 routes and their read-only screens are Implemented in I02
@@ -230,7 +232,7 @@ screen readers. Each notification also goes into the notifications list behind t
 As built in I02, the banner feed (`src/ui/shell/banner-feed.ts`) fills the banner area, and
 `src/ui/shell/banners.ts` words each banner from the text catalogue, as the mockups word them,
 such as "Pizzeria Vesa accepted your order" with "Ready in about 20 min.", red for a declined
-order. **Proposed (builder's call):**
+order. **Approved (FND-53):**
 
 - The banners take turns in this order: first the notice that the demo data was reset because it
   could not be read, then the Demo SMS code, then the notifications.
@@ -251,6 +253,12 @@ fakes are bound ([layers](../architecture/layers.md#composition-root)). The `/de
 badge and the Profile link are Implemented in I02; the read-only tracking screen of I02 has no
 "Next step" button yet, which comes in I03.
 
+**Approved (FND-53):** the badge never covers the bottom bar, the order strip over it or
+a screen's cart or action bar. On a phone screen with the bottom bar, it sits on top of the bar
+and the strip, whatever their height; on a phone screen without it, it sits in the corner above
+the cart and action bars; on a tablet, in the bottom corner. `shellView` in
+`src/ui/shell/layout.ts` picks the place.
+
 ## Accessibility and text
 
 All text comes from the text catalogue, in English
@@ -260,8 +268,8 @@ All text comes from the text catalogue, in English
 `orders.declineReason` and `orders.cancelledBy`, `notifications`, `sms`, `demoDataReset` and
 `profile`. The `orders` words are keyed by the text of Orders' codes, since the catalogue's
 System folder may not use Orders; `src/ui/orders/order-text.spec.ts` checks that the keys match
-the codes. **Proposed (builder's call):** an order the customer cancelled reads "Cancelled by
-you", beside the approved "Cancelled by support". **Proposed (builder's call):** each module's
+the codes. **Approved (FND-53):** an order the customer cancelled reads "Cancelled by
+you", beside the approved "Cancelled by support". **Approved (FND-53):** each module's
 screens keep their words in a file of their own beside `text.ts`, such as `cart-text.ts`,
 `checkout-text.ts`, `order-screens-text.ts`, `restaurants-text.ts`, `addresses-text.ts`,
 `account-text.ts`, `support-text.ts`, `notification-list-text.ts` and `demo-text.ts`; `TEXT`
@@ -279,7 +287,7 @@ every control, keyboard use on the web, and text that grows with the system's fo
 | `src/ui/shell/routes.ts`, `paths.ts` | The routes of the table above, each lazy-loaded, and their paths, with `orderLink` and `conversationLink` for an order's or a chat's screen; the routes bind the order page's and the profile's [parts from other modules](#parts-from-other-modules) | Implemented |
 | `src/ui/shell/delivery-place.ts` | `resolveDeliveryPlace`, the [delivery place](#delivery-place) for Home, search, a restaurant and the cart | Implemented |
 | `src/ui/shell/sections.ts` | The four top-level sections and the side navigation's support chat entry | Implemented |
-| `src/ui/shell/layout.ts` | The phone and tablet layouts, their breakpoint, and where the bottom bar and the order strip show, as tested functions | Implemented |
+| `src/ui/shell/layout.ts` | The phone and tablet layouts, their breakpoint, and where the bottom bar, the order strip and the demo badge show, as tested functions | Implemented |
 | `src/ui/shell/shell-slots.ts` | The places the shell keeps for the features: the banner, the order strip and the demo badge | Implemented |
 | `src/ui/system/components/` | The design system's core components, and `flow-page.css`, shared by the flow screens ([design system](design-system.md#core-components)) | Implemented |
 | `src/ui/system/text/` | The text catalogue, `text.ts`, with each module's screens' words in a file of its own; the formats for screens; and the check that templates hold no literal text | Implemented |
@@ -289,4 +297,5 @@ every control, keyboard use on the web, and text that grows with the system's fo
 | `src/ui/account/sign-in-prompt/` | The sign-in prompt the screens that need sign-in show a signed-out customer | Implemented |
 | `src/ui/test-setup.ts` | Sets up Angular's test environment for component tests | Implemented |
 | `public/fonts/poppins/`, `public/brand/` | The bundled Poppins files and the logos, served as they are | Implemented |
+| `public/favicon.svg` | The browser's tab icon, linked from `index.html` ([design system](design-system.md#brand-assets)) | Implemented |
 | `public/illustrations/` | The flat food illustrations, one SVG per key ([design system](design-system.md#icons-and-imagery)) | Implemented |

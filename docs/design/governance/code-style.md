@@ -9,8 +9,10 @@ changes were approved at the I01 stage gate
 
 ## Version and status
 
-- **Design version:** `D0.1.1`.
-- **Status:** Approved by adoption, and the changes for this app in FND-44. The tooling that
+- **Design version:** `D0.1.3`.
+- **Status:** Approved by adoption, and the changes for this app in FND-44 and, for the rules
+  first set in the I02 code, at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)). The tooling that
   checks the rules was set up in I02-E01, and the code written in I02 follows them, so most rules
   are Applied. A rule stays Planned where nothing it names exists yet, such as follow-ups, or
   where its check is not written yet. The
@@ -21,8 +23,9 @@ changes were approved at the I01 stage gate
 - **Source:** where a rule comes from. "DeliveriesSimulator" means its user chose the rule there,
   comparing Google's TypeScript guide, Angular's guide (v22), Airbnb's JavaScript guide, and
   Microsoft's TypeScript guidelines (written for that compiler's own contributors only); the guides
-  it agrees with follow. Where they disagree, the user's choice wins. "Approved (FND-44)" marks a
-  change for this app. A cited record, such as FND-10, is the decision the rule rests on.
+  it agrees with follow. Where they disagree, the user's choice wins. "Approved (FND-44)" or
+  "Approved (FND-53)" marks a change for this app. A cited record, such as FND-10, is the
+  decision the rule rests on.
 - **Checked by:** Prettier, ESLint, Stylelint, dependency-cruiser, a test, or review, where no tool
   can check it.
 - **Status:** Planned means the foundations initiative (I02) applies it, or the stage it names.
@@ -176,6 +179,7 @@ The design is in the [layers](../architecture/layers.md) page. These are its rul
 | Coverage of at least 95% of lines, 90% of branches, and 90% of functions | DeliveriesSimulator | `npm run check` | Applied |
 | Mutation testing with Stryker, on demand | DeliveriesSimulator | `npm run test:mutation` | Applied |
 | End-to-end tests run in Chromium only, at phone (390 × 844), tablet (1366 × 1024, the mockups' size), and desktop (1440 × 900) sizes ([FND-32](../decisions/project-foundation.md#fnd-32--supported-browsers-and-devices-for-now), [FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)) | User | Playwright | Applied |
+| End-to-end tests of the key screens fix the browser's clock at 12:00 in Tirana, when every sample restaurant is open, so they pass at any time of day ([FND-51](../decisions/project-foundation.md#fnd-51--the-demo-sample-order-keeps-the-opening-hours-rule)) | Approved (FND-53) | Playwright's clock, in `e2e/screens.spec.ts` | Applied |
 | Snapshot-equality tests prove that the fake backend's state stays immutable. This adapts DeliveriesSimulator's tests for runs | Approved (FND-44) | Tests | Planned |
 
 ## Lint settings

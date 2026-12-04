@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E05-001` |
 | Parent | [I02-E05 — Stage gate](I02-E05-stage-gate-backlog.md) |
-| Status | Proposed |
+| Status | Done |
 | Priority | Critical |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -45,3 +45,6 @@ to Implemented only where code exists.
 ## Status history
 
 - 2026-12-03 — Created as Proposed.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).
+  The user ran the app in Chrome and approved the stage (U49); `npm run check` passes, and every
+  builder's call pending the gate is approved as built. I03 can start.

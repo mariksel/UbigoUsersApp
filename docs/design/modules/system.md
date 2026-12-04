@@ -5,7 +5,7 @@ basics, and the fake backend's storage and reset.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** Implemented in the foundations initiative (I02), before any feature
   ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)), in
   [I02-E02](../../backlogs/I02-foundations/I02-E02-architecture-skeleton/I02-E02-architecture-skeleton-backlog.md)
@@ -15,9 +15,9 @@ basics, and the fake backend's storage and reset.
   module ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style),
   [O-1](../decisions/project-foundation.md#o-1--deliveriessimulator-stack-and-style)) and the
   market in [FND-11](../decisions/project-foundation.md#fnd-11--launch-market); the module's
-  boundary is approved in the [module map](README.md). Details first settled in the I02 code are
-  marked **Proposed (builder's call)**, pending the I02 stage gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  boundary is approved in the [module map](README.md). Details first settled in the I02 code were
+  the builder's call and are marked **Approved (FND-53)**: the user approved them at the I02 stage
+  gate ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -56,14 +56,14 @@ DeliveriesSimulator. It knows no other module.
   numbers, `+355 6x xxx xxxx`, since the number receives an SMS code
   ([FND-9](../decisions/project-foundation.md#fnd-9--sign-up-and-sign-in-method)). It is kept as
   `+355691234567` and shown as `+355 69 123 4567`.
-- **Proposed (builder's call):** a typed number is accepted with the country code in any usual
+- **Approved (FND-53):** a typed number is accepted with the country code in any usual
   form (`+355`, `00355` or `355`), with the national trunk `0`, or with nothing before the `6`;
   spaces, dashes, dots and brackets between digits are ignored. After that it must be `6` and 8
   more digits. Anything else is refused as `phoneNumber.invalid`.
 - A city is one of the 16 Albanian cities the backend accepts
   ([FND-11](../decisions/project-foundation.md#fnd-11--launch-market)); the list was copied from
   Ubigo.BackendV0's `AlbaniaCity` on 2026-12-03, with the backend's spelling, such as `Durrës`.
-- **Proposed (builder's call):** a city's name matches ignoring case and spaces around it, as the
+- **Approved (FND-53):** a city's name matches ignoring case and spaces around it, as the
   backend does, but not accents: `durrës` matches and `Durres` does not. A name outside the 16 is
   refused as `city.unknown`. The failure codes keep the names the code uses
   ([FND-49](../decisions/project-foundation.md#fnd-49--failure-codes-keep-the-names-the-code-uses)).
@@ -74,7 +74,7 @@ DeliveriesSimulator. It knows no other module.
   later. This is the builder's call recorded in
   [FND-10](../decisions/project-foundation.md#fnd-10--languages).
 - Expected failures are typed results; exceptions are bugs
-  ([layers](../architecture/layers.md#validation-and-errors)). **Proposed (builder's call):** the
+  ([layers](../architecture/layers.md#validation-and-errors)). **Approved (FND-53):** the
   codes System defines are `phoneNumber.invalid`, `city.unknown` and `network.unavailable`.
 - **Approved (FND-44):** the whole app reads the time from the `Clock`
   port and waits through the `Scheduler` port, never from the device directly. With the fakes, both

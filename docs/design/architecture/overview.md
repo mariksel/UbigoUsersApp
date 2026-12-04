@@ -6,7 +6,7 @@ overview](../system/overview.md) and the [requirements](../requirements.md).
 
 ## Version and status
 
-- **Architecture version:** `A0.2.0`.
+- **Architecture version:** `A0.2.1`.
 - **Status:** Approved for the stack and style in
   [FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style) and
   [FND-31](../decisions/project-foundation.md#fnd-31--package-versions), for the platforms in
@@ -18,8 +18,9 @@ overview](../system/overview.md) and the [requirements](../requirements.md).
   [FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now).
   Implemented: the [foundations initiative](../roadmap/implementation-roadmap.md) (I02) built the
   workspace, the build, the layers, the composition root and every port's fake. Details first
-  settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
   Details not settled by an earlier decision were the builder's call and are marked
   **Approved (FND-44)**: they were approved at the I01 stage gate
   ([FND-44](../decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)).
@@ -111,7 +112,7 @@ This is the layout built in I02, as in DeliveriesSimulator
 | `vitest.config.ts`, `playwright.config.ts`, `tsconfig.spec.json` | Test tools: Vitest's core, UI and tools projects, where the UI project, which also runs the composition root's specs, sends only `src/ui/` files through the Angular compiler; Playwright with phone, tablet and desktop viewports in Chromium | Implemented |
 | `stryker.config.json`, `vitest.stryker.config.ts` | Mutation testing | Implemented |
 | `.editorconfig`, `.gitattributes`, `.prettierrc.json`, `.prettierignore`, `eslint.config.mjs`, `.stylelintrc.json` | Code style | Implemented |
-| `public/fonts/poppins/` | Poppins font files and their licence, bundled so the app works offline (**Approved (FND-44)**); served from `public/` rather than `src/ui/assets/fonts/`, a **Proposed (builder's call)** | Implemented |
+| `public/fonts/poppins/` | Poppins font files and their licence, bundled so the app works offline (**Approved (FND-44)**); served from `public/` rather than `src/ui/assets/fonts/` (**Approved (FND-53)**) | Implemented |
 | `public/brand/` | The logos the app shows | Implemented |
 | `public/illustrations/` | The flat food illustrations ([design system](../ui/design-system.md#icons-and-imagery)) | Implemented |
 | `*.spec.ts`, beside the code they test | Unit and component tests | Implemented |

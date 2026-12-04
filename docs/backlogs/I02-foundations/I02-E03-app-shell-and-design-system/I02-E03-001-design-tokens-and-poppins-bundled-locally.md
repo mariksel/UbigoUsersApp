@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E03-001` |
 | Parent | [I02-E03 — App shell and design system in code](I02-E03-app-shell-and-design-system-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -41,3 +41,4 @@ works offline (FND-13, FND-21, FND-29).
 - 2026-12-03 — Created as Proposed.
 - 2026-12-03 — Ready. Its dependencies, the I01 stage gate and I02-E01-003, are Done.
 - 2026-12-03 — In Progress. Work started today.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

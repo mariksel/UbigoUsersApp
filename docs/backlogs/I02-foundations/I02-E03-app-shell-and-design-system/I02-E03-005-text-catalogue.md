@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E03-005` |
 | Parent | [I02-E03 — App shell and design system in code](I02-E03-app-shell-and-design-system-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -34,3 +34,4 @@ All UI text in one catalogue, in English, so another language can be added later
 
 - 2026-12-03 — Created as Proposed.
 - 2026-12-03 — In Progress. Work started today, before I02-E02-001 was Done.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

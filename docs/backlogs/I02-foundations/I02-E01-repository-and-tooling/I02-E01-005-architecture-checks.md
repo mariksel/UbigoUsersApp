@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E01-005` |
 | Parent | [I02-E01 — Repository and tooling](I02-E01-repository-and-tooling-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -53,3 +53,7 @@ application-core) with no Angular or DOM types (O-1).
   `scripts/core-purity.spec.mjs`, not by the core type check, which still catches DOM types. The
   user confirms the rewording at the I02 stage gate. Still In Progress until then and until the
   full `npm run check` passes.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).
+  The user approved the stage with the reworded criterion: dependency-cruiser's
+  `core-is-framework-free` rule and `scripts/core-purity.spec.mjs` catch an Angular import in
+  the core.

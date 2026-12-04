@@ -6,7 +6,7 @@ the controls a developer has over them.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** Approved: fakes inside the app, one per port, working offline
   ([FND-21](../decisions/project-foundation.md#fnd-21--how-the-backend-is-mocked)); every outside
   service faked until its real provider is chosen in I05
@@ -26,9 +26,9 @@ the controls a developer has over them.
   with the sample data matching the mockups, unless another decision is cited.
   Implemented in I02
   ([I02-E04](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-fake-backend-backlog.md)).
-  Details first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02
-  stage gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  Details first settled in the I02 code were the builder's call and are marked
+  **Approved (FND-53)**: the user approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Principles
 
@@ -63,7 +63,7 @@ it is renamed. Streets, the river and neighbourhoods are real places in Tirana, 
 labels and positions, so positions look right on a real map later ([Maps](../modules/maps.md),
 [FND-48](../decisions/project-foundation.md#fnd-48--real-tirana-street-names-on-the-synthetic-map)).
 Tirana's side streets carry real Tirana names too. Street names for the other 15 cities'
-synthetic maps are left to the I02 stage gate; until then they are made up. The sample
+synthetic maps are made up, **Approved (FND-53)** at the I02 stage gate. The sample
 restaurants are in code, in `src/infrastructure/restaurants/`, not stored, and times are in
 Europe/Tirane
 ([FND-11](../decisions/project-foundation.md#fnd-11--launch-market)).
@@ -94,7 +94,7 @@ menu. Examples of options:
   (+70 ALL).
 - **Byrektore Lulja, Byrek with spinach, 150 ALL.** No options.
 
-**Proposed (builder's call):** the menus other than Pizzeria Vesa's, which the mockups do not
+**Approved (FND-53):** the menus other than Pizzeria Vesa's, which the mockups do not
 show, are made up for the fake, each showing what its row in the table says. The fourth Kodra
 add-on, caramelised onion, was added so that "up to four" can be reached. Byrektore Lulja's
 "Byrek with leeks" is sold out, to show an item the restaurant marked unavailable
@@ -110,7 +110,7 @@ mockups' fees and times hold there: for example 150 ALL and 25–35 min for Pizz
 for Byrektore Lulja. An address in another city, such as Durrës, is out of range of every
 restaurant. There is no minimum order.
 
-**Proposed (builder's call):** the ride time for the delivery time shown before ordering is the
+**Approved (FND-53):** the ride time for the delivery time shown before ordering is the
 straight-line distance at 25 km/h, not the route on the synthetic map, because Restaurants may
 not use Maps ([module map](../modules/README.md#dependency-graph)). The order's timeline uses the
 route ([driver movement](#driver-movement)), so the arrival on the tracking screen may differ
@@ -120,7 +120,7 @@ address in a straight line.
 **Ratings.** Each restaurant starts with the seeded rating in the table: an average food score and
 a number of ratings. Each food score a customer sends is added to the restaurant's tally, which
 the Restaurants fake keeps in its `rating-tallies` store and the Ratings fake adds to through the
-Ratings ──> Restaurants edge (**Proposed (builder's call)**, replacing the I01 design's tally in
+Ratings ──> Restaurants edge (**Approved (FND-53)**, replacing the I01 design's tally in
 System; [Ratings](../modules/ratings.md), [Restaurants](../modules/restaurants.md)). The
 restaurant's public rating is
 the seeded and new scores together, as the backend would work it out
@@ -178,7 +178,7 @@ order already placed ([O-3](../decisions/project-foundation.md#o-3--backend-api-
 - [Demo](../modules/demo.md) asked for the next order to be declined, with "An item you ordered is
   no longer available"
   ([FND-46](../decisions/project-foundation.md#fnd-46--the-demo-decline-control-arms-the-next-order)).
-  It does not decline an order already waiting. **Proposed (builder's call):** the request is
+  It does not decline an order already waiting. **Approved (FND-53):** the request is
   kept in memory only, so a reset, or closing and reopening the app, forgets it.
 
 **Cancel by the customer.** Allowed only while the order waits for the restaurant
@@ -225,7 +225,7 @@ and tested before the backend has one
   - anything else: "Thanks for your message. One of our team will reply here shortly."
 - A pending reply is stored with its due time, so it arrives even if the app was closed meanwhile.
 - A Demo control sends the pending reply now.
-- **Proposed (builder's call):**
+- **Approved (FND-53):**
   - The first message of a conversation gets only the greeting; the replies chosen by words start
     with the second message.
   - In a general conversation, with no order, *cancel* and *where*, *late*, *how long* get the
@@ -287,7 +287,7 @@ again from its sample data, or empty, when it is next opened. Reset also turns t
 call" switch off and forgets Demo's "decline the next order" request, and each fake that keeps
 anything in memory clears it then. Step 5 is the Demo page's: it goes to Home and loads the app
 again, so the session and the cart held in memory start again from the cleared device data
-([Demo](../modules/demo.md#key-business-rules)). **Proposed (builder's call):** each store's
+([Demo](../modules/demo.md#key-business-rules)). **Approved (FND-53):** each store's
 seed version is
 kept in the database's `meta` store, so a release with new sample data reseeds only that store
 ([persistence](../data/persistence.md#change-rules)).

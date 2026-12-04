@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E04-001` |
 | Parent | [I02-E04 — Fake backend](I02-E04-fake-backend-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned; Implemented |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
-| Completed | Not completed |
+| Last updated | 2026-12-04 |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -45,3 +45,4 @@ address and the other device data. Migrations for both.
   `src/infrastructure/system/fake-backend/`, with both databases, the store registry, migrations,
   reset and the fail-next-call switch, tested against `fake-indexeddb`. Not Done: the coordinator
   marks it Done once the full `npm run check` passes for the I02 stage gate.
+- 2026-12-04 — Done; I02 stage gate passed (FND-53).

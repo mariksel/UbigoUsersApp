@@ -6,7 +6,7 @@ behind the home bell.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** The ports, the fake, the list's store and the notification centre are Implemented in
   I02
   ([I02-E04-012](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-012-notifications-as-in-app-banners.md));
@@ -28,10 +28,10 @@ behind the home bell.
   The ports, the fake and the list's store are built in the foundations initiative (I02), the
   banners and the list's screen in I03
   ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations),
-  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  [P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details first
+  settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
+  approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -82,7 +82,7 @@ Serves [notifications](../requirements.md#notifications).
   - Every notification the settings allow is added to the list, including those that arrive
     while the app is closed or while the screen in view already shows the change; those raise no
     banner.
-- **Proposed (builder's call):**
+- **Approved (FND-53):**
   - An order raises no notification when it is placed (waiting for the restaurant) or cancelled.
     Whether a cancellation by support should notify is still
     [open](../governance/open-decisions.md#product).
@@ -95,7 +95,7 @@ Serves [notifications](../requirements.md#notifications).
   - A notification's ID is made from the order and the event, or from the message, so the same
     change is never listed twice. The list is emptied, and the banners taken away, at sign-out,
     account deletion and reset.
-- **Proposed (builder's call)**, the read-only screens of I02
+- **Approved (FND-53)**, the read-only screens of I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations)):
   - The notifications list has no mockup. It is built from the design system's cards and list
     rows, newest first, with the unread ones marked; signed out, it is empty.

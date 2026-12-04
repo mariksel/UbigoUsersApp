@@ -4,7 +4,7 @@ Owns what data the app keeps on the device, where it lives, and how it changes b
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.1`.
 - **Status:** Approved for the fakes' state on the device, in IndexedDB, with a reset, in
   [FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device),
   and for the persisted-record style of DeliveriesSimulator in
@@ -14,9 +14,9 @@ Owns what data the app keeps on the device, where it lives, and how it changes b
   Implemented in the foundations initiative (I02)
   ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives),
   [I02-E04-001](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-001-fake-storage-engine.md)).
-  Details first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02
-  stage gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  Details first settled in the I02 code were the builder's call and are marked
+  **Approved (FND-53)**: the user approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current design
 
@@ -49,7 +49,7 @@ device data, not fake-backend data: the list is kept on the device
 ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)), and with a real push
 provider the device keeps what it received, so the store stays when the backend fakes go.
 
-**Proposed (builder's call):** both databases are served by one engine in System's fake backend,
+**Approved (FND-53):** both databases are served by one engine in System's fake backend,
 `IndexedDbFakeBackendData`, through which the device stores (session, cart, current address,
 notifications and their settings) are also reached. When the backend fakes go in I04, the part of
 the engine that serves `ubigo-device` stays, and the `ubigo-fake-backend` part goes.
@@ -69,12 +69,12 @@ the engine that serves `ubigo-device` stays, and the `ubigo-fake-backend` part g
 | Orders and their status changes | [Orders](../modules/orders.md) | `ubigo-fake-backend`, `orders` | Until reset | Status is worked out from the stored timeline and the clock |
 | Driver and route of an order | [Tracking](../modules/tracking.md) | Not stored: worked out from the order and the map | — | |
 | Ratings | [Ratings](../modules/ratings.md) | `ubigo-fake-backend`, `ratings` | Until the account is deleted, or reset | One per delivered order |
-| Rating tallies | [Restaurants](../modules/restaurants.md), fed by [Ratings](../modules/ratings.md) through the Ratings ──> Restaurants edge; **Proposed (builder's call)**, in place of System | `ubigo-fake-backend`, `rating-tallies` | Until reset | Per restaurant: the number and sum of new food scores, added to the seeded ratings ([FND-37](../decisions/project-foundation.md#fnd-37--public-restaurant-ratings)) |
+| Rating tallies | [Restaurants](../modules/restaurants.md), fed by [Ratings](../modules/ratings.md) through the Ratings ──> Restaurants edge; **Approved (FND-53)**, in place of System | `ubigo-fake-backend`, `rating-tallies` | Until reset | Per restaurant: the number and sum of new food scores, added to the seeded ratings ([FND-37](../decisions/project-foundation.md#fnd-37--public-restaurant-ratings)) |
 | Chats and messages | [Support](../modules/support.md) | `ubigo-fake-backend`, `chats` | Until the account is deleted, or reset | Including the fake agent's pending replies |
 | Notifications list | [Notifications](../modules/notifications.md) | `ubigo-device`, `notifications` | Until sign-out, account deletion or reset | Order updates and support replies, newest first, each read or unread ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)) |
 | Notification settings | [Notifications](../modules/notifications.md) | `ubigo-device`, `notification-settings` | Until changed or reset | Order updates and support messages ([REQ-PROF-4](../requirements.md#profile)) |
 | Simulated clock's anchor and speed | [System](../modules/system.md) | `ubigo-fake-backend`, `clock` | Until reset | So progress continues across restarts |
-| Each store's schema version and seed version | [System](../modules/system.md) | `ubigo-fake-backend`, `meta`, and `ubigo-device`, `meta` | Until reset | One record per store, keyed by the store's name. Two `meta` stores, one in each database, are **Proposed (builder's call)** |
+| Each store's schema version and seed version | [System](../modules/system.md) | `ubigo-fake-backend`, `meta`, and `ubigo-device`, `meta` | Until reset | One record per store, keyed by the store's name. Two `meta` stores, one in each database, are **Approved (FND-53)** |
 
 ## Persisted records
 

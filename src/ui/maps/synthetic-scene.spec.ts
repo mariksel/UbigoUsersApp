@@ -98,6 +98,50 @@ describe('the synthetic scene', () => {
         ]);
     });
 
+    it('moves a road name along its road when a marker is on it', () => {
+        const onTheName = {
+            ...NOTHING,
+            restaurant: testPosition(-160, 40),
+            home: testPosition(300, 40),
+        };
+
+        const scene = sceneOf(MAP, onTheName);
+
+        const name = scene.labels.find((label) => label.text === 'Rruga e Kavajës');
+        expect(name?.at.x).toBeCloseTo(-74);
+        expect(name?.at.y).toBeCloseTo(24);
+    });
+
+    it('moves a name down its road to the nearest clear place when a marker is on it', () => {
+        const onTheName = { ...NOTHING, driver: testPosition(30, 120) };
+
+        const scene = sceneOf(MAP, onTheName);
+
+        const name = scene.labels.find((label) => label.text === 'Rruga Myslym Shyri');
+        expect(name?.at.x).toBeCloseTo(14);
+        expect(name?.at.y).toBeCloseTo(118);
+    });
+
+    it('keeps every name clear of the restaurant, the address and the driver', () => {
+        const scene = sceneOf(MAP, TRACKING);
+
+        const places = scene.labels.map((label) => [label.text, label.at]);
+        expect(places).toEqual([
+            ['Rruga Myslym Shyri', { x: 14, y: 54.5 }],
+            ['Rruga e Kavajës', { x: -132.5, y: 24 }],
+            ['Lana', { x: 0, y: 173 }],
+        ]);
+    });
+
+    it('leaves out a name a marker would hide', () => {
+        const onTheRiver = { ...NOTHING, home: testPosition(15, 254) };
+
+        const scene = sceneOf(MAP, onTheRiver);
+
+        const names = scene.labels.map((label) => label.text);
+        expect(names).not.toContain('Lana');
+    });
+
     it('leaves out a river out of view', () => {
         const far = { ...NOTHING, focus: testPosition(0, -900) };
 

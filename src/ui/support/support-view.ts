@@ -15,7 +15,7 @@ import { TEXT } from '../system/text/text';
 export interface IConversationRow {
     /** Which conversation it is. */
     readonly id: string;
-    /** What it is about: `Ubigo support`, or `Order #1042 · Pizzeria Vesa`. */
+    /** What it is about: `Ubigo support`, or `Order UB-1042 · Pizzeria Vesa`. */
     readonly title: string;
     /** Its latest message, or what an empty one is for. */
     readonly preview: string;

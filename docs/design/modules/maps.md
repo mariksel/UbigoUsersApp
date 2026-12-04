@@ -5,7 +5,7 @@ drawn for now.
 
 ## Version and status
 
-- **Design version:** `D0.2.0`.
+- **Design version:** `D0.2.2`.
 - **Status:** The port, the synthetic map and the map view are Implemented in I02
   ([I02-E04-005](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-005-synthetic-map.md)).
   The synthetic map is approved in
@@ -15,9 +15,9 @@ drawn for now.
   [FND-48](../decisions/project-foundation.md#fnd-48--real-tirana-street-names-on-the-synthetic-map).
   The port and the synthetic map are built in the foundations initiative (I02)
   ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)). Details
-  first settled in the I02 code are marked **Proposed (builder's call)**, pending the I02 stage
-  gate
-  ([open decisions](../governance/open-decisions.md#builders-calls-pending-the-i02-stage-gate)).
+  first settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the
+  user approved them at the I02 stage gate
+  ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -51,11 +51,12 @@ tracking](../requirements.md#order-tracking) (the live driver).
   Its side streets carry real Tirana street names too, such as Rruga Ibrahim Rugova and Rruga e
   Dibrës. The names are labels: the side streets are placed by the grid, not where they really
   run. Restaurants, people and the demo data stay fictional.
-- **Undecided:** street names for the other 15 cities' grids are left to the I02 stage gate
-  ([FND-48](../decisions/project-foundation.md#fnd-48--real-tirana-street-names-on-the-synthetic-map)).
-  For now they share one town plan with made-up names, such as Bulevardi Qendror and Rruga
-  Kryesore for the main roads, and Rruga e Ullirit and Rruga e Lules for side streets.
-- **Proposed (builder's call):**
+- **Approved (FND-53):** the other 15 cities' grids share one town plan with made-up street
+  names, such as Bulevardi Qendror and Rruga Kryesore for the main roads, and Rruga e Ullirit and
+  Rruga e Lules for side streets. FND-48 left these names to the I02 stage gate
+  ([FND-48](../decisions/project-foundation.md#fnd-48--real-tirana-street-names-on-the-synthetic-map)),
+  which kept them made up.
+- **Approved (FND-53):**
   - Each grid is laid out about the crossing of the city's two main roads, at the city's real
     position, with streets 200 m apart north to south and 170 m apart east to west. Tirana's
     grid adds the river, a diagonal main road and the Grand Park; the other cities share one town
@@ -68,6 +69,16 @@ tracking](../requirements.md#order-tracking) (the live driver).
     the fakes use.
   - The map view is an Angular component behind its own abstract class in UI, so a provider's map
     component can replace it in I05.
+  - The synthetic map shows its whole view, fitted inside its holder (SVG's `meet`, not `slice`),
+    so no marker is ever cut off. Its view is everything it shows, with padding, and no smaller
+    than a phone's map. Around the view it draws the map far enough to fill a holder up to three
+    times as wide as tall, or as tall as wide, so a holder of another shape shows more map, not
+    an empty edge. `MapViewHost` is a one-cell grid, so the map view it creates fills it.
+  - A main road's name sits beside it inside the view: below a road running across, from near
+    the view's left edge, and beside a road running down, a little below the view's middle. When
+    the restaurant, the address or the driver would cover the name, the name moves along its
+    road to the nearest clear place; with none, it is left out. A river's name, near the view's
+    left edge, is left out when a marker would cover it. A name never hides under a marker.
 
 ## Dependencies
 

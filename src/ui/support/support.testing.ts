@@ -53,7 +53,7 @@ function orderEntry(): IConversationEntry {
     };
 }
 
-/** A conversation about order #1042 from Pizzeria Vesa, asked at 19:20 and answered at 19:21. */
+/** A conversation about order UB-1042 from Pizzeria Vesa, asked at 19:20 and answered at 19:21. */
 export const ORDER_ENTRY = orderEntry();
 
 /** A chat backend with no one signed in. */
