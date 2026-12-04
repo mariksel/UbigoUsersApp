@@ -340,7 +340,7 @@ Undecided, Superseded.
 
 - **Approved:** 2026-12-03, by the user ("go"), at the I01 stage gate.
 - **Decision:** Every statement marked "Proposed (builder's call)" in the design docs, the design
-  system and the backlog is approved as written on 2026-12-03, as amended by FND-36 to FND-43.
+  system and the backlog is kept unchanged on 2026-12-03, as amended by FND-36 to FND-43.
   The summary shown to the user covered sign-in, addresses, discovery and menu, cart and
   checkout, tracking, after delivery, profile, chat, notifications, the fake backend and the
   architecture.

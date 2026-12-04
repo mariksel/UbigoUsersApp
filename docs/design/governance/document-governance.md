@@ -74,9 +74,10 @@ it improves navigation. Keep links relative and test them when adding or moving
 pages.
 
 When code changes materially, update the related page and the relevant
-version label and status. Do not copy full source plans into this graph;
-summarize and link to the authoritative plan or decision record. Do not mark a
-decision approved unless its source says it is approved.
+version label and status. Pages in this graph
+summarize a plan and link to the authoritative plan or decision record
+instead of repeating it in full. A decision counts as approved only when its
+source says so.
 
 Project-specific architecture, design constraints, and business rules belong
 in the appropriate design, module, integration, decision, or plan document, not
