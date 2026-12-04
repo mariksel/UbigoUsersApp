@@ -95,11 +95,11 @@ function kindOf(kind: string): ProblemKind {
     return required(known, `the problem kind "${kind}"`);
 }
 
-/** A stored refund method as the domain's; the stored check lets only known ones in. */
+/** Converts a stored refund method into the domain's; only known methods are ever stored. */
 const methodOf = (method: string): RefundMethod =>
     method === RefundMethod.Card ? RefundMethod.Card : RefundMethod.Credits;
 
-/** A stored problem report as the fake uses it. It throws when the record breaks its rules. */
+/** Converts a stored record into the fake's in-memory form; an invalid record throws. */
 export function fromPersistedProblemReport(record: IPersistedProblemReport): IStoredProblemReport {
     const { cardPaymentId, refundAmount, refundedAt } = record;
     const items = record.items.map(itemOf);
