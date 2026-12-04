@@ -6,7 +6,7 @@ reviews.
 
 ## Version and status
 
-- **Design version:** `D0.4.2`.
+- **Design version:** `D0.4.3`.
 - **Status:** The port and its fake are Implemented in I02
   ([I02-E04-010](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-010-ratings-fake.md));
   the rating form, read-only, is Implemented in I02
@@ -86,8 +86,8 @@ Serves [after delivery](../requirements.md#after-delivery) (rate).
   ([Account](account.md#key-business-rules)). Ratings does not use Account, so the composition
   root adapts the Ratings fake to Account's deletion hook; Ratings' hook runs after Orders' and
   Addresses' and before Support's, and never stops the deletion.
-- **Implemented in I02-E08**, the extended features' rules, with the builder's calls (Proposed)
-  where no record decides:
+- **Implemented in I02-E08**, the extended features' rules, with the builder's calls,
+  **Approved (FND-102)**, where no record decides:
   - A rating holds a food score for each restaurant of the order, in its order: one for an order
     from one restaurant, one for each restaurant of a combined delivery
     ([FND-63](../decisions/project-foundation.md#fnd-63--rating-a-combined-delivery)). Scores

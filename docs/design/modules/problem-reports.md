@@ -5,12 +5,14 @@ it leads to.
 
 ## Version and status
 
-- **Design version:** `D0.3.2`.
+- **Design version:** `D0.3.3`.
 - **Status:** **Approved (FND-99)**: the module, its boundary and its edges, proposed on
   2026-12-04 as the builder's call, were approved by the user
   ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
-  The rules below are Approved by the records they cite; the port's name and calls are still
-  Proposed, as the builder's call. Its domain, port and fake are Implemented in I02-E08
+  The rules below are Approved by the records they cite; the port's name and calls were the
+  builder's call and are **Approved (FND-102)**: the user approved them at the second I02 stage
+  gate ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
+  Its domain, port and fake are Implemented in I02-E08
   (I02-E08-021); its screens are Planned for I03-E27
   ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes),
   [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
@@ -72,7 +74,7 @@ Serves the problem reports and refunds section of the [requirements](../requirem
   store is at schema version 2, which keeps each item's units; a version 1 item reads as one
   unit. It is seeded with one sample report waiting for review, the demo customer's damaged
   classic burger, so Demo's "Approve the refund" has a report to act on (I02-E08-026, the
-  builder's call).
+  builder's call, **Approved (FND-102)**).
 - A photo comes from the camera or the gallery and is shrunk on the phone to at most 1600 px
   and 1 MB (U209). Implemented in the fake: it refuses a photo that is not a readable JPEG or
   PNG (`problemReport.photoUnreadable`) or is over 1600 px on its longer side or 1,000,000 bytes
@@ -108,9 +110,9 @@ Keeping reports in Support, which would then use Credits and Payments, was the o
 
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
-| `ProblemReportsApi` (Proposed) | The backend's problem reports: report, the report's state, and the refund | `FakeProblemReportsApi` (Implemented in I02-E08): keeps reports in the `problem-reports` store ([fake backend](../integrations/fake-backend.md#reviews-delivery-preferences-driver-chat-and-problem-reports)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
+| `ProblemReportsApi` (Approved (FND-102)) | The backend's problem reports: report, the report's state, and the refund | `FakeProblemReportsApi` (Implemented in I02-E08): keeps reports in the `problem-reports` store ([fake backend](../integrations/fake-backend.md#reviews-delivery-preferences-driver-chat-and-problem-reports)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
 
-The port's calls, as built in I02-E08 (Implemented; their names Proposed):
+The port's calls, as built in I02-E08 (Implemented; their names **Approved (FND-102)**):
 
 ```ts
 abstract class ProblemReportsApi {

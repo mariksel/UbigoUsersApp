@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E07-004` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Implemented; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -43,6 +43,7 @@ and the install, and how Stryker is started, followed and resumed.
 ## Sources and evidence
 
 - [Project foundation: FND-94](../../../design/decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)
+- [Project foundation: FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)
 
 ## Status history
 
@@ -76,3 +77,10 @@ and the install, and how Stryker is started, followed and resumed.
   styles 3 s, lint 87 s, architecture 17 s, types 39 s, unit tests with coverage 169 s and
   end-to-end tests 87 s. Remaining: the times on 4 cores and 16 GB, from the devbox run
   (I02-E07-009).
+- 2026-12-04 — Done; the second I02 stage gate passed, answering U234, as recorded in
+  [FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed).
+  The devbox run was simulated on this machine, Windows under Node 22.21.0, with a clean `npm ci`
+  and `npm run check`, and was accepted by FND-102 in place of a run on the devbox itself. It
+  stands for the times on 4 cores and 16 GB. The last full `npm run check` under Node 22.21.0
+  passed in 603 s: 4,971 unit tests in 288 files, and 113 end-to-end tests passed, 25 skipped by
+  viewport design; committed locally as `7b0fff5`. No command came near 20 minutes.

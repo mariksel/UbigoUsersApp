@@ -8,9 +8,9 @@ Ready. Every fake keeps its state on the device, works offline and follows the m
 (FND-21, FND-30, FND-94). The project foundation decisions stay authoritative for every rule. Part
 of [I02 — Foundations](../I02-foundations-backlog.md).
 
-On 2026-12-04 the fakes of every item are built and the full `npm run check` passes; twenty-four
-items are Done, and the developer controls (I02-E08-025) and the sample data (I02-E08-026) await
-the user's approval at the second stage gate, I02-E09.
+On 2026-12-04 the fakes of every item are built and the full `npm run check` passes; every item
+is Done, the developer controls (I02-E08-025) and the sample data (I02-E08-026) once the user
+approved them at the second stage gate, I02-E09 (FND-102).
 
 ## Items
 
@@ -38,5 +38,5 @@ the user's approval at the second stage gate, I02-E09.
 - [I02-E08-022 — Public reviews, replies and ratings of combined deliveries](I02-E08-022-public-reviews-replies-and-ratings-of-combined-deliveries.md) — Done — Priority: High — Last updated: 2026-12-04
 - [I02-E08-023 — Driver chat](I02-E08-023-driver-chat.md) — Done — Priority: High — Last updated: 2026-12-04
 - [I02-E08-024 — Delivery instructions, leave at the door and the 18+ handover](I02-E08-024-delivery-instructions-leave-at-the-door-and-the-18-handover.md) — Done — Priority: High — Last updated: 2026-12-04
-- [I02-E08-025 — Developer controls for the extended features](I02-E08-025-developer-controls-for-the-extended-features.md) — In Progress — Priority: High — Last updated: 2026-12-04
-- [I02-E08-026 — Sample data for the extended features](I02-E08-026-sample-data-for-the-extended-features.md) — In Progress — Priority: High — Last updated: 2026-12-04
+- [I02-E08-025 — Developer controls for the extended features](I02-E08-025-developer-controls-for-the-extended-features.md) — Done — Priority: High — Last updated: 2026-12-04
+- [I02-E08-026 — Sample data for the extended features](I02-E08-026-sample-data-for-the-extended-features.md) — Done — Priority: High — Last updated: 2026-12-04

@@ -6,7 +6,7 @@ Ubigo's own store and its warehouses, and public reviews.
 
 ## Version and status
 
-- **Design version:** `D0.4.3`.
+- **Design version:** `D0.4.4`.
 - **Status:** The port, its fake, the sample data and the rating tally are Implemented in I02
   ([I02-E04-007](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-007-restaurants-and-menus-fake.md));
   Home, search, the restaurant page and the item sheet are Implemented read-only in I02
@@ -29,7 +29,9 @@ Ubigo's own store and its warehouses, and public reviews.
   rules below say; the screens are Planned for I03 (I03-E17, I03-E24 to I03-E26, I03-E30)
   ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes),
   [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
-  The fakes' names, calls and failure codes are the builder's call, still Proposed.
+  The fakes' names, calls and failure codes were the builder's call and are **Approved
+  (FND-102)**: the user approved them at the second I02 stage gate
+  ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -172,8 +174,8 @@ them:
     The warehouse is only a stop on the route: the order's products are reserved from its stock
     when the order is placed, and it neither accepts nor declines
     ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)).
-- **Implemented in I02-E08**, in the port and its fakes, the builder's call (Proposed) where no
-  record decides:
+- **Implemented in I02-E08**, in the port and its fakes, the builder's call, **Approved
+  (FND-102)**, where no record decides:
   - A restaurant has a kind (`RestaurantKind`: restaurant, grocery, pharmacy, florist,
     electronics, Ubigo) and a price level of 1 to 3. A restaurant of the restaurant kind needs a
     cuisine and a price level; a shop may have no cuisine, is in no food category, and has no
@@ -242,7 +244,8 @@ them:
     range holding every product, the one nearest the driver's route, measured as the least
     straight-line detour through the order's restaurants to the address), puts reserved
     products back (`release`), and gives the store as a place sees it (`storeFor`). The rules
-    are in `warehouse-rules.ts`. Packing an order takes 5 minutes, the builder's call (Proposed).
+    are in `warehouse-rules.ts`. Packing an order takes 5 minutes, the builder's call,
+    **Approved (FND-102)**.
   - Public reviews are in the `reviews` store, which `FakeReviews` owns and the Ratings fake adds
     to. Demo's controls reply to a review, replacing any earlier reply (`review.replyEmpty`), and
     hide one, which is then never served (`review.notFound`). Through the Ratings fake, a

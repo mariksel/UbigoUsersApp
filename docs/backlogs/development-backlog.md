@@ -15,7 +15,7 @@ and items stay in their epic folder when Done or Cancelled.
 
 ## Initiatives
 
-- [I02 — Foundations](I02-foundations/I02-foundations-backlog.md) — In Progress — Last updated: 2026-12-04
+- [I02 — Foundations](I02-foundations/I02-foundations-backlog.md) — Done — Last updated: 2026-12-04
 - [I03 — Features on the mock](I03-features-on-the-mock/I03-features-on-the-mock-backlog.md) — Proposed — Last updated: 2026-12-04
 - [I01 — Design and requirements](I01-design-and-requirements/I01-design-and-requirements-backlog.md) — Done — Last updated: 2026-12-03
 - [I04 — Backend integration](I04-backend-integration/I04-backend-integration-backlog.md) — Proposed — Last updated: 2026-12-03

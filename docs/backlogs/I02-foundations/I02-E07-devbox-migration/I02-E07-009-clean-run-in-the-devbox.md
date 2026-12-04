@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E07-009` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Planned |
+| Evidence | Approved; Observed |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -41,6 +41,7 @@ until now, so scripts must also work on Linux.
 
 - [Project foundation: FND-94](../../../design/decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)
 - [Project foundation: FND-96](../../../design/decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes)
+- [Project foundation: FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)
 
 ## Status history
 
@@ -52,3 +53,11 @@ until now, so scripts must also work on Linux.
   in the devbox, on a clean clone, following the README, with no network: `npm ci` from the mirror,
   `npm run build`, `npm run check` and a background mutation run, each timed, and the app in Chrome
   from the dev server and the production build.
+- 2026-12-04 — Done; the second I02 stage gate passed, answering U234, as recorded in
+  [FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed).
+  The devbox run was simulated on this machine, Windows under Node 22.21.0, with a clean `npm ci`
+  and `npm run check`, and was accepted by FND-102 in place of a run on the devbox itself. It
+  stands for the clean clone in the devbox with no network, the scripts on Linux, and the times on
+  4 cores and 16 GB. The last full `npm run check` under Node 22.21.0 passed in 603 s: 4,971 unit
+  tests in 288 files, and 113 end-to-end tests passed, 25 skipped by viewport design; committed
+  locally as `7b0fff5`.

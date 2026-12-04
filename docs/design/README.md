@@ -78,6 +78,13 @@ These are independent labels. See [versioning](governance/versioning.md).
 - **Approved (FND-101):** until `I03` is complete the stack is the devbox set, Angular 21 on
   Node 22.21 with Playwright 1.56.1 driving the installed Chrome, as the
   [architecture overview](architecture/overview.md#stack) lists.
+- **Approved (FND-102):** the second `I02` stage gate, passed on 2026-12-04
+  ([FND-102](decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)): the devbox
+  migration, its run simulated under Node 22.21.0 in place of a run on the devbox itself, and the
+  fakes for the extended features with their ports, stores, sample data and Demo controls. The
+  builder's calls first settled in the `I02-E08` code, those recorded under U226 to U233 among
+  them, are marked "Approved (FND-102)". `I02` is closed again; `I03` may start once the user
+  says so.
 - **Open:** the topics on the [open-decisions page](governance/open-decisions.md), each settled in
   the initiative it names, such as the backend contract in `I04` and the real providers in `I05`.
 - **Implemented:** the foundations initiative (`I02`), closed at its stage gate on 2026-12-04

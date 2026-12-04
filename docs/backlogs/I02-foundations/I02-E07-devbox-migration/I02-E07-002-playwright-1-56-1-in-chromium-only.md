@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E07-002` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
 | Evidence | Approved; Implemented |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -43,6 +43,7 @@ the devbox has no internet (FND-101, U171).
 - [Project foundation: FND-101](../../../design/decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)
 - [Project foundation: FND-32](../../../design/decisions/project-foundation.md#fnd-32--supported-browsers-and-devices-for-now)
 - [Project foundation: FND-44](../../../design/decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)
+- [Project foundation: FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)
 
 ## Status history
 
@@ -66,3 +67,10 @@ the devbox has no internet (FND-101, U171).
   `npm run check` 110 end-to-end tests pass in the installed Chrome in 72 s, with no browser
   download, 25 skipped by viewport design. Simulated: Node 22.21.0 on Windows, clean `npm ci` and
   `npm run check` pass; the run on the devbox itself awaits the user's decision at I02-E09.
+- 2026-12-04 — Done; the second I02 stage gate passed, answering U234, as recorded in
+  [FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed).
+  The devbox run was simulated on this machine, Windows under Node 22.21.0, with a clean `npm ci`
+  and `npm run check`, and was accepted by FND-102 in place of a run on the devbox itself. It
+  stands for `npm run test:e2e` in the devbox. The last full `npm run check` under Node 22.21.0
+  passed in 603 s: 4,971 unit tests in 288 files, and 113 end-to-end tests passed, 25 skipped by
+  viewport design; committed locally as `7b0fff5`.

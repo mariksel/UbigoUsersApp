@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E07-003` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Implemented; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -41,6 +41,7 @@ item proves the whole app and its tooling need no network, and keeps it so.
 - [Project foundation: FND-21](../../../design/decisions/project-foundation.md#fnd-21--how-the-backend-is-mocked)
 - [Project foundation: FND-27](../../../design/decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)
 - [Fake backend](../../../design/integrations/fake-backend.md)
+- [Project foundation: FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)
 
 ## Status history
 
@@ -59,3 +60,10 @@ item proves the whole app and its tooling need no network, and keeps it so.
   (438 s), and failed as it should when local SVG files were counted as outside for a trial
   run. The code style page and the roadmap say what was built. Remaining: the runs with the
   network turned off, part of the devbox run (I02-E07-009).
+- 2026-12-04 — Done; the second I02 stage gate passed, answering U234, as recorded in
+  [FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed).
+  The devbox run was simulated on this machine, Windows under Node 22.21.0, with a clean `npm ci`
+  and `npm run check`, and was accepted by FND-102 in place of a run on the devbox itself. It
+  stands for the runs with the network turned off. The last full `npm run check` under Node 22.21.0
+  passed in 603 s: 4,971 unit tests in 288 files, and 113 end-to-end tests passed, 25 skipped by
+  viewport design; committed locally as `7b0fff5`.

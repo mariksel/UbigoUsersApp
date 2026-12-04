@@ -5,7 +5,7 @@ the clock's speed.
 
 ## Version and status
 
-- **Design version:** `D0.2.5`.
+- **Design version:** `D0.2.6`.
 - **Status:** Implemented in I02
   ([I02-E04-013](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-013-developer-controls.md)):
   the port, its fake, the use cases and the demo page. Reset of the demo data is approved in
@@ -30,8 +30,10 @@ the clock's speed.
   approved them at the I02 stage gate
   ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 - **Extended features:** the controls for the fakes of I02-E08 are Implemented in I02-E08-025,
-  with their port, fake, use cases and a section of the demo page; which controls there are is
-  the builder's call (Proposed) until the second I02 stage gate (I02-E09).
+  with their port, fake, use cases and a section of the demo page; which controls there are was
+  the builder's call and is **Approved (FND-102)**: the user approved them at the second I02
+  stage gate
+  ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
 
 ## Current and approved responsibilities
 
@@ -114,7 +116,7 @@ Serves [demo and fake backend](../requirements.md#demo-and-fake-backend).
   Group Orders and Problem Reports to drive their fakes
   ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features),
   U200). The controls for the extended features are Implemented in I02-E08-025, the builder's
-  call (Proposed) as the I02 controls were before the I02 stage gate: place a sample combined,
+  call, **Approved (FND-102)** at the second I02 stage gate: place a sample combined,
   scheduled or pickup order; have a chosen part accepted or declined; make a delivery late;
   find an item sold out; mark a pickup order collected; fail an order's ID check; write as the
   driver; refuse the next card charge; start, end or renew a membership now; expire a credit
@@ -126,7 +128,7 @@ Serves [demo and fake backend](../requirements.md#demo-and-fake-backend).
   combined delivery on stop by stop, since "Advance an order" and "Move the driver on" follow an
   order's single-restaurant steps ([Tracking](tracking.md#key-business-rules)); and a control
   that issues a gift card code, for which the sample gift cards stand in (FND-100, U226).
-- As built in I02-E08-025, the builder's call (Proposed):
+- As built in I02-E08-025, the builder's call, **Approved (FND-102)**:
   - The controls are on the `DemoFeatureControls` port, a second port beside `DemoControls`, and
     reach each module's fake through demo hooks in `src/infrastructure/demo/`, bound in
     `src/composition/fakes/demo-features.providers.ts`. Each acts for the signed-in customer,
@@ -167,7 +169,7 @@ From the [dependency graph](README.md#dependency-graph):
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
 | `DemoControls` | The controls above, on the fakes | `FakeDemoControls`: calls the Orders, Tracking, Support and Account fakes, and System's simulated clock and `FakeBackendData` | None: the module exists only with the fakes |
-| `DemoFeatureControls` (Proposed name) | The extended features' controls | `FakeDemoFeatureControls`: calls the hooks of the extended features' fakes | None: the module exists only with the fakes |
+| `DemoFeatureControls` (Approved (FND-102)) | The extended features' controls | `FakeDemoFeatureControls`: calls the hooks of the extended features' fakes | None: the module exists only with the fakes |
 
 The port name and fake are **Approved (FND-44)**. The port's methods, as built in I02
 (Implemented):
@@ -195,7 +197,8 @@ abstract class DemoControls {
 // DemoOutcome = Result<undefined, FailureCode>: done, or the failure of the module acted on.
 ```
 
-The extended features' controls, as built in I02-E08-025 (Implemented, the builder's call):
+The extended features' controls, as built in I02-E08-025 (Implemented; the builder's call,
+**Approved (FND-102)**):
 
 ```ts
 abstract class DemoFeatureControls {

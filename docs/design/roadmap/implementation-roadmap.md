@@ -5,7 +5,7 @@ dependencies between them. Work lifecycle and item status belong in the backlog.
 
 ## Version and status
 
-- **Design version:** `D0.3.4`.
+- **Design version:** `D0.3.5`.
 - **Scope:** The five initiatives of
   [FND-18](../decisions/project-foundation.md#fnd-18--five-initiatives), decided by the user on
   2026-12-03. The epics of `I01` and `I02` are approved in
@@ -16,7 +16,9 @@ dependencies between them. Work lifecycle and item status belong in the backlog.
   The epics of `I03`, `I04` and `I05` are **Approved (FND-44)**. Source exists from `I02` on.
   `I02` reopens with `I02-E07` to `I02-E09`
   ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes)),
-  and `I03` gains `I03-E13` to `I03-E30` for the features of FND-54 to FND-97
+  and closes again at the second `I02` stage gate on 2026-12-04
+  ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed));
+  `I03` gains `I03-E13` to `I03-E30` for the features of FND-54 to FND-97
   ([FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
 - **Rule:** Do not infer any roadmap beyond this scope. See
   [open decisions](../governance/open-decisions.md).
@@ -36,8 +38,8 @@ a date ([FND-19](../decisions/project-foundation.md#fnd-19--dates-and-urgency)).
 | Phase | Scope | Approved-plan status | Current evidence |
 |---|---|---|---|
 | `I01` | Design and requirements: decisions, requirements, design docs, visual design, backlog | Approved (FND-18), epics approved (P-4), done; due 2026-12-03 (FND-19) | Docs written and approved at the I01 stage gate on 2026-12-03 (FND-36 to FND-44); no source |
-| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend, read-only key screens; then the devbox migration and the fakes for the extended features | Approved (FND-18), epics approved (P-4, amended by FND-33; I02-E06 by FND-50; I02-E07 to E09 by FND-96 and FND-98); reopened on 2026-12-04 (FND-96) | Implemented up to I02-E06: the tooling, the layers, the shell and design system in code, the fake backend, and the read-only key screens; approved at the first I02 stage gate on 2026-12-04 (FND-53). In I02-E07, the devbox stack of FND-101 is pinned, with Playwright 1.56.1, and `npm run check` passes under Node 22.21; the rest of I02-E07 to E09 is not finished |
-| `I03` | Features on the mock: every journey step and every extended feature built on the fakes | Approved (FND-18), epics approved (FND-44; E13 to E30 by FND-98), not started; starts after the second I02 stage gate (FND-96) | No source |
+| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend, read-only key screens; then the devbox migration and the fakes for the extended features | Approved (FND-18), epics approved (P-4, amended by FND-33; I02-E06 by FND-50; I02-E07 to E09 by FND-96 and FND-98); reopened on 2026-12-04 (FND-96) and closed again at the second I02 stage gate the same day (FND-102), done | Implemented up to I02-E06: the tooling, the layers, the shell and design system in code, the fake backend, and the read-only key screens; approved at the first I02 stage gate on 2026-12-04 (FND-53). Implemented in I02-E07 and I02-E08: the devbox stack of FND-101, with Playwright 1.56.1 driving the installed Chrome, and the fakes for the extended features with their sample data and Demo controls; `npm run check` passes under Node 22.21.0 in a devbox run simulated on Windows, accepted in place of a run on the devbox itself; approved at the second I02 stage gate on 2026-12-04 (FND-102) |
+| `I03` | Features on the mock: every journey step and every extended feature built on the fakes | Approved (FND-18), epics approved (FND-44; E13 to E30 by FND-98), not started; may start once the user says so, the second I02 stage gate having passed (FND-96, FND-102) | No source |
 | `I04` | Backend integration: HTTP adapters for Ubigo.BackendV0 in place of the fakes | Approved (FND-18), epics approved (FND-44), not started | No source |
 | `I05` | Production readiness: native apps, real providers, release | Approved (FND-18), epics approved (FND-44), not started | No source |
 
@@ -127,8 +129,10 @@ and [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-ex
   server on any route, on a copyleft package or shipped asset, on a `.env` file, and on a tracked
   agent, skill or workflow file; mutation testing runs in the background and resumes where it
   stopped; and the README gives the setup steps, as the
-  [code style](../governance/code-style.md#what-npm-run-check-runs) page lists. The run in the
-  devbox itself comes at the second stage gate.
+  [code style](../governance/code-style.md#what-npm-run-check-runs) page lists. The devbox run was
+  simulated on Windows under Node 22.21.0, and the second stage gate accepted it in place of a
+  run on the devbox itself
+  ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
 - `I02-E08` Fakes for the extended features: the ports and fakes the features of FND-55 to
   FND-97 need, including Ubigo's warehouses and products, as the
   [fake backend](../integrations/fake-backend.md#extended-features-i02-e08) page describes
@@ -137,6 +141,8 @@ and [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-ex
   ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
 - `I02-E09` Second stage gate: `I02` closes again before `I03` starts, so `I03` stays feature
   work ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)).
+  It passed on 2026-12-04
+  ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
 
 ### I03 — Features on the mock
 

@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E07-008` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Implemented; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -40,6 +40,7 @@ the design entry point rather than repeating it.
 - [Project foundation: FND-94](../../../design/decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)
 - [Project foundation: FND-95](../../../design/decisions/project-foundation.md#fnd-95--mit-licence)
 - [Design index](../../../design/README.md)
+- [Project foundation: FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)
 
 ## Status history
 
@@ -59,3 +60,10 @@ the design entry point rather than repeating it.
   shipped assets and their licences, and how a stopped mutation run resumes. Every link resolves,
   and the public-safety check passes. Remaining: following it on a clean clone in the devbox,
   part of the devbox run (I02-E07-009).
+- 2026-12-04 — Done; the second I02 stage gate passed, answering U234, as recorded in
+  [FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed).
+  The devbox run was simulated on this machine, Windows under Node 22.21.0, with a clean `npm ci`
+  and `npm run check`, and was accepted by FND-102 in place of a run on the devbox itself. It
+  stands for following the README on a clean clone in the devbox. The last full `npm run check`
+  under Node 22.21.0 passed in 603 s: 4,971 unit tests in 288 files, and 113 end-to-end tests
+  passed, 25 skipped by viewport design; committed locally as `7b0fff5`.

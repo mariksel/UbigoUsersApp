@@ -5,7 +5,7 @@ written and maintained. Version labels are described separately in [versioning](
 
 ## Version and status
 
-- **Design version:** `D0.1.4`.
+- **Design version:** `D0.1.5`.
 - **Status:** Approved. These are DeliveriesSimulator's governance rules, adopted for this app in
   [FND-20](../decisions/project-foundation.md#fnd-20--docs-and-backlog-system). Changes made for
   this app were the builder's call and were approved at the I01 stage gate
@@ -58,6 +58,10 @@ I02 stage gate
 ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)), are marked
 **Approved (FND-53)**, and are listed in
 [open decisions](open-decisions.md#builders-calls-approved-at-the-i02-stage-gate-fnd-53).
+Those first settled in the I02-E08 code, and the builder's calls recorded under U226 to U233,
+were approved at the second I02 stage gate
+([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)) and are
+marked **Approved (FND-102)**.
 
 ## Document ownership and graph maintenance
 

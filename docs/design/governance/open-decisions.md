@@ -6,14 +6,20 @@ architecture.
 
 ## Version and status
 
-- **Design version:** `D0.2.6`.
+- **Design version:** `D0.2.7`.
 - **Status:** Known gaps based on the
   [project foundation decisions](../decisions/project-foundation.md) as of 2026-12-04, up to
-  FND-53, and, for the [extended features](#extended-features-fnd-54-to-fnd-101), up to FND-101.
+  FND-53, and, for the [extended features](#extended-features-fnd-54-to-fnd-101), up to FND-102.
   The browser for the end-to-end tests in the devbox is settled: Playwright drives the installed
   Chrome
   ([FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox), U171).
   Each row links the record or page that will settle it.
+- **After the second I02 stage gate:** the user approved the ports of the new modules, the
+  names, keys and seeds of their stores, the sample data, the Demo controls and every builder's
+  call recorded under U226 to U233
+  ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)). They
+  are kept [below](#settled-at-the-second-i02-stage-gate-fnd-102) as a settled record, and no
+  longer open.
 - **After the I02 stage gate:** the user approved every builder's call first settled in the I02
   code as built
   ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)). They are kept
@@ -99,17 +105,28 @@ open:
   1 hour after delivery, and the builder's calls on orders and on 18+ substitutes (U216 to U220,
   U222 to U226, U228, U230), and friends reading a placed group order's status (U231, U233).
 
-What remains is below. The ports of the new modules and the fakes' details are the builder's
-call, marked Proposed on each module page, until the second I02 stage gate (I02-E09):
+What remains is below:
 
 | Topic | What is established | What remains open | Authority / link |
 |---|---|---|---|
-| Ports of the new modules | The modules, their boundaries and edges ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)) | The name and calls of each new module's port, Proposed on its page as the builder's call | [Module map](../modules/README.md#modules) |
-| Sample data for the extended features | The fakes register sample data with System's store registry and a reset restores it ([FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device)); the choices of U212 are approved ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)) | What the rest of the sample data holds, built in I02-E08-026, is the builder's call until the second I02 stage gate | [Fake backend](../integrations/fake-backend.md#sample-data) |
 | Combined deliveries | Up to three restaurants within 2 km, measured from the first; out-of-range ones flagged when the first is removed ([FND-57](../decisions/project-foundation.md#fnd-57--at-most-three-restaurants-close-together)); the fee when only Ubigo products remain and when the driver chat opens are settled ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U205, U206) | What the app offers when an item would add a fourth restaurant, or one out of range | [Requirements](../requirements.md#cart), [Orders](../modules/orders.md#key-business-rules) |
 | Cart total | The cart shows items, fee and total ([FND-39](../decisions/project-foundation.md#fnd-39--cart-totals)); a service fee exists ([FND-81](../decisions/project-foundation.md#fnd-81--a-service-fee-and-no-other-extra-fees)) | Whether the cart's total holds the service fee | [Requirements](../requirements.md#cart) |
 | Card payments | Charged in full at order; drops refunded to the card first ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U147, U148); saved cards deleted with the account (U191); an expired saved card cannot be charged, and past payments are kept anonymised (U209); a refund arrives 5 days after it is made (U216); an already expired card is not saved (U223), nor can a membership, trial or not, start on one (U227) | Nothing; the screens are I03's | [Payments](../modules/payments.md#key-business-rules) |
 | Group orders | Host and friends signed in, up to 10, own items only, the host closes it ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U173); a friend can leave, the host only cancels, and the invite is an app link with a random code (U207); friends read a placed order's live status through Orders, read only (U231, U233) | Nothing; the screens are I03's | [Group Orders](../modules/group-orders.md#key-business-rules) |
+
+## Settled at the second I02 stage gate (FND-102)
+
+Settled: the user approved each as built at the second I02 stage gate on 2026-12-04
+([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)), and each is
+marked **Approved (FND-102)** on its page. They stay listed here as a record; none is open.
+
+| Topic | What was the builder's call | Page |
+|---|---|---|
+| Ports of the new modules | The name and calls of each new module's port, as built in I02-E08; the modules, their boundaries and edges were approved before ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)) | [Module map](../modules/README.md#modules) |
+| Stores of the new modules | The names, keys and seeds of the extended features' stores | [Persistence](../data/persistence.md#data-ownership) |
+| Sample data for the extended features | What the sample data holds, built in I02-E08-026, beside the choices of U212 approved before ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)); the fakes register it with System's store registry and a reset restores it ([FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device)) | [Fake backend](../integrations/fake-backend.md#sample-data) |
+| Demo controls for the extended features | Which controls there are, built in I02-E08-025 | [Fake backend](../integrations/fake-backend.md#developer-controls), [Demo](../modules/demo.md#key-business-rules) |
+| Builder's calls under U226 to U233 | Each call recorded under U226 to U233 in [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), and the details first settled in the I02-E08 code | Each [module page](../modules/README.md#modules) |
 
 ## Builder's calls approved at the I02 stage gate (FND-53)
 

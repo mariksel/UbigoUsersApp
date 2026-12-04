@@ -4,12 +4,14 @@ Owns which restaurants and dishes the customer has marked as favourites.
 
 ## Version and status
 
-- **Design version:** `D0.3.1`.
+- **Design version:** `D0.3.2`.
 - **Status:** **Approved (FND-99)**: the module, its boundary and its edges, proposed on
   2026-12-04 as the builder's call, were approved by the user
   ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
-  The rules below are Approved by the records they cite; the port's name and calls are still
-  Proposed, as the builder's call. Its port and fake are Implemented in I02-E08 (I02-E08-019);
+  The rules below are Approved by the records they cite; the port's name and calls were the
+  builder's call and are **Approved (FND-102)**: the user approved them at the second I02 stage
+  gate ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
+  Its port and fake are Implemented in I02-E08 (I02-E08-019);
   its screens are Planned for I03-E17
   ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes),
   [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
@@ -34,8 +36,9 @@ Serves the favourites section of the [requirements](../requirements.md) (REQ-FAV
   ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)).
   Restaurants shows the reason from the restaurant's page, which says whether it is open and
   whether it delivers to the place.
-- The builder's call (Proposed): each restaurant and each dish is a favourite at most once, and
-  the list keeps the order they were marked in. A dish is named by its restaurant and its ID.
+- The builder's call, **Approved (FND-102)**: each restaurant and each dish is a favourite at
+  most once, and the list keeps the order they were marked in. A dish is named by its
+  restaurant and its ID.
   Every call answers for the signed-in customer and refuses with `session.ended` when no one is
   signed in; marking what is marked, or unmarking what is not, changes nothing. Deleting the
   account erases the customer's favourites, through Account's deletion hook, which never stops
@@ -67,7 +70,7 @@ Restaurants were the other choices.
 
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
-| `FavouritesApi` (Proposed) | The backend's favourites of the signed-in customer | `FakeFavouritesApi` (Implemented in I02-E08): keeps the favourite IDs in the fake backend's `favourites` store, seeded with the demo customer's ([fake backend](../integrations/fake-backend.md#extended-features-i02-e08)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
+| `FavouritesApi` (Approved (FND-102)) | The backend's favourites of the signed-in customer | `FakeFavouritesApi` (Implemented in I02-E08): keeps the favourite IDs in the fake backend's `favourites` store, seeded with the demo customer's ([fake backend](../integrations/fake-backend.md#extended-features-i02-e08)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
 
 ```ts
 abstract class FavouritesApi {

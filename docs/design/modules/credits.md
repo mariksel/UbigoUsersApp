@@ -5,16 +5,17 @@ wallet page.
 
 ## Version and status
 
-- **Design version:** `D0.2.6`.
+- **Design version:** `D0.2.7`.
 - **Status:** **Approved (FND-99)**: the module, its boundary and its edges, proposed on
   2026-12-04 as the builder's call, were approved by the user
   ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
-  The rules below are Approved by the records they cite; the port's name and calls are still
-  Proposed, as the builder's call. Its fake is built in I02-E08 and its screens Planned for I03-E20
+  The rules below are Approved by the records they cite; the port's name and calls were the
+  builder's call and are **Approved (FND-102)**: the user approved them at the second I02 stage
+  gate ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
+  Its fake is built in I02-E08 and its screens Planned for I03-E20
   ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes),
   [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
-  The port, its fake and the Domain rules below are Implemented in I02-E08-007; the port's
-  name and calls remain the builder's call.
+  The port, its fake and the Domain rules below are Implemented in I02-E08-007.
 
 ## Current and approved responsibilities
 
@@ -82,7 +83,7 @@ From the [dependency graph](README.md#dependency-graph):
 
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
-| `CreditsApi` (Proposed name) | The backend's credit ledger: `wallet`, `spend` and `returnSpend` | `FakeCreditsApi` (Implemented): keeps each customer's grants and spends in IndexedDB and works out the balance and expiry from the clock ([fake backend](../integrations/fake-backend.md#extended-features-i02-e08)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
+| `CreditsApi` (Approved (FND-102)) | The backend's credit ledger: `wallet`, `spend` and `returnSpend` | `FakeCreditsApi` (Implemented): keeps each customer's grants and spends in IndexedDB and works out the balance and expiry from the clock ([fake backend](../integrations/fake-backend.md#extended-features-i02-e08)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
 
 ### As built
 

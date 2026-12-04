@@ -4,7 +4,7 @@ Owns what data the app keeps on the device, where it lives, and how it changes b
 
 ## Version and status
 
-- **Design version:** `D0.3.2`.
+- **Design version:** `D0.3.3`.
 - **Status:** Approved for the fakes' state on the device, in IndexedDB, with a reset, in
   [FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device),
   and for the persisted-record style of DeliveriesSimulator in
@@ -23,8 +23,9 @@ Owns what data the app keeps on the device, where it lives, and how it changes b
   are Implemented, each in the module the
   [module map](../modules/README.md#modules) gives it, **Approved (FND-99)**
   ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
-  Their names, keys and seeds are the builder's call, as the I02 stores' were, until the second
-  I02 stage gate.
+  Their names, keys and seeds were the builder's call, as the I02 stores' were, and are
+  **Approved (FND-102)**: the user approved them at the second I02 stage gate
+  ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
 
 ## Current design
 
@@ -64,8 +65,8 @@ the engine that serves `ubigo-device` stays, and the `ubigo-fake-backend` part g
 
 ## Data ownership
 
-**Approved (FND-44)** stores, one owner each, with the extended features' stores, which are the
-builder's call (see the status above). Each row gives the store's schema version and seed
+**Approved (FND-44)** stores, one owner each, with the extended features' stores, **Approved
+(FND-102)** (see the status above). Each row gives the store's schema version and seed
 version as this release writes them, from its definition in `src/infrastructure/<module>/`
 (Implemented); `meta` has no sample data:
 

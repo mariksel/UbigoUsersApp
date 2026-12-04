@@ -4,12 +4,14 @@ Owns buying a gift card for someone else and redeeming its code as credits.
 
 ## Version and status
 
-- **Design version:** `D0.2.6`.
+- **Design version:** `D0.2.7`.
 - **Status:** **Approved (FND-99)**: the module, its boundary and its edges, proposed on
   2026-12-04 as the builder's call, were approved by the user
   ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
-  The rules below are Approved by the records they cite; the port's name and calls are still
-  Proposed, as the builder's call. Its fake is Implemented in I02-E08 (I02-E08-010) and its
+  The rules below are Approved by the records they cite; the port's name and calls were the
+  builder's call and are **Approved (FND-102)**: the user approved them at the second I02 stage
+  gate ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
+  Its fake is Implemented in I02-E08 (I02-E08-010) and its
   screens are Planned for I03-E22
   ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes),
   [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
@@ -64,7 +66,7 @@ From the [dependency graph](README.md#dependency-graph):
 
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
-| `GiftCardsApi` (Proposed): `buy`, `boughtGiftCards`, `redeem` | The backend's gift cards: buy, the buyer's cards and codes, redeem | `FakeGiftCardsApi` (Implemented): keeps gift cards, by code, in the `gift-cards` store; charges through Payments and grants through Credits' `ICreditGrants` seam ([fake backend](../integrations/fake-backend.md#extended-features-i02-e08)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
+| `GiftCardsApi` (Approved (FND-102)): `buy`, `boughtGiftCards`, `redeem` | The backend's gift cards: buy, the buyer's cards and codes, redeem | `FakeGiftCardsApi` (Implemented): keeps gift cards, by code, in the `gift-cards` store; charges through Payments and grants through Credits' `ICreditGrants` seam ([fake backend](../integrations/fake-backend.md#extended-features-i02-e08)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
 
 ## Code map
 

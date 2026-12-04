@@ -5,16 +5,18 @@ offer, loyalty stamps, and where they are shown.
 
 ## Version and status
 
-- **Design version:** `D0.2.7`.
+- **Design version:** `D0.2.8`.
 - **Status:** **Approved (FND-99)**: the module, its boundary and its edges, proposed on
   2026-12-04 as the builder's call, were approved by the user
   ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
-  The rules below are Approved by the records they cite; the port's name and calls are still
-  Proposed, as the builder's call. Its fake is built in I02-E08 and its screens Planned for I03-E19
+  The rules below are Approved by the records they cite; the port's name and calls were the
+  builder's call and are **Approved (FND-102)**: the user approved them at the second I02 stage
+  gate ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
+  Its fake is built in I02-E08 and its screens Planned for I03-E19
   ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes),
   [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
   The port, its fake and the Domain rules below are Implemented in I02-E08-006 for what the
-  records decide; the port's name and calls remain the builder's call.
+  records decide.
 
 ## Current and approved responsibilities
 
@@ -75,7 +77,8 @@ Serves the promotions section of the [requirements](../requirements.md) (REQ-PRO
   regardless of case and surrounding spaces, and a promotion's category is the restaurant's main
   cuisine, as the builder proposed (U190)
   ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)).
-- The sample promotions are the builder's call, built in I02-E08-026
+- The sample promotions were the builder's call, built in I02-E08-026, and are **Approved
+  (FND-102)**
   ([fake backend](../integrations/fake-backend.md#promotions)).
 
 ## Dependencies
@@ -93,7 +96,7 @@ From the [dependency graph](README.md#dependency-graph):
 
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
-| `PromotionsApi` (Proposed name) | The backend's promotions: `currentPromotions`, `customerPromotions`, `automaticPromotions`, `saveCode`, `checkCode` and `redeemCode` | `FakePromotionsApi` (Implemented): promotions in the code; code uses, saved codes, stamp cards and free-dish rewards in IndexedDB ([fake backend](../integrations/fake-backend.md#extended-features-i02-e08)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
+| `PromotionsApi` (Approved (FND-102)) | The backend's promotions: `currentPromotions`, `customerPromotions`, `automaticPromotions`, `saveCode`, `checkCode` and `redeemCode` | `FakePromotionsApi` (Implemented): promotions in the code; code uses, saved codes, stamp cards and free-dish rewards in IndexedDB ([fake backend](../integrations/fake-backend.md#extended-features-i02-e08)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)) |
 
 ### As built
 
@@ -112,7 +115,7 @@ From the [dependency graph](README.md#dependency-graph):
   other automatic promotions, then the code, each on what is left, never below zero, delivery
   discounts on the delivery fee only. It prices amounts off, free delivery and percentages,
   rounded to the nearest 10 ALL (U187). The order within one step is the order given, the
-  builder's call.
+  builder's call, **Approved (FND-102)**.
 - `checkCode()` checks each condition of FND-71 in its order (dates, total uses, uses by the
   customer, minimum food total, restaurant, category, city, audience), then member-only, and
   names the first that stops the code. `redeemCode()` records the use when an order is placed,
@@ -169,7 +172,7 @@ From the [dependency graph](README.md#dependency-graph):
   reward on delivery, as cashback and stamps are, was the builder's reading, now **Approved
   (U227)**. The offer
   of the free dish at checkout is I03-E19's. The fake stamps only running stamp cards, the
-  builder's call (Proposed).
+  builder's call, **Approved (FND-102)**.
 - The sample promotions, codes and stamp cards, with the demo customer's saved codes and
   stamps, are as the [fake backend](../integrations/fake-backend.md#sample-data) lists them.
 

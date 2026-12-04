@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E09-001` |
 | Parent | [I02-E09 — Second stage gate](I02-E09-second-stage-gate-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | Critical |
-| Evidence | Approved; Observed; Planned |
+| Evidence | Approved; Observed |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -77,6 +77,7 @@ to Implemented only where code exists.
 - [Implementation roadmap](../../../design/roadmap/implementation-roadmap.md)
 - [Project foundation: FND-100](../../../design/decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)
 - [Open decisions: extended features](../../../design/governance/open-decisions.md#extended-features-fnd-54-to-fnd-101)
+- [Project foundation: FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)
 
 ### Evidence gathered on 2026-12-04
 
@@ -102,41 +103,55 @@ Observed on a Windows machine, not in the devbox, at the local commit `172c8bb`:
 - FND-100 records the user's answers up to U230. The design checks (links, anchors, line
   length) and the backlog checks report no problem.
 
+### Evidence at the gate
+
+Observed on the same Windows machine, at the local commit `7b0fff5`: the last full
+`npm run check` under Node 22.21.0 passed in 603 s, with 4,971 unit tests in 288 files and 113
+end-to-end tests passed, 25 skipped by viewport design. The user accepted this simulated run in
+place of a run on the devbox itself (FND-102).
+
 ### Gate checklist
 
-- Not yet: the user has run the app in Chrome and approved the stage (FND-28).
-- Simulated only: `npm run check` passes under Node 22.21.0, with no command near 20 minutes
-  (the longest step 164 s, the whole check 413 s), but on Windows, online and on 20 cores. The
-  run in the devbox, offline, on 4 cores, awaits the user's decision (I02-E07-001, I02-E07-009).
-- Built, awaiting approval: every port the features of FND-55 to FND-97 need has its fake; the
-  Demo controls (I02-E08-025) and the sample data (I02-E08-026) await the user's approval (U229).
-- Met as far as checked: the module, fake-backend and data pages were checked against the code
-  of each I02-E08 item. On 2026-12-04 the data page's schema versions of the `orders`,
-  `delivery-parts` and `order-extras` stores and the open decisions page's row on pickup from
-  Ubigo's store, settled by U220, were brought in step with the code.
-- Not yet: questions left for the user, to be answered and recorded:
-  - the devbox calls settled under U231, as builder's calls to confirm or overturn: an
-    interrupted mutation run resumes where it stopped (I02-E07-004); the Poppins font's SIL Open
-    Font License is acceptable, and the licence audit stays in `npm run check` (I02-E07-005);
-    and which files count as agent, skill and workflow files (I02-E07-007);
-  - how friends read a placed group order's live status, settled and built as a builder's call
-    (U231, U233; I02-E08-018);
+- Done: the user approved the stage on 2026-12-04, answering U234 (FND-28, FND-102).
+- Done, simulated: the full `npm run check` passes under Node 22.21.0 in 603 s, with no command
+  near 20 minutes, on Windows, online and on 20 cores. FND-102 accepts this run, simulated on
+  this machine, in place of the run in the devbox, offline, on 4 cores (I02-E07-001,
+  I02-E07-009).
+- Done: every port the features of FND-55 to FND-97 need has its fake, with sample data and
+  developer controls; the Demo controls (I02-E08-025) and the sample data (I02-E08-026) are
+  approved (U229, FND-102).
+- Done: the module, fake-backend and data pages were checked against the code of each I02-E08
+  item. On 2026-12-04 the data page's schema versions of the `orders`, `delivery-parts` and
+  `order-extras` stores and the open decisions page's row on pickup from Ubigo's store, settled
+  by U220, were brought in step with the code; and the builder's calls on these pages are now
+  marked **Approved (FND-102)**.
+- Done: every question left for the user is answered and recorded, in FND-100 and FND-102:
+  - the devbox calls settled under U231: an interrupted mutation run resumes where it stopped
+    (I02-E07-004); the Poppins font's SIL Open Font License is acceptable, and the licence audit
+    stays in `npm run check` (I02-E07-005); and which files count as agent, skill and workflow
+    files (I02-E07-007);
+  - how friends read a placed group order's live status (U231, U233; I02-E08-018);
   - the logos' licence: they are marked as Ubigo's own brand, with no open licence, in a public
     MIT repository (I02-E07-005);
-  - the builder's calls to confirm or overturn: those recorded under U226 to U233 in FND-100;
-    the ports of the new modules and the names, keys and seeds of their stores; the list of
-    shop kinds (I02-E08-002); how the warehouse nearest the route is measured and what happens
-    when no one warehouse has every product (I02-E08-004); and how a saved card is shown
-    (I02-E08-008).
-- Not yet: every item of I02-E07 and I02-E08 is Done. I02-E07-005, I02-E07-006 and
-  I02-E07-007 are Done. The rest of the work the I02-E07 items listed is built: the end-to-end
-  test that fails on a request outside the local server on every route (I02-E07-003), the
-  mutation runs that resume (I02-E07-004), and the README's link to `docs/README.md`, card
-  payment and the Demo controls (I02-E07-008). What I02-E07 still needs is the devbox run
-  (I02-E07-001, 002, 003, 004, 008 and 009) and the approvals above.
+  - the builder's calls recorded under U226 to U233 in FND-100; the ports of the new modules and
+    the names, keys and seeds of their stores; the list of shop kinds (I02-E08-002); how the
+    warehouse nearest the route is measured and what happens when no one warehouse has every
+    product (I02-E08-004); and how a saved card is shown (I02-E08-008).
+- Done: every item of I02-E07 and I02-E08 is Done; I02-E07-001, 002, 003, 004, 008 and 009 on
+  the simulated run that FND-102 accepts.
 
 ## Status history
 
 - 2026-12-04 — Created as Proposed.
 - 2026-12-04 — In Progress. The evidence for the gate is gathered and its checklist written, under
   Sources and evidence; the approval itself awaits the user.
+- 2026-12-04 — Done; the second I02 stage gate passed, answering U234, as recorded in
+  [FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed).
+  The user approved the second I02 stage as presented: the Demo controls and the sample data; the
+  builder's calls U226 to U233; the ports of the new modules and the names, keys and seeds of their
+  stores; the logos marked as Ubigo's own brand with no open licence; and the devbox run simulated
+  on this machine in place of a run on the devbox itself. Every item of I02-E07 and I02-E08 is
+  Done, and the gate checklist under Sources and evidence is ticked off. The last full
+  `npm run check` under Node 22.21.0 passed in 603 s: 4,971 unit tests in 288 files, and 113
+  end-to-end tests passed, 25 skipped by viewport design; committed locally as `7b0fff5`. I02 is
+  closed again; I03 may start once the user says so.

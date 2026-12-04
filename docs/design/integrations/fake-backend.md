@@ -6,7 +6,7 @@ the controls a developer has over them.
 
 ## Version and status
 
-- **Design version:** `D0.2.6`.
+- **Design version:** `D0.2.7`.
 - **Status:** Approved: fakes inside the app, one per port, working offline
   ([FND-21](../decisions/project-foundation.md#fnd-21--how-the-backend-is-mocked)); every outside
   service faked until its real provider is chosen in I05
@@ -31,11 +31,12 @@ the controls a developer has over them.
   ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
 - **Implemented in I02-E08:** the fakes for the features of FND-55 to FND-97, with their sample
   data and Demo controls, described [below](#extended-features-i02-e08); their screens are
-  Planned for I03. The rules they follow are Approved by the records cited; the details first
-  settled in their code are the builder's call until the second I02 stage gate (I02-E09),
-  except those the user approved in
+  Planned for I03. The rules they follow are Approved by the records cited. The details first
+  settled in their code were the builder's call; those the user approved in
   [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)
-  (U209, U212, U213, U215).
+  (U209, U212, U213, U215) stay so, and the rest, the sample data and the Demo controls among
+  them, are **Approved (FND-102)**: the user approved them at the second I02 stage gate
+  ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
 
 ## Principles
 
@@ -141,8 +142,10 @@ mockups, the average is shown to one decimal and the number rounded down to ten,
 Burger Co., so history, the receipt, reorder and rating can be shown at once. Any other valid
 number creates a new account.
 
-**Sample data for the extended features.** Implemented in I02-E08-026; what it holds is the
-builder's call, and the choices of U212 are **Approved (FND-100)**
+**Sample data for the extended features.** Implemented in I02-E08-026; what it holds was the
+builder's call and is **Approved (FND-102)**
+([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)), and the
+choices of U212 are **Approved (FND-100)**
 ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)). Every
 name, code and card is fictional or an obvious test value
 ([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)).
@@ -392,19 +395,19 @@ bound ([UI](../ui/README.md#demo-controls)).
 | Place a sample order | Places the mockups' Pizzeria Vesa order, which then progresses on the simulated clock; refused with `restaurant.closed` while the restaurant is closed | [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations), [FND-51](../decisions/project-foundation.md#fnd-51--the-demo-sample-order-keeps-the-opening-hours-rule) |
 | Fill the sample cart, empty the cart | Keeps the mockups' sample cart on the device, or empties the cart there | [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations) |
 | Fail the next call | The next backend call returns `network.unavailable`; set in System's fake-backend registry, which every fake asks before answering | Approved (FND-44) |
-| Place a sample combined, scheduled or pickup order | Byrek from Byrektore Lulja and fries from Kodra Burger Co. as one delivery; or Pizzeria Vesa's Caesar salad for pickup, or for delivery in the first slot offered today (refused with `order.slotOutsideOpeningHours` when none is); each to the demo Home address, in cash, through the Checkout fake | [FND-55](../decisions/project-foundation.md#fnd-55--building-a-delivery-from-several-restaurants), [FND-73](../decisions/project-foundation.md#fnd-73--scheduled-orders-same-day), [FND-74](../decisions/project-foundation.md#fnd-74--pickup); the builder's call |
-| Answer a part | A chosen restaurant of a combined delivery accepts or declines its part now; `order.partNotWaiting` once it has answered | [FND-59](../decisions/project-foundation.md#fnd-59--one-restaurant-declining-does-not-stop-the-others); the builder's call |
+| Place a sample combined, scheduled or pickup order | Byrek from Byrektore Lulja and fries from Kodra Burger Co. as one delivery; or Pizzeria Vesa's Caesar salad for pickup, or for delivery in the first slot offered today (refused with `order.slotOutsideOpeningHours` when none is); each to the demo Home address, in cash, through the Checkout fake | [FND-55](../decisions/project-foundation.md#fnd-55--building-a-delivery-from-several-restaurants), [FND-73](../decisions/project-foundation.md#fnd-73--scheduled-orders-same-day), [FND-74](../decisions/project-foundation.md#fnd-74--pickup); Approved (FND-102) |
+| Answer a part | A chosen restaurant of a combined delivery accepts or declines its part now; `order.partNotWaiting` once it has answered | [FND-59](../decisions/project-foundation.md#fnd-59--one-restaurant-declining-does-not-stop-the-others); Approved (FND-102) |
 | Make a delivery late | Moves an order's delivery later by a chosen while, so a very late problem report can be tried; `order.cannotDelay` once it is delivered or has ended | [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U200 |
 | Find an item sold out | The restaurant finds a chosen line of an order it prepares sold out and suggests a substitute suitable for the customer; `order.soldOutNoSubstitute` when none is (U230) | [FND-77](../decisions/project-foundation.md#fnd-77--sold-out-items-after-ordering) |
 | Mark collected | The restaurant marks a pickup order collected, which ends it | [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U156 |
 | Fail the ID check | The customer shows no ID at handover, so the 18+ items are withheld and refunded or not collected | [FND-87](../decisions/project-foundation.md#fnd-87--age-restricted-products), U176 |
 | Write as the driver | The order's driver sends any text in its chat now | [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U206 |
-| Refuse the next card charge | The next charge, whatever it pays for, is refused | The builder's call |
+| Refuse the next card charge | The next charge, whatever it pays for, is refused | Approved (FND-102) |
 | Make a card refund arrive now | Lists the signed-in customer's refunds to a card on their way, and makes a chosen one arrive now instead of 5 days after it was made; `payment.refundNotFound` for no such refund | [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U216 |
 | Start, end or renew a membership | Starts one on the customer's first saved card, as joining does; ends it now, benefits and all; or ends the trial or month in progress so the next month is charged at once | [FND-78](../decisions/project-foundation.md#fnd-78--paid-membership), U212 |
 | Expire a credit grant, grant goodwill | A chosen grant expires now; Ubigo grants goodwill credits of a chosen amount | [FND-66](../decisions/project-foundation.md#fnd-66--how-credits-are-earned) |
 | Add a code to the wallet, add a stamp | Ubigo adds a sample promo code to the wallet; a stamp is added to a sample stamp card, as a delivered order adds | [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U165, U167 |
-| List the sample shops | Discovery and search list the sample shops beside the mockups' restaurants, or leave them out; kept in the `sample-shops` store | The builder's call |
+| List the sample shops | Discovery and search list the sample shops beside the mockups' restaurants, or leave them out; kept in the `sample-shops` store | Approved (FND-102) |
 | Set a warehouse's stock | Sets how many of a Ubigo product a warehouse has | [FND-97](../decisions/project-foundation.md#fnd-97--ubigos-own-products-from-its-warehouse) |
 | Reply to a review, hide a review | The restaurant replies to a public review; Ubigo hides one, which is then never served | [FND-85](../decisions/project-foundation.md#fnd-85--public-written-reviews) |
 | Act as a friend in a group order | A sample friend joins the customer's open group order by its link, adds an item, changes its quantity or removes it | [FND-75](../decisions/project-foundation.md#fnd-75--group-orders), U200 |
@@ -632,11 +635,11 @@ the customer, an 18+ item only when they confirmed their age, and Demo is refuse
 `order.soldOutNoSubstitute` when none is (U230). An 18+ substitute named for a customer who has
 not confirmed their age is refused as `order.ageNotConfirmed`, and an approved one is ID-checked
 at handover like any 18+ line, withheld and refunded when the check fails (U176, U230). The
-fake finds nothing sold out on its own, the builder's call (Proposed). The Scheduler wakes the
-fake when a prompt's time is up, only to tell those watching. When removing the item, by choice
-or after the 5 minutes, leaves an order or a part empty, it is cancelled as the restaurant's
-doing (Cancelled, sold out), and everything paid for it comes back, the card first and then
-credits, with the code use returned
+fake finds nothing sold out on its own, the builder's call, **Approved (FND-102)**. The Scheduler
+wakes the fake when a prompt's time is up, only to tell those watching. When removing the
+item, by choice or after the 5 minutes, leaves an order or a part empty, it is cancelled as
+the restaurant's doing (Cancelled, sold out), and everything paid for it comes back, the card
+first and then credits, with the code use returned
 ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need),
 U194); in a combined delivery, cancelling from the prompt cancels only that restaurant's part
 (U175). Implemented for the whole order: once every line placed with it is removed, by answer

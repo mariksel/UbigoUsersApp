@@ -1135,6 +1135,18 @@ Undecided, Superseded.
   (the `chrome` channel), not a downloaded Chromium build, since the devbox has no internet
   (answering U171).
 
+### FND-102 — Second I02 stage gate passed
+
+- **Approved:** 2026-12-04, by the user, answering U234.
+- **Decision:** The user approved the second I02 stage (I02-E09) as presented: the Demo controls
+  (I02-E08-025) and the sample data (I02-E08-026); every builder's call recorded under U226 to
+  U233 and marked Proposed on the module pages, which now mark them Approved (FND-102); the ports
+  of the new modules and the names, keys and seeds of their stores; the logos marked as Ubigo's
+  own brand with no open licence; and the devbox run simulated on this machine, under Node
+  22.21.0 with a clean `npm ci` and `npm run check`, in place of a run on the devbox itself for
+  I02-E07-001, 002, 003, 004, 008 and 009. I02 is closed again and I03 may start once the user
+  says so.
+
 ## Proposals
 
 All proposals below are settled; each says which record approved it.
@@ -1521,6 +1533,7 @@ repository):
 | U231 | Which builder's calls close the devbox items and the group-order status? | I02-E07-004, 005, 006, 007 and I02-E08-018 left these open | Answered 2026-12-04 — builder's calls, listed at the gate; FND-100 |
 | U232 | Should the vulnerable tool versions be overridden? | npm ci reports 30 known vulnerabilities, all in build and test tools | Answered 2026-12-04 — leave as is; FND-100 |
 | U233 | Where do friends read a placed group order's status? | U231; Group Orders has no edge to Orders or Tracking, and one to Orders would make a cycle | Answered 2026-12-04 — through Orders; no graph change; FND-100 |
+| U234 | Does the user approve the second I02 stage, with the Demo controls, the sample data, the builder's calls U226 to U233, the logos' licence and the simulated devbox run? | Everything I02-E07 and I02-E08 list is built; `npm run check` passes under Node 22.21.0 | Answered 2026-12-04 — approved; FND-102 |
 | U36 | Do restaurants show a public star rating (as in the mockups), or are ratings private (as proposed in the requirements)? | Decides whether ratings feed a public score on cards and restaurant pages | Answered 2026-12-03 — public rating; FND-37 |
 | U37 | After sign-in at checkout, is the order placed in the same tap, or does the customer return to checkout first? | The mockup does both in one tap; the requirements propose returning to checkout | Answered 2026-12-03 — return to checkout; FND-38 |
 | U38 | Does the cart show only the subtotal, or also the delivery fee and total (as in the mockup)? | The requirements propose subtotal only in the cart | Answered 2026-12-03 — items, fee and total; FND-39 |

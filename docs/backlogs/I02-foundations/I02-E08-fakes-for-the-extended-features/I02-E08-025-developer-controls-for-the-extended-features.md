@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-025` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Implemented; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -66,6 +66,7 @@ Module: Demo.
 - [Fake backend](../../../design/integrations/fake-backend.md)
 - [Project foundation: FND-100](../../../design/decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)
 - [Project foundation: FND-99](../../../design/decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)
+- [Project foundation: FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)
 
 ## Status history
 
@@ -91,3 +92,8 @@ Module: Demo.
   architecture violation in 1,094 modules, and 110 end-to-end tests passing in the installed
   Chrome, 25 skipped by viewport design; committed locally as `172c8bb`. The list of controls is
   put to the user at the gate (U229).
+- 2026-12-04 — Done; the second I02 stage gate passed, answering U234, as recorded in
+  [FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed).
+  The user approved the list of Demo controls (U229). The last full `npm run check` under Node
+  22.21.0 passed in 603 s: 4,971 unit tests in 288 files, and 113 end-to-end tests passed, 25
+  skipped by viewport design; committed locally as `7b0fff5`.

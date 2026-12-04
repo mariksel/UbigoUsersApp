@@ -5,7 +5,7 @@ status, and the history, receipt and reorder after it.
 
 ## Version and status
 
-- **Design version:** `D0.2.6`.
+- **Design version:** `D0.2.7`.
 - **Status:** The port, its fake with the simulated progress, and reorder are Implemented in I02
   ([I02-E04-008](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-008-orders-fake.md));
   checkout, the orders list, the order page and the receipt are Implemented read-only in I02
@@ -209,8 +209,8 @@ Serves [checkout](../requirements.md#checkout), [order tracking](../requirements
     [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need),
     U189, U214, U215).
   - A tip after delivery is its own step, added once, with or without a rating, and paid by card
-    or credits (FND-80; U226, the builder's call); a second tip is refused as
-    `order.tipAlreadyAdded`.
+    or credits (FND-80; U226, the builder's call, **Approved (FND-102)**); a second tip is
+    refused as `order.tipAlreadyAdded`.
   - A customer can have up to five orders in progress; a sixth is refused as
     `order.tooManyInProgress` until one is delivered, declined or cancelled. Each order counts
     once, a combined delivery included. A scheduled order can be placed whatever the limit
@@ -474,10 +474,10 @@ abstract class DeliveryPartsApi {
 ```
 
 `getGroupOrderProgress` lets the members of a placed group order follow the host's order, read
-only (U231, U233, the builder's call): the fake asks Group Orders through its `OrderGroups`
-seam, read only, which order the group order was placed as for the signed-in member, and
-refuses with `groupOrder.notMember`, `groupOrder.notPlaced` or `groupOrder.notFound`, besides
-`session.ended`, `order.notFound` and "fail the next call".
+only (U231, U233, the builder's call, **Approved (FND-102)**): the fake asks Group Orders
+through its `OrderGroups` seam, read only, which order the group order was placed as for the
+signed-in member, and refuses with `groupOrder.notMember`, `groupOrder.notPlaced` or
+`groupOrder.notFound`, besides `session.ended`, `order.notFound` and "fail the next call".
 
 `OrderArrangementsApi` and `SoldOutApi`, Implemented for I02-E08-015, I02-E08-016, I02-E08-020
 and I02-E08-024; their fakes are `FakeOrderArrangementsApi` and `FakeSoldOutApi`, which read the

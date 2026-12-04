@@ -6,7 +6,7 @@ behind the home bell.
 
 ## Version and status
 
-- **Design version:** `D0.2.3`.
+- **Design version:** `D0.2.4`.
 - **Status:** The ports, the fake, the list's store and the notification centre are Implemented in
   I02
   ([I02-E04-012](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-012-notifications-as-in-app-banners.md));
@@ -83,8 +83,9 @@ Serves [notifications](../requirements.md#notifications).
     **Approved (FND-99)**
     ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features),
     U199).
-  - As built, the builder's call (Proposed): the order and driver events come from the Orders
-    and Support fakes, as the I02 events do. The fakes of Credits, Membership, Problem Reports
+  - As built, the builder's call, **Approved (FND-102)**: the order and driver events come
+    from the Orders and Support fakes, as the I02 events do.
+    The fakes of Credits, Membership, Problem Reports
     and Group Orders tell no one of their changes, so `FakeNewsFeed` reads their state every 5
     seconds on the clock for the signed-in customer, over the time since it last read, kept per
     customer in the fake backend's `news-cursors` store, so each piece of news is told once. A

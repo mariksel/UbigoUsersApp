@@ -5,12 +5,14 @@ labelled items, until the host checks it out.
 
 ## Version and status
 
-- **Design version:** `D0.3.2`.
+- **Design version:** `D0.3.3`.
 - **Status:** **Approved (FND-99)**: the module, its boundary and its edges, proposed on
   2026-12-04 as the builder's call, were approved by the user
   ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
-  The rules below are Approved by the records they cite; the port's name and calls are still
-  Proposed, as the builder's call. Its domain, port and fake are Implemented in I02-E08
+  The rules below are Approved by the records they cite; the port's name and calls were the
+  builder's call and are **Approved (FND-102)**: the user approved them at the second I02 stage
+  gate ([FND-102](../decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)).
+  Its domain, port and fake are Implemented in I02-E08
   (I02-E08-018); its screens are Planned for I03-E16
   ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes),
   [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
@@ -64,7 +66,7 @@ Serves the group orders section of the [requirements](../requirements.md) (REQ-G
   ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U212;
   [fake backend](../integrations/fake-backend.md#sample-data)).
 - Members follow the placed order through Orders, over the approved Orders → Group Orders
-  edge, with no change to the graph (U231, U233, the builder's call):
+  edge, with no change to the graph (U231, U233, the builder's call, **Approved (FND-102)**):
   `DeliveryPartsApi.getGroupOrderProgress(groupOrderId)` gives the order's status, its arrival
   time and each part with its status, read only. The Orders fake asks Group Orders, read only,
   for the order the group order was placed as, for the signed-in member
@@ -92,9 +94,9 @@ Keeping group orders in Cart, which would then use Account, was the other choice
 
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
-| `GroupOrdersApi` (Proposed) | The backend's shared carts: start, join by link, add and change items, and changes as friends add them | `FakeGroupOrdersApi` (Implemented in I02-E08): keeps shared carts in the `group-orders` store ([fake backend](../integrations/fake-backend.md#group-orders)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)); how the link opens the native app is settled in I05 ([FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)) |
+| `GroupOrdersApi` (Approved (FND-102)) | The backend's shared carts: start, join by link, add and change items, and changes as friends add them | `FakeGroupOrdersApi` (Implemented in I02-E08): keeps shared carts in the `group-orders` store ([fake backend](../integrations/fake-backend.md#group-orders)) | HTTP adapter in I04 ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)); how the link opens the native app is settled in I05 ([FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)) |
 
-The port's calls, as built in I02-E08 (Implemented; their names Proposed):
+The port's calls, as built in I02-E08 (Implemented; their names **Approved (FND-102)**):
 
 ```ts
 abstract class GroupOrdersApi {

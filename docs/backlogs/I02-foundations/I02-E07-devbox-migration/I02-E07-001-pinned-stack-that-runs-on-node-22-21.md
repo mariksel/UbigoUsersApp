@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E07-001` |
 | Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Implemented; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -50,6 +50,7 @@ added (FND-94, FND-33).
 - [Project foundation: FND-101](../../../design/decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)
 - [Project foundation: FND-96](../../../design/decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes)
 - [Implementation roadmap](../../../design/roadmap/implementation-roadmap.md)
+- [Project foundation: FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)
 
 ## Status history
 
@@ -75,3 +76,10 @@ added (FND-94, FND-33).
   clean install, `npm ci` took 71 s and `npm run check` 413 s, the production build inside its
   end-to-end step; `npm run report:versions` flags none of the 37 direct dependencies or the 1,017
   installed versions. Still to do: `npm ci` from the devbox's offline mirror (I02-E07-009).
+- 2026-12-04 — Done; the second I02 stage gate passed, answering U234, as recorded in
+  [FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed).
+  The devbox run was simulated on this machine, Windows under Node 22.21.0, with a clean `npm ci`
+  and `npm run check`, and was accepted by FND-102 in place of a run on the devbox itself. It
+  stands for `npm ci` from the offline mirror. The last full `npm run check` under Node 22.21.0
+  passed in 603 s: 4,971 unit tests in 288 files, and 113 end-to-end tests passed, 25 skipped by
+  viewport design; committed locally as `7b0fff5`.

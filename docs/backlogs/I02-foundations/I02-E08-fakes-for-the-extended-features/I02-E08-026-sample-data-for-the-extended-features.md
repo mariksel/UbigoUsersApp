@@ -4,12 +4,12 @@
 | --- | --- |
 | ID | `I02-E08-026` |
 | Parent | [I02-E08 — Fakes for the extended features](I02-E08-fakes-for-the-extended-features-backlog.md) |
-| Status | In Progress |
+| Status | Done |
 | Priority | High |
-| Evidence | Approved; Implemented; Planned |
+| Evidence | Approved; Implemented |
 | Created | 2026-12-04 |
 | Last updated | 2026-12-04 |
-| Completed | Not completed |
+| Completed | 2026-12-04 |
 
 ## Scope
 
@@ -66,6 +66,7 @@ Module: System, through each module's fake.
 - [Fake backend: sample data](../../../design/integrations/fake-backend.md#sample-data)
 - [Data: change rules](../../../design/data/persistence.md#change-rules)
 - [Project foundation: FND-100](../../../design/decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)
+- [Project foundation: FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed)
 
 ## Status history
 
@@ -87,3 +88,8 @@ Module: System, through each module's fake.
   of functions and 99.08% of lines, no architecture violation in 1,094 modules, and 110 end-to-end
   tests passing in the installed Chrome, 25 skipped by viewport design; committed locally as
   `172c8bb`. The sample data is put to the user at the gate (U229).
+- 2026-12-04 — Done; the second I02 stage gate passed, answering U234, as recorded in
+  [FND-102](../../../design/decisions/project-foundation.md#fnd-102--second-i02-stage-gate-passed).
+  The user approved the sample data (U229). The last full `npm run check` under Node 22.21.0 passed
+  in 603 s: 4,971 unit tests in 288 files, and 113 end-to-end tests passed, 25 skipped by viewport
+  design; committed locally as `7b0fff5`.
