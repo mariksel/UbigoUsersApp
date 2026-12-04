@@ -55,6 +55,21 @@ describe('a notification row', () => {
         expect(row.link).toBe('/support/conversation-1');
     });
 
+    it.each([
+        [NotificationEvent.DriverMessage, IconName.Chat, '/orders/order-1'],
+        [NotificationEvent.PartDeclined, IconName.Orders, '/orders/order-1'],
+        [NotificationEvent.CreditsReceived, IconName.Bell, ''],
+        [NotificationEvent.RenewalRefused, IconName.Bell, ''],
+        [NotificationEvent.FriendJoined, IconName.Bell, ''],
+    ])('shows %s with the %s icon, opening %j', (event, icon, link) => {
+        const notification = sampleNotification(event, 'n-4');
+
+        const row = notificationRow(notification, notification.receivedAt);
+
+        expect(row.icon).toBe(icon);
+        expect(row.link).toBe(link);
+    });
+
     it('is not marked once read', () => {
         const notification = sampleNotification(NotificationEvent.OrderDelivered, 'n-3').asRead();
 

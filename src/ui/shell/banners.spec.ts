@@ -51,13 +51,13 @@ describe("a notification's banner", () => {
         [
             NotificationEvent.OrderOnTheWay,
             'Your order is on the way',
-            'The driver has picked up your order from Kodra Burger Co..',
+            'The driver has picked up your order from Kodra Burger Co.',
             BannerTone.Normal,
         ],
         [
             NotificationEvent.OrderDelivered,
             'Your order was delivered',
-            'Enjoy your meal from Kodra Burger Co..',
+            'Enjoy your meal from Kodra Burger Co.',
             BannerTone.Normal,
         ],
         [

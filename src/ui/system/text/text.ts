@@ -3,6 +3,7 @@ import { CHECKOUT_TEXT } from './checkout-text';
 import { DEMO_TEXT } from './demo-text';
 import { ACCOUNT_TEXT } from './account-text';
 import { NOTIFICATION_LIST_TEXT } from './notification-list-text';
+import { NOTIFICATIONS_TEXT } from './notifications-text';
 import { ORDER_SCREENS_TEXT } from './order-screens-text';
 import { SUPPORT_TEXT } from './support-text';
 import { RESTAURANTS_TEXT } from './restaurants-text';
@@ -143,6 +144,8 @@ export const TEXT = {
             delivered: 'Delivered',
             declined: 'Declined',
             cancelled: 'Cancelled',
+            readyForPickup: 'Ready for pickup',
+            collected: 'Collected',
         },
         /** Why the restaurant declined, by the reason's code. */
         declineReason: {
@@ -153,23 +156,11 @@ export const TEXT = {
         cancelledBy: {
             customer: 'Cancelled by you',
             support: 'Cancelled by support',
+            soldOut: 'Cancelled, sold out',
         },
     },
     orderScreens: ORDER_SCREENS_TEXT,
-    notifications: {
-        source: 'Ubigo',
-        theRestaurant: 'The restaurant',
-        accepted: (restaurant: string): string => `${restaurant} accepted your order`,
-        acceptedText: (minutes: number): string => `Ready in about ${minutes} min.`,
-        declined: (restaurant: string): string => `${restaurant} declined your order`,
-        declinedText: (reason: string): string => `Reason: ${reason}`,
-        onTheWay: 'Your order is on the way',
-        onTheWayText: (restaurant: string): string =>
-            `The driver has picked up your order from ${restaurant}.`,
-        delivered: 'Your order was delivered',
-        deliveredText: (restaurant: string): string => `Enjoy your meal from ${restaurant}.`,
-        supportReply: 'Ubigo support replied',
-    },
+    notifications: NOTIFICATIONS_TEXT,
     sms: {
         source: 'Demo SMS · simulated',
         code: (digits: string): string => `Your Ubigo code is ${digits}`,

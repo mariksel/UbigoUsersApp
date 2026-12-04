@@ -23,6 +23,12 @@ describe('the opening line', () => {
         expect(line).toBe('Open until 23:00');
     });
 
+    it('says a place open around the clock is open 24 hours', () => {
+        const line = openingLine({ isOpen: true, closesAt: null }, NOW);
+
+        expect(line).toBe('Open 24 hours');
+    });
+
     it('says a closed restaurant opens tomorrow', () => {
         const line = openingLine(CLOSED, NOW);
 

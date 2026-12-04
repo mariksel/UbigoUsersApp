@@ -5,7 +5,7 @@ dependencies between them. Work lifecycle and item status belong in the backlog.
 
 ## Version and status
 
-- **Design version:** `D0.2.1`.
+- **Design version:** `D0.3.3`.
 - **Scope:** The five initiatives of
   [FND-18](../decisions/project-foundation.md#fnd-18--five-initiatives), decided by the user on
   2026-12-03. The epics of `I01` and `I02` are approved in
@@ -14,6 +14,10 @@ dependencies between them. Work lifecycle and item status belong in the backlog.
   `I02-E06` is added by
   [FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations).
   The epics of `I03`, `I04` and `I05` are **Approved (FND-44)**. Source exists from `I02` on.
+  `I02` reopens with `I02-E07` to `I02-E09`
+  ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes)),
+  and `I03` gains `I03-E13` to `I03-E30` for the features of FND-54 to FND-97
+  ([FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
 - **Rule:** Do not infer any roadmap beyond this scope. See
   [open decisions](../governance/open-decisions.md).
 
@@ -32,8 +36,8 @@ a date ([FND-19](../decisions/project-foundation.md#fnd-19--dates-and-urgency)).
 | Phase | Scope | Approved-plan status | Current evidence |
 |---|---|---|---|
 | `I01` | Design and requirements: decisions, requirements, design docs, visual design, backlog | Approved (FND-18), epics approved (P-4), done; due 2026-12-03 (FND-19) | Docs written and approved at the I01 stage gate on 2026-12-03 (FND-36 to FND-44); no source |
-| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend, read-only key screens | Approved (FND-18), epics approved (P-4, amended by FND-33; I02-E06 by FND-50), done; due 2026-12-03 (FND-19) | Implemented: the tooling, the layers, the shell and design system in code, the fake backend, and the read-only key screens; approved at the I02 stage gate on 2026-12-04 (FND-53) |
-| `I03` | Features on the mock: every journey step built on the fakes | Approved (FND-18), epics approved (FND-44), not started | No source |
+| `I02` | Foundations: tooling, architecture skeleton, app shell and design system in code, fake backend, read-only key screens; then the devbox migration and the fakes for the extended features | Approved (FND-18), epics approved (P-4, amended by FND-33; I02-E06 by FND-50; I02-E07 to E09 by FND-96 and FND-98); reopened on 2026-12-04 (FND-96) | Implemented up to I02-E06: the tooling, the layers, the shell and design system in code, the fake backend, and the read-only key screens; approved at the first I02 stage gate on 2026-12-04 (FND-53). In I02-E07, the devbox stack of FND-101 is pinned, with Playwright 1.56.1, and `npm run check` passes under Node 22.21; the rest of I02-E07 to E09 is not finished |
+| `I03` | Features on the mock: every journey step and every extended feature built on the fakes | Approved (FND-18), epics approved (FND-44; E13 to E30 by FND-98), not started; starts after the second I02 stage gate (FND-96) | No source |
 | `I04` | Backend integration: HTTP adapters for Ubigo.BackendV0 in place of the fakes | Approved (FND-18), epics approved (FND-44), not started | No source |
 | `I05` | Production readiness: native apps, real providers, release | Approved (FND-18), epics approved (FND-44), not started | No source |
 
@@ -110,6 +114,24 @@ No Capacitor or native work
 
 The Capacitor shell that P-4 placed in `I02` moves to `I05`.
 
+**Epics added when `I02` reopens,
+[FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes)
+and [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features):**
+
+- `I02-E07` Devbox migration: develop, build and test the project in the devbox environment
+  ([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)),
+  which is required until `I03` is complete. It runs on the devbox stack, Angular 21 on Node 22.21
+  with Playwright 1.56.1
+  ([FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)).
+- `I02-E08` Fakes for the extended features: the ports and fakes the features of FND-55 to
+  FND-97 need, including Ubigo's warehouses and products, as the
+  [fake backend](../integrations/fake-backend.md#extended-features-i02-e08) page describes
+  them as built. Its
+  module split is in the [module map](../modules/README.md#modules), **Approved (FND-99)**
+  ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
+- `I02-E09` Second stage gate: `I02` closes again before `I03` starts, so `I03` stays feature
+  work ([FND-22](../decisions/project-foundation.md#fnd-22--backend-contract-timing-and-the-mock-in-foundations)).
+
 ### I03 — Features on the mock
 
 Full implementation of every feature of the first release against the fakes, without the
@@ -139,6 +161,30 @@ Screens beyond the `I01` key mockups are designed inside each epic
 - `I03-E11` Notifications.
 - `I03-E12` Stage gate.
 
+The eleven feature epics are updated to the new rules, and `I03-E12` stays the stage gate.
+**Epics added by
+[FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)**,
+each building a section of the [requirements](../requirements.md):
+
+- `I03-E13` Combined deliveries and add-ons, with the limit of five orders in progress.
+- `I03-E14` Scheduled orders.
+- `I03-E15` Pickup.
+- `I03-E16` Group orders.
+- `I03-E17` Favourites.
+- `I03-E18` Card payments.
+- `I03-E19` Promotions and the Offers page.
+- `I03-E20` Credits and wallet.
+- `I03-E21` Membership.
+- `I03-E22` Gift cards.
+- `I03-E23` Tips and service fee.
+- `I03-E24` Shops marketplace.
+- `I03-E25` Filters, sorting and dietary tags.
+- `I03-E26` Public reviews.
+- `I03-E27` Problem reports and refunds.
+- `I03-E28` Driver chat and delivery instructions.
+- `I03-E29` Sold-out handling.
+- `I03-E30` Ubigo products.
+
 Order of work inside `I03`, **Approved (FND-44)**:
 
 ```text
@@ -152,6 +198,8 @@ E07, E10 ──> E11 Notifications
 E01 to E11 ──> E12 Stage gate
 ```
 
+The order of work for `I03-E13` to `I03-E30`, and how it joins the order above, is not decided;
+the stage gate `I03-E12` follows every epic of `I03`.
 ### I04 — Backend integration
 
 Integrate with Ubigo.BackendV0: design the integration when the initiative starts, then write

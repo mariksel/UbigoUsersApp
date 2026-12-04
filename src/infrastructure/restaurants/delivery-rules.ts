@@ -1,5 +1,6 @@
 import type { IDeliveryPlace } from '../../application-core/restaurants/delivery-place';
 import type { IDeliveryQuote } from '../../application-core/restaurants/delivery-quote';
+import { RestaurantKind } from '../../domain/restaurants/restaurant-kind';
 import type { Money } from '../../domain/system/money/numbers';
 import { toMoney } from '../../domain/system/money/numbers';
 import type { Metres } from '../../domain/system/places/numbers';
@@ -66,7 +67,9 @@ export function deliveryTimeRange(
 /**
  * What delivery from a sample restaurant to a place costs and takes; `undefined` when it does not
  * deliver there: another city, or more than 7 km away in a straight line. The ride is worked out
- * from the straight-line distance, since Restaurants may not use Maps.
+ * from the straight-line distance, since Restaurants may not use Maps. Ubigo's store, placed at
+ * the warehouse that serves the order, charges its flat fee at any distance in range (FND-97,
+ * U204).
  */
 export function deliveryQuote(
     sample: ISampleRestaurant,
@@ -78,9 +81,10 @@ export function deliveryQuote(
         return undefined;
     }
     const ride = rideTime(distance);
+    const isFlatFee = restaurant.kind === RestaurantKind.Ubigo;
     const [earliest, latest] = deliveryTimeRange(sample.preparationTime, ride);
     const quote: IDeliveryQuote = {
-        fee: deliveryFee(sample.baseDeliveryFee, distance),
+        fee: isFlatFee ? sample.baseDeliveryFee : deliveryFee(sample.baseDeliveryFee, distance),
         earliest,
         latest,
         distance,

@@ -43,10 +43,12 @@ export function statusTone(status: OrderStatus): BadgeTone {
         case OrderStatus.Cancelled:
             return BadgeTone.Error;
         case OrderStatus.Delivered:
+        case OrderStatus.Collected:
             return BadgeTone.Neutral;
         case OrderStatus.AwaitingAcceptance:
         case OrderStatus.Preparing:
         case OrderStatus.OnTheWay:
+        case OrderStatus.ReadyForPickup:
             return BadgeTone.Soft;
         default:
             return unreachable(status);

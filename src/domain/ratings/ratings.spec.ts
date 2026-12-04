@@ -1,3 +1,4 @@
+import { OrderedMap } from 'immutable';
 import { describe, expect, it } from 'vitest';
 
 import { toOrderId } from '../system/ids/order-id';
@@ -7,12 +8,16 @@ import { isStarScore, toStarScore } from './numbers';
 import { checkComment, COMMENT_MAX_LENGTH, Rating } from './rating';
 import { RatingFailure } from './rating-failure';
 
+const KODRA = toRestaurantId('kodra-burger');
+const VESA = toRestaurantId('pizzeria-vesa');
+const FIVE = toStarScore(5);
+
 const FIELDS = {
     orderId: toOrderId('order-1'),
-    restaurantId: toRestaurantId('kodra-burger'),
-    foodScore: toStarScore(5),
-    deliveryScore: toStarScore(4),
-    comment: 'Hot and quick.',
+    foodScores: OrderedMap([[KODRA, FIVE]]),
+    deliveryScore: toStarScore(4) as ReturnType<typeof toStarScore> | null,
+    comment: 'Hot and quick.' as string | null,
+    isCommentPublic: true,
     ratedAt: Instant.ofEpochMilliseconds(1_000),
 };
 
@@ -63,8 +68,29 @@ describe('a rating', () => {
         expect(isFrozen).toBe(true);
     });
 
+    it('may have food stars for each restaurant of a combined delivery', () => {
+        const foodScores = OrderedMap([
+            [KODRA, FIVE],
+            [VESA, toStarScore(3)],
+        ]);
+        const fields = { ...FIELDS, foodScores };
+
+        const rating = Rating.create(fields);
+
+        const restaurants = rating.foodScores.keySeq().toArray();
+        expect(restaurants).toEqual([KODRA, VESA]);
+    });
+
+    it('may have no delivery stars, as a pickup order has none', () => {
+        const fields = { ...FIELDS, deliveryScore: null };
+
+        const rating = Rating.create(fields);
+
+        expect(rating.deliveryScore).toBeNull();
+    });
+
     it('may have no comment', () => {
-        const fields = { ...FIELDS, comment: null };
+        const fields = { ...FIELDS, comment: null, isCommentPublic: false };
 
         const rating = Rating.create(fields);
 
@@ -75,8 +101,10 @@ describe('a rating', () => {
         ['an untrimmed comment', { comment: ' Hot ' }],
         ['an empty comment', { comment: '' }],
         ['a comment too long', { comment: 'x'.repeat(COMMENT_MAX_LENGTH + 1) }],
-        ['a food score out of range', { foodScore: 0 }],
+        ['no food score', { foodScores: OrderedMap() }],
+        ['a food score out of range', { foodScores: OrderedMap([[KODRA, 0]]) }],
         ['a delivery score out of range', { deliveryScore: 6 }],
+        ['a public comment that is not there', { comment: null }],
     ])('is refused with %s', (_case, change) => {
         const fields = { ...FIELDS, ...change } as typeof FIELDS;
 

@@ -12,6 +12,7 @@ import { ROUTES } from '../ui/shell/routes';
 import { APP_CONFIG } from './app.config';
 
 afterEach(async () => {
+    await TestBed.inject(ApplicationInitStatus).donePromise;
     await TestBed.inject(IndexedDbFakeBackendData).close();
 });
 

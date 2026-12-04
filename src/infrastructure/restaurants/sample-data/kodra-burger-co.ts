@@ -1,3 +1,4 @@
+import { DietaryTag } from '../../../domain/restaurants/dietary-tag';
 import { Cuisine } from '../../../domain/restaurants/cuisine';
 import { Illustration } from '../../../domain/restaurants/illustration';
 import { itemWithOptions, plainItem } from './sample-items';
@@ -61,6 +62,7 @@ export const KODRA_BURGER_CO: ISampleRestaurantData = {
     closesAt: '02:00',
     preparationMinutes: 15,
     baseDeliveryFeeLek: 150,
+    priceLevel: 2,
     seededAverage: 4.5,
     seededRatingCount: 190,
     isAlwaysDeclining: false,
@@ -95,6 +97,7 @@ export const KODRA_BURGER_CO: ISampleRestaurantData = {
                         name: 'Crispy chicken burger',
                         description: 'Fried chicken thigh, slaw and a spicy mayonnaise.',
                         priceLek: 750,
+                        dietaryTags: [DietaryTag.Spicy],
                         illustration: Illustration.Burger,
                     },
                     OTHER_BURGER_OPTIONS,
@@ -105,6 +108,7 @@ export const KODRA_BURGER_CO: ISampleRestaurantData = {
                         name: 'Veggie burger',
                         description: 'Chickpea and herb patty, roasted pepper and yogurt sauce.',
                         priceLek: 700,
+                        dietaryTags: [DietaryTag.Vegetarian],
                         illustration: Illustration.Burger,
                     },
                     OTHER_BURGER_OPTIONS,

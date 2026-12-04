@@ -66,7 +66,18 @@ These are independent labels. See [versioning](governance/versioning.md).
   read-only key screens to `I02`, kept the demo sample order to the opening hours, and let the
   customer browse at the device's location before choosing an address. At the `I02` stage gate
   on 2026-12-04 the user approved the foundations and every builder's call first settled in the
-  `I02` code as built (`FND-53`); those are marked "Approved (FND-53)".
+  `I02` code as built (`FND-53`); those are marked "Approved (FND-53)". `FND-54` to `FND-98`
+  widen the finished app with more features, all production ready, reopen `I02` for the
+  devbox migration and their fakes, and add `I03-E13` to `I03-E30`; the
+  [requirements](requirements.md) hold them.
+- **Approved (FND-99):** the modules and edges for those features, in the
+  [module map](modules/README.md#dependency-graph), with Notifications' and Demo's edges to the
+  new modules; their fakes are built in `I02-E08` and their screens Planned for `I03`.
+- **Approved (FND-100):** the rules the extended features need, U145 to U203, in the
+  [requirements](requirements.md) and the module pages.
+- **Approved (FND-101):** until `I03` is complete the stack is the devbox set, Angular 21 on
+  Node 22.21 with Playwright 1.56.1 driving the installed Chrome, as the
+  [architecture overview](architecture/overview.md#stack) lists.
 - **Open:** the topics on the [open-decisions page](governance/open-decisions.md), each settled in
   the initiative it names, such as the backend contract in `I04` and the real providers in `I05`.
 - **Implemented:** the foundations initiative (`I02`), closed at its stage gate on 2026-12-04

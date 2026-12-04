@@ -30,9 +30,18 @@ import {
     persistedOrderAddress,
 } from './persisted-order-address';
 import type { IOrderTimeline } from './order-timeline';
+import type { IPersistedPickupTimes } from './persisted-pickup-times';
+import {
+    isPersistedPickupOrAbsent,
+    persistedPickupTimes,
+    pickupTimesOf,
+} from './persisted-pickup-times';
 
-/** The schema version of the `orders` store's records. */
-export const ORDERS_SCHEMA_VERSION = 1;
+/**
+ * The schema version of the `orders` store's records: 2 since each line keeps its 18+ mark
+ * (FND-87).
+ */
+export const ORDERS_SCHEMA_VERSION = 2;
 
 /** A position as stored. */
 export interface IPersistedPosition {
@@ -64,6 +73,8 @@ export interface IPersistedOrderLine {
     readonly options: readonly IPersistedOrderOption[];
     /** How many. */
     readonly quantity: number;
+    /** Whether the item is marked 18+ (FND-87). */
+    readonly isAgeRestricted: boolean;
 }
 
 /** An order's timeline as stored, with its times as ISO-8601 UTC. */
@@ -88,6 +99,8 @@ export interface IPersistedTimeline {
     readonly cancelledAt: string | null;
     /** Who cancelled it, or null. */
     readonly cancelledBy: string | null;
+    /** A pickup order's own times, or null for a delivery; absent in older records, delivered. */
+    readonly pickup?: IPersistedPickupTimes | null;
 }
 
 /**
@@ -170,7 +183,8 @@ function isPersistedOption(value: unknown): value is IPersistedOrderOption {
     );
 }
 
-function isPersistedLine(value: unknown): value is IPersistedOrderLine {
+/** Whether a stored value is an order line. */
+export function isPersistedLine(value: unknown): value is IPersistedOrderLine {
     if (!isStoredObject(value)) {
         return false;
     }
@@ -180,6 +194,7 @@ function isPersistedLine(value: unknown): value is IPersistedOrderLine {
         isText(value['name']) &&
         isLek(value['priceLek']) &&
         isWholeFrom(value['quantity'], 1) &&
+        typeof value['isAgeRestricted'] === 'boolean' &&
         Array.isArray(options) &&
         options.every(isPersistedOption)
     );
@@ -202,7 +217,8 @@ function isPersistedTimeline(value: unknown): value is IPersistedTimeline {
         isIsoOrNull(value['cancelledAt']) &&
         isOneOfOrNull(value['declineReason'], DECLINE_REASONS) &&
         isOneOfOrNull(value['cancelledBy'], CANCELLERS) &&
-        isWholeFrom(value['preparationMs'], 0)
+        isWholeFrom(value['preparationMs'], 0) &&
+        isPersistedPickupOrAbsent(value['pickup'])
     );
 }
 
@@ -251,7 +267,8 @@ export function isPersistedOrder(value: unknown): value is IPersistedOrder {
     );
 }
 
-const positionOf = (position: GeoPoint): IPersistedPosition => ({
+/** A position as stored. */
+export const positionOf = (position: GeoPoint): IPersistedPosition => ({
     latitude: position.latitude,
     longitude: position.longitude,
 });
@@ -259,7 +276,8 @@ const positionOf = (position: GeoPoint): IPersistedPosition => ({
 const isoOrNull = (moment: Instant | null): string | null =>
     moment === null ? null : toIsoTime(moment);
 
-function persistedLine(line: OrderLine): IPersistedOrderLine {
+/** An order line as stored. */
+export function persistedLine(line: OrderLine): IPersistedOrderLine {
     const options = line.options.map((option): IPersistedOrderOption => ({
         id: option.id,
         name: option.name,
@@ -271,6 +289,7 @@ function persistedLine(line: OrderLine): IPersistedOrderLine {
         priceLek: line.price,
         options: options.toArray(),
         quantity: line.quantity,
+        isAgeRestricted: line.isAgeRestricted,
     };
 }
 
@@ -287,6 +306,7 @@ export function persistedTimeline(timeline: IOrderTimeline): IPersistedTimeline 
         deliveredAt: toIsoTime(timeline.deliveredAt),
         cancelledAt: isoOrNull(timeline.cancelledAt),
         cancelledBy: timeline.cancelledBy,
+        pickup: persistedPickupTimes(timeline.pickup),
     };
 }
 
@@ -315,7 +335,8 @@ export function persistedOrder(stored: IStoredOrder): IPersistedOrder {
     };
 }
 
-function lineOf(persisted: IPersistedOrderLine): OrderLine {
+/** A stored order line as the fake reads it. */
+export function lineOf(persisted: IPersistedOrderLine): OrderLine {
     const options = persisted.options.map((option) =>
         MenuOption.create({
             id: toOptionId(option.id),
@@ -329,13 +350,15 @@ function lineOf(persisted: IPersistedOrderLine): OrderLine {
         price: toMoney(persisted.priceLek),
         options: List(options),
         quantity: toCount(persisted.quantity),
+        isAgeRestricted: persisted.isAgeRestricted,
     });
 }
 
 const instantOrNull = (text: string | null): Instant | null =>
     text === null ? null : fromIsoTime(text);
 
-function declineReasonOf(text: string | null): DeclineReason | null {
+/** A stored decline reason as the fake reads it, or null for none. */
+export function declineReasonOf(text: string | null): DeclineReason | null {
     const reason = Object.values(DeclineReason).find((candidate) => candidate === text);
     return reason ?? null;
 }
@@ -358,6 +381,7 @@ export function timelineOf(persisted: IPersistedTimeline): IOrderTimeline {
         deliveredAt: fromIsoTime(persisted.deliveredAt),
         cancelledAt: instantOrNull(persisted.cancelledAt),
         cancelledBy: cancelledByOf(persisted.cancelledBy),
+        pickup: pickupTimesOf(persisted.pickup),
     };
     return Object.freeze(timeline);
 }

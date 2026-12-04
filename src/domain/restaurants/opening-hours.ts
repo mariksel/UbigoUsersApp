@@ -47,14 +47,15 @@ function nextMomentAt(now: Instant, target: MinuteOfDay): Instant {
 /**
  * When a restaurant is open, every day, in Europe/Tirane (REQ-DISC-7): from its opening time up
  * to, but not including, its closing time. A closing time before the opening time is after
- * midnight, as for a restaurant open from 10:00 to 02:00.
+ * midnight, as for a restaurant open from 10:00 to 02:00. The same opening and closing time
+ * means open around the clock, as Ubigo's own store is (U197).
  */
 export class OpeningHours {
-    /** Opening hours from their times, which must differ. */
+    /** Open around the clock, every day (U197). */
+    static readonly aroundTheClock: OpeningHours = OpeningHours.between([0, 0], [0, 0]);
+
+    /** Opening hours from their times; the same time for both is around the clock. */
     static create({ opensAt, closesAt }: FieldsOf<OpeningHours>): OpeningHours {
-        if (opensAt === closesAt) {
-            throw new RangeError('A restaurant must open and close at different times.');
-        }
         return new OpeningHours(opensAt, closesAt);
     }
 
@@ -79,6 +80,11 @@ export class OpeningHours {
         Object.freeze(this);
     }
 
+    /** Whether it never closes, as Ubigo's own store does (U197). */
+    isAroundTheClock(): boolean {
+        return this.opensAt === this.closesAt;
+    }
+
     /** Whether it closes after midnight, as a restaurant open from 10:00 to 02:00 does. */
     isOpenPastMidnight(): boolean {
         return this.closesAt < this.opensAt;
@@ -86,6 +92,9 @@ export class OpeningHours {
 
     /** Whether the restaurant is open at a moment. */
     isOpenAt(moment: Instant): boolean {
+        if (this.isAroundTheClock()) {
+            return true;
+        }
         const minute = minuteOfDayAt(moment);
         if (this.isOpenPastMidnight()) {
             return minute >= this.opensAt || minute < this.closesAt;
@@ -98,8 +107,8 @@ export class OpeningHours {
         return nextMomentAt(now, this.opensAt);
     }
 
-    /** The next moment after `now` that the restaurant closes. */
-    nextClosingAfter(now: Instant): Instant {
-        return nextMomentAt(now, this.closesAt);
+    /** The next moment after `now` that the restaurant closes, or null when it never does. */
+    nextClosingAfter(now: Instant): Instant | null {
+        return this.isAroundTheClock() ? null : nextMomentAt(now, this.closesAt);
     }
 }

@@ -53,6 +53,20 @@ export class RatingTally {
         return new RatingTally(ratingCount, starSum);
     }
 
+    /**
+     * This tally with another's scores taken out, such as the stars of reviews their customers
+     * changed or deleted (U221). It never goes below no scores, nor outside 1 to 5 stars a score,
+     * so a seeded rating rounded to the nearest star stays a possible tally.
+     */
+    less(other: RatingTally): RatingTally {
+        const count = Math.max(0, this.ratingCount - other.ratingCount);
+        const ratingCount = toCount(count);
+        const fewest = Math.max(count, this.starSum - other.starSum);
+        const stars = Math.min(count * MOST_STARS, fewest);
+        const starSum = toCount(stars);
+        return new RatingTally(ratingCount, starSum);
+    }
+
     /** This tally and another together, such as seeded ratings and new scores. */
     plus(other: RatingTally): RatingTally {
         const ratingCount = toCount(this.ratingCount + other.ratingCount);

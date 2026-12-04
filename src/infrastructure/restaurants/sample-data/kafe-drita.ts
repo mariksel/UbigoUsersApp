@@ -43,6 +43,7 @@ export const KAFE_DRITA: ISampleRestaurantData = {
     closesAt: '22:00',
     preparationMinutes: 10,
     baseDeliveryFeeLek: 100,
+    priceLevel: 1,
     seededAverage: 4.7,
     seededRatingCount: 230,
     isAlwaysDeclining: false,

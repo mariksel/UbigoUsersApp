@@ -6,6 +6,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { DemoControls } from '../../application-core/demo/demo-controls';
 import { ClockSpeed } from '../../application-core/system/time/clock-speed';
+import type { DemoFeatureControls } from '../../application-core/demo/demo-feature-controls';
+import { DemoFeatureService } from '../../application/demo/demo-feature-service';
 import { DemoService } from '../../application/demo/demo-service';
 import { ACCOUNT_SCREEN_PROVIDERS } from '../account/account.testing';
 import { ADDRESS_PICKER_PROVIDERS } from '../addresses/addresses.testing';
@@ -16,7 +18,8 @@ import { ORDER_SCREEN_PROVIDERS } from '../orders/orders-api.testing';
 import { RESTAURANT_SCREEN_PROVIDERS } from '../restaurants/restaurants.testing';
 import { SUPPORT_SCREEN_PROVIDERS } from '../support/support.testing';
 import { AppReload } from '../system/app-reload';
-import { ROUTES } from './routes';
+import { OrderPart } from '../orders/order-page/order-parts';
+import { ORDER_PARTS, PROFILE_SECTION_LOADERS, ROUTES } from './routes';
 
 /** Demo controls with nothing to do, for opening the demo page. */
 const IDLE_CONTROLS = {
@@ -25,10 +28,27 @@ const IDLE_CONTROLS = {
     ordersInProgress: () => Promise.resolve([]),
 } as unknown as DemoControls;
 
+/** The controls for the extended features with nothing to show, for opening the demo page. */
+const IDLE_FEATURES = {
+    parts: () => Promise.resolve([]),
+    membership: () => Promise.resolve(undefined),
+    creditGrants: () => Promise.resolve([]),
+    promoCodes: () => [],
+    stampCards: () => [],
+    areSampleShopsIncluded: () => Promise.resolve(false),
+    ubigoProducts: () => [],
+    warehouses: () => Promise.resolve([]),
+    reviews: () => Promise.resolve([]),
+    openGroupOrder: () => Promise.resolve(undefined),
+    reportsToReview: () => Promise.resolve([]),
+    refundsOnTheWay: () => Promise.resolve([]),
+} as unknown as DemoFeatureControls;
+
 /** The routes, with what the demo page needs. */
 const PROVIDERS = [
     provideRouter(ROUTES),
     { provide: DemoService, useValue: new DemoService(IDLE_CONTROLS) },
+    { provide: DemoFeatureService, useValue: new DemoFeatureService(IDLE_FEATURES) },
     { provide: AppReload, useValue: { reload: (): void => undefined } },
     ...RESTAURANT_SCREEN_PROVIDERS,
     ...ADDRESS_PICKER_PROVIDERS,
@@ -39,6 +59,27 @@ const PROVIDERS = [
     ...ORDER_SCREEN_PROVIDERS,
     ...CART_SCREEN_PROVIDERS,
 ];
+
+/*
+ * Every lazy chunk the routes name, each screen and the parts the profile and an order's screen
+ * load, is loaded while Vitest collects this file, before any test starts. Vite compiles a lazy
+ * chunk through the Angular plugin on its first import; inside a test that counts against the
+ * test's timeout, and a part a screen loads without waiting can still be compiling when the file's
+ * environment is torn down. When the whole suite runs in parallel the compiling alone can take
+ * seconds. Loading the chunks here keeps it out of the tests, which then time only routing.
+ */
+async function loadEveryChunk(): Promise<void> {
+    const screens = ROUTES.map((route): Promise<unknown> => {
+        const screen = route.loadComponent?.();
+        return Promise.resolve(screen);
+    });
+    const sections = PROFILE_SECTION_LOADERS.map((load) => load());
+    const tracking = ORDER_PARTS.load(OrderPart.Tracking);
+    const rating = ORDER_PARTS.load(OrderPart.Rating);
+    await Promise.all([...screens, ...sections, tracking, rating]);
+}
+
+await loadEveryChunk();
 
 async function headingAt(url: string): Promise<string | undefined> {
     const harness = await RouterTestingHarness.create(url);

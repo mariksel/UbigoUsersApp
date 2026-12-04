@@ -94,6 +94,13 @@
     <p class="note">{{ text.orders.sampleNote }}</p>
 </section>
 
+<app-demo-features
+    [orderId]="chosenOrderId()"
+    [revision]="readings()"
+    (orderChanged)="refreshOrders()"
+    (said)="message.set($event)"
+/>
+
 <section class="group" aria-labelledby="demo-support">
     <h2 class="group-title" id="demo-support">{{ text.support.heading }}</h2>
     <div class="row">

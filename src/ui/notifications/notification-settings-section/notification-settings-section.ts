@@ -9,9 +9,10 @@ import { notificationSettingRows } from '../notification-settings-view';
 import type { INotificationSettingRow } from '../notification-settings-view';
 
 /**
- * The two notification settings, order updates and support messages, which Notifications adds to
- * the profile (REQ-PROF-4). They are kept on the device, so they show signed in or not; turning
- * them on and off comes in I03, so the switches are shown but inactive.
+ * The notification settings, order updates, support messages, money and membership, and group
+ * orders, which Notifications adds to the profile (REQ-PROF-4, FND-100). They are kept on the
+ * device, so they show signed in or not; turning them on and off comes in I03, so the switches
+ * are shown but inactive.
  */
 @Component({
     selector: 'app-notification-settings-section',

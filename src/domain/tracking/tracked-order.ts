@@ -7,10 +7,12 @@ import type { GeoPoint } from '../system/places/geo-point';
 import type { Instant } from '../system/time/instant';
 import type { Driver } from './driver';
 import type { DriverPhase } from './driver-phase';
+import type { TrackedStop } from './tracked-stop';
 
 /**
- * The live view of an order at a moment: its status, the driver and where they are, the route,
- * and the estimated arrival (docs/design/modules/tracking.md). The driver is shown from when one
+ * The live view of an order at a moment: its status, the driver and where they are, the route
+ * through each restaurant's stop, each part's status, and the one estimated arrival
+ * (docs/design/modules/tracking.md, FND-62). The driver is shown from when one
  * is assigned; before that the map shows the restaurant and the address.
  */
 export class TrackedOrder {
@@ -28,6 +30,7 @@ export class TrackedOrder {
             fields.restaurantPosition,
             fields.deliveryPosition,
             fields.routeAhead,
+            fields.stops,
             fields.estimatedArrivalAt,
             fields.asOf,
         );
@@ -46,7 +49,7 @@ export class TrackedOrder {
         readonly driverPhase: DriverPhase,
         /** Where the driver is, or null when no driver is shown. */
         readonly driverPosition: GeoPoint | null,
-        /** Where the restaurant is. */
+        /** Where the order's first restaurant is: the cart's first. */
         readonly restaurantPosition: GeoPoint,
         /** Where the order is delivered. */
         readonly deliveryPosition: GeoPoint,
@@ -55,6 +58,11 @@ export class TrackedOrder {
          * not yet there, to the address; empty when no driver is shown.
          */
         readonly routeAhead: List<GeoPoint>,
+        /**
+         * Each restaurant's stop with its part's status (FND-62): those still on the route in the
+         * order the driver visits them, then those dropped, in the order placed.
+         */
+        readonly stops: List<TrackedStop>,
         /** When the order should arrive, shown as a time of day; null once it has ended. */
         readonly estimatedArrivalAt: Instant | null,
         /** The moment this view is of. */

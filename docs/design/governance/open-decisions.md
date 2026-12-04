@@ -6,10 +6,14 @@ architecture.
 
 ## Version and status
 
-- **Design version:** `D0.2.1`.
+- **Design version:** `D0.2.5`.
 - **Status:** Known gaps based on the
   [project foundation decisions](../decisions/project-foundation.md) as of 2026-12-04, up to
-  FND-53. Each row links the record or page that will settle it.
+  FND-53, and, for the [extended features](#extended-features-fnd-54-to-fnd-101), up to FND-101.
+  The browser for the end-to-end tests in the devbox is settled: Playwright drives the installed
+  Chrome
+  ([FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox), U171).
+  Each row links the record or page that will settle it.
 - **After the I02 stage gate:** the user approved every builder's call first settled in the I02
   code as built
   ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)). They are kept
@@ -42,13 +46,65 @@ architecture.
 | App icon and logo artwork | Brand colours ([FND-42](../decisions/project-foundation.md#fnd-42--brand-colours)); store name "Ubigo", app ID `io.ubigo.app` ([FND-24](../decisions/project-foundation.md#fnd-24--app-identity)); the brand assets include no app icon ([O-4](../decisions/project-foundation.md#o-4--brand-assets)) | App icon and splash artwork; a true-vector white logo, since `ubigo-logo-white.svg` holds raster images; a single-letter mark, since the copied `ubigo-mark.svg` is the whole wordmark in the older colours | [Design system](../ui/design-system.md#open-questions) |
 | Where iOS builds run (I05) | iOS work is in I05 ([FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)) | Building and running the iOS app needs a Mac with Xcode; which machine is used | [I05 planning](../../backlogs/I05-production-readiness/I05-E01-stage-planning/I05-E01-001-plan-this-stage.md) |
 | Web hosting | The app also runs on the web ([FND-1](../decisions/project-foundation.md#fnd-1--product-and-platforms)) | Where the web version is hosted, and under which domain; no decision or initiative holds it yet | [Architecture overview](../architecture/overview.md#operational-architecture-constraints) |
-| Git remote | A local git repository ([FND-26](../decisions/project-foundation.md#fnd-26--source-repository)); a public-safety check in the foundations ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)) | The remote, and whether the repository is ever published | [Document governance](document-governance.md#public-safety) |
+| Git remote | A local git repository, its remote decided later ([FND-26](../decisions/project-foundation.md#fnd-26--source-repository)); local checkpoint commits with no remote ([FND-45](../decisions/project-foundation.md#fnd-45--local-checkpoint-commits)); the repository is public with a permissive licence ([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)), the MIT licence ([FND-95](../decisions/project-foundation.md#fnd-95--mit-licence)); a public-safety check in the foundations ([P-4](../decisions/project-foundation.md#p-4--epics-of-the-first-two-initiatives)) | The remote, and when the repository is first pushed to it | [Document governance](document-governance.md#public-safety) |
 
 ## Product
 
 | Topic | What is established | What remains open | Authority / link |
 |---|---|---|---|
 | Notifying a support cancellation | Support cancels an accepted order ([FND-16](../decisions/project-foundation.md#fnd-16--customer-cancellation)); the notifying events are accepted, declined, on the way, delivered and support replies (REQ-NOT-1, REQ-NOT-2) | Whether an order cancelled by support also notifies the customer, which REQ-NOT-1 leaves out. The I02 fake does not notify it | [Requirements](../requirements.md#notifications), [Notifications](../modules/notifications.md) |
+
+## Extended features (FND-54 to FND-101)
+
+Found on 2026-12-04 while writing the requirements, the module map proposal and the fakes for the
+features of FND-54 to FND-97. Each is asked of the user one at a time
+([FND-4](../decisions/project-foundation.md#fnd-4--first-step-and-way-of-working)).
+
+**Settled on 2026-12-04.** The user approved the modules and edges for these features, with
+Notifications' and Demo's new edges (U199, U200)
+([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)), now in the
+[module map](../modules/README.md#dependency-graph); the rules the features need, U145 to U156
+and U158 to U198, with U201 to U215
+([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need));
+and the package versions and the browser for the end-to-end tests, U157 and U171
+([FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)). These are no longer
+open:
+
+- orders in progress, scheduling, pickup, paying for add-ons, the route and re-timing, the
+  warehouse stop, how a combined delivery ends (U152 to U156, U158 to U162, U195);
+- card charges and refunds, fees and tips, credits, promotions, membership and gift cards,
+  including the builder's readings for them, partial credit returns and the service fee when a
+  part drops (U145 to U151, U163 to U170, U172, U185 to U190, U202, U203);
+- group orders, favourites, the sold-out prompt, leave at the door and 18+ items, the driver
+  chat, problem reports and their refund value, shops, sorting, filters, reviews and Ubigo's
+  store (U173 to U184, U194, U196 to U198, U201);
+- deleting an account that holds money (U191), the notifying events and the two new switches
+  (U192, U193), and the Demo controls, which reach the new modules to drive their fakes (U200);
+- the Ubigo-only delivery range and stock, the products left when every part drops, the driver
+  chat's opening and the fake driver, leaving a group order and its link, unreachable slots and
+  18+ items at pickup (U204 to U208);
+- photo size, very late for pickup, refund days, expired cards, payment records of a deleted
+  account, favourites that no longer exist and where leave at the door is remembered (U209), and
+  the scheduled orders above five, repricing, the sample data's choices, the builders' readings
+  for refunds, Ubigo orders, rewards, mixed cancels and route timing, and a free dish's options
+  (U210 to U215).
+- a customer editing the text and stars of their public review, shown as Edited with the reply
+  kept, or deleting it, at any time, the restaurant's rating following (U221);
+- the builder's readings for offer summaries, campaign credits, Ubigo's suggestions, renewal
+  days and review edits, and a membership trial refused on an expired card (U227).
+
+What remains is below. The ports of the new modules and the fakes' details are the builder's
+call, marked Proposed on each module page, until the second I02 stage gate (I02-E09):
+
+| Topic | What is established | What remains open | Authority / link |
+|---|---|---|---|
+| Ports of the new modules | The modules, their boundaries and edges ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)) | The name and calls of each new module's port, Proposed on its page as the builder's call | [Module map](../modules/README.md#modules) |
+| Sample data for the extended features | The fakes register sample data with System's store registry and a reset restores it ([FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device)); the choices of U212 are approved ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)) | What the rest of the sample data holds, built in I02-E08-026, is the builder's call until the second I02 stage gate | [Fake backend](../integrations/fake-backend.md#sample-data) |
+| Combined deliveries | Up to three restaurants within 2 km, measured from the first; out-of-range ones flagged when the first is removed ([FND-57](../decisions/project-foundation.md#fnd-57--at-most-three-restaurants-close-together)); the fee when only Ubigo products remain and when the driver chat opens are settled ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U205, U206) | What the app offers when an item would add a fourth restaurant, or one out of range | [Requirements](../requirements.md#cart), [Orders](../modules/orders.md#key-business-rules) |
+| Cart total | The cart shows items, fee and total ([FND-39](../decisions/project-foundation.md#fnd-39--cart-totals)); a service fee exists ([FND-81](../decisions/project-foundation.md#fnd-81--a-service-fee-and-no-other-extra-fees)) | Whether the cart's total holds the service fee | [Requirements](../requirements.md#cart) |
+| Card payments | Charged in full at order; drops refunded to the card first ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U147, U148); saved cards deleted with the account (U191); an expired saved card cannot be charged, and past payments are kept anonymised (U209); a refund arrives 5 days after it is made (U216); an already expired card is not saved (U223), nor can a membership, trial or not, start on one (U227) | Nothing; the screens are I03's | [Payments](../modules/payments.md#key-business-rules) |
+| Group orders | Host and friends signed in, up to 10, own items only, the host closes it ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U173); a friend can leave, the host only cancels, and the invite is an app link with a random code (U207) | How friends read the placed order's live status | [Group Orders](../modules/group-orders.md#key-business-rules) |
+| Pickup from Ubigo's store | Pickup is from one restaurant ([FND-74](../decisions/project-foundation.md#fnd-74--pickup)); Ubigo's store is a shop open around the clock that stands at the warehouse serving the order ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U197, U204) | Whether Ubigo's store offers pickup; the fake does not refuse it | [Orders](../modules/orders.md#key-business-rules), [Restaurants](../modules/restaurants.md#key-business-rules) |
 
 ## Builder's calls approved at the I02 stage gate (FND-53)
 

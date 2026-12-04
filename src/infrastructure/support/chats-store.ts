@@ -59,8 +59,11 @@ export function toPersistedChat(chat: IChat): IPersistedChat {
     };
 }
 
+const AUTHORS: readonly MessageAuthor[] = Object.values(MessageAuthor);
+
+/** A stored author as the fake uses it; the stored chat's check lets only known ones in. */
 const authorOf = (author: string): MessageAuthor =>
-    author === MessageAuthor.Support ? MessageAuthor.Support : MessageAuthor.Customer;
+    AUTHORS.find((known) => known === author) ?? MessageAuthor.Customer;
 
 function fromPersistedMessage(record: IPersistedChatMessage): IChatMessage {
     const key = record.idempotencyKey;

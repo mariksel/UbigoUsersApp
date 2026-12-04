@@ -64,7 +64,7 @@ describe('Home', () => {
     });
 
     it('says when no restaurant delivers', async () => {
-        api.discovery = { isOk: true, value: { restaurants: [], categories: [] } };
+        api.discovery = { isOk: true, value: { restaurants: [], categories: [], shopKinds: [] } };
 
         const fixture = await render();
 
@@ -77,7 +77,7 @@ describe('Home', () => {
         const fixture = await render();
         const element = fixture.nativeElement as HTMLElement;
         api = Object.assign(api, {
-            discovery: { isOk: true, value: { restaurants: [], categories: [] } },
+            discovery: { isOk: true, value: { restaurants: [], categories: [], shopKinds: [] } },
         });
 
         element.querySelector<HTMLButtonElement>('.notice button')!.click();

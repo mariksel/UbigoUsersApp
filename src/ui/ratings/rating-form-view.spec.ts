@@ -1,3 +1,4 @@
+import { OrderedMap } from 'immutable';
 import { describe, expect, it } from 'vitest';
 
 import { toStarScore } from '../../domain/ratings/numbers';
@@ -28,10 +29,10 @@ describe('the rating form', () => {
     it('shows the rating given, with its comment', () => {
         const rating = Rating.create({
             orderId: toOrderId('order-1'),
-            restaurantId: toRestaurantId('pizzeria-vesa'),
-            foodScore: toStarScore(4),
+            foodScores: OrderedMap([[toRestaurantId('pizzeria-vesa'), toStarScore(4)]]),
             deliveryScore: toStarScore(5),
             comment: 'Hot and quick.',
+            isCommentPublic: false,
             ratedAt: Instant.ofEpochMilliseconds(0),
         });
 

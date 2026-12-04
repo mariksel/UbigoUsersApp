@@ -1,6 +1,7 @@
 import type { List } from 'immutable';
 
 import type { Notification } from '../../domain/notifications/notification';
+import { NotificationEvent } from '../../domain/notifications/notification-event';
 import { NotificationKind } from '../../domain/notifications/notification-kind';
 import type { Instant } from '../../domain/system/time/instant';
 import { formatTimeOfDay, tiraneTimeOf } from '../../domain/system/time/tirane-time';
@@ -18,9 +19,9 @@ export interface INotificationRow {
     readonly text: string;
     /** When it came: the time today, or the day and time before. */
     readonly when: string;
-    /** What it opens: its order, or its chat. */
+    /** What it opens: its order, or its chat; nothing yet for a screen I03 builds. */
     readonly link: string;
-    /** Its icon: an order's, or the chat's. */
+    /** Its icon: the chat's for a message, an order's for order news, the bell's for the rest. */
     readonly icon: IconName;
     /** Whether it is unread, so the list marks it. */
     readonly isUnread: boolean;
@@ -45,17 +46,28 @@ export function formatWhen(at: Instant, now: Instant): string {
     return words.dayAndTime(day, monthName, time);
 }
 
+/** A notification's icon: a message's chat, an order's news, or the bell for the rest. */
+function iconOf(notification: Notification): IconName {
+    const kind = notification.kind();
+    const isMessage =
+        kind === NotificationKind.SupportMessages ||
+        notification.event === NotificationEvent.DriverMessage;
+    if (isMessage) {
+        return IconName.Chat;
+    }
+    return kind === NotificationKind.OrderUpdates ? IconName.Orders : IconName.Bell;
+}
+
 /** A notification's row in the list. */
 export function notificationRow(notification: Notification, now: Instant): INotificationRow {
     const { banner, link } = notificationBanner(notification);
-    const isReply = notification.kind() === NotificationKind.SupportMessages;
     return {
         id: notification.id,
         title: banner.title,
         text: banner.text,
         when: formatWhen(notification.receivedAt, now),
         link,
-        icon: isReply ? IconName.Chat : IconName.Orders,
+        icon: iconOf(notification),
         isUnread: !notification.isRead,
     };
 }

@@ -1,5 +1,8 @@
 import type { Cuisine } from '../../../domain/restaurants/cuisine';
+import type { DietaryTag } from '../../../domain/restaurants/dietary-tag';
 import type { Illustration } from '../../../domain/restaurants/illustration';
+import type { RestaurantKind } from '../../../domain/restaurants/restaurant-kind';
+import type { RestrictedGoods } from '../../../domain/restaurants/restricted-goods';
 
 /**
  * The sample restaurants as plain data in the code, which the fake builds its restaurants and
@@ -47,6 +50,10 @@ export interface ISampleItemData {
     readonly optionGroups: readonly ISampleOptionGroupData[];
     /** Whether it can be ordered; an unavailable item shows how the app treats one. */
     readonly isAvailable: boolean;
+    /** Its dietary tags (FND-84); none when left out. */
+    readonly dietaryTags?: readonly DietaryTag[];
+    /** Alcohol or tobacco, marked 18+ (FND-87); neither when left out. */
+    readonly restrictedGoods?: RestrictedGoods;
 }
 
 /** One category of a sample menu. */
@@ -65,7 +72,9 @@ export interface ISampleRestaurantData {
     readonly id: string;
     /** Its fictional name. */
     readonly name: string;
-    /** What it cooks, its food category first. */
+    /** What kind of place it is (FND-86); a restaurant when left out. */
+    readonly kind?: RestaurantKind;
+    /** What it cooks, its food category first; none for a shop. */
     readonly cuisines: readonly Cuisine[];
     /** Its placeholder picture. */
     readonly illustration: Illustration;
@@ -83,6 +92,8 @@ export interface ISampleRestaurantData {
     readonly preparationMinutes: number;
     /** Its delivery fee up to 2 km, in whole lek. */
     readonly baseDeliveryFeeLek: number;
+    /** Its price level from 1 to 3 (FND-83); null for a shop with none. */
+    readonly priceLevel: number | null;
     /** Its seeded rating's average food score, to one decimal. */
     readonly seededAverage: number;
     /** How many ratings its seeded rating stands for. */

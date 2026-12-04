@@ -6,10 +6,11 @@ import type { Result } from '../../domain/system/results/result';
 import { fail, succeed } from '../../domain/system/results/result';
 import { Duration } from '../../domain/system/time/duration';
 import type { Instant } from '../../domain/system/time/instant';
-import { laterOf } from '../../domain/system/time/instant';
+import { earlierOf, laterOf } from '../../domain/system/time/instant';
 import { required } from '../../domain/system/validation/required';
 import { unreachable } from '../../domain/system/validation/unreachable';
 import { OrderFailure } from '../../domain/orders/order-failure';
+import type { IPickupTimes } from './pickup-times';
 
 /** The seconds the fake restaurant takes to accept or decline an order. */
 export const ANSWER_DELAY_SECONDS = 45;
@@ -31,6 +32,10 @@ export const TimelineStep = {
     PickedUp: 'pickedUp',
     /** The ride ends and the order is handed over. */
     Delivered: 'delivered',
+    /** A pickup order is ready at the restaurant's counter (FND-74). */
+    ReadyForPickup: 'readyForPickup',
+    /** The restaurant marks a pickup order collected on handover (FND-100). */
+    Collected: 'collected',
 } as const;
 
 /** One of the values of {@link TimelineStep}. */
@@ -70,6 +75,11 @@ export interface IOrderTimeline {
     readonly cancelledAt: Instant | null;
     /** Who cancelled it, or null. */
     readonly cancelledBy: CancelledBy | null;
+    /**
+     * A pickup order's own times, or null for a delivery. A pickup order has no driver: its
+     * driver's times are all its ready time, so its expected time is when it is ready.
+     */
+    readonly pickup: IPickupTimes | null;
 }
 
 /** What fixes an order's timeline when it is placed. */
@@ -84,11 +94,16 @@ export interface ITimelinePlan {
     readonly rideToCustomer: Duration;
     /** Why the restaurant will decline it, or null when it will accept. */
     readonly declineReason: DeclineReason | null;
+    /**
+     * How long the restaurant takes to answer: 45 seconds when not given; none for Ubigo's
+     * products alone, confirmed at once (U204).
+     */
+    readonly answerDelay?: Duration;
 }
 
 /** Fixes an order's timeline from the moment it is placed, the restaurant and the route. */
 export function planTimeline(plan: ITimelinePlan): IOrderTimeline {
-    const answerAt = plan.placedAt.plus(ANSWER_DELAY);
+    const answerAt = plan.placedAt.plus(plan.answerDelay ?? ANSWER_DELAY);
     const readyAt = answerAt.plus(plan.preparationTime);
     const driverAssignedAt = answerAt.plus(DRIVER_ASSIGNMENT_DELAY);
     const driverAtRestaurantAt = driverAssignedAt.plus(plan.rideToRestaurant);
@@ -105,11 +120,29 @@ export function planTimeline(plan: ITimelinePlan): IOrderTimeline {
         deliveredAt,
         cancelledAt: null,
         cancelledBy: null,
+        pickup: null,
     };
     return Object.freeze(timeline);
 }
 
 const isAccepted = (timeline: IOrderTimeline): boolean => timeline.declineReason === null;
+
+/** The steps after an accepting answer: the driver's for a delivery, the counter's for pickup. */
+function stepsAfterAcceptance(timeline: IOrderTimeline): readonly ITimelineStep[] {
+    const { pickup } = timeline;
+    if (pickup === null) {
+        return [
+            { step: TimelineStep.DriverAssigned, at: timeline.driverAssignedAt },
+            { step: TimelineStep.PickedUp, at: timeline.pickedUpAt },
+            { step: TimelineStep.Delivered, at: timeline.deliveredAt },
+        ];
+    }
+    const ready: ITimelineStep = { step: TimelineStep.ReadyForPickup, at: pickup.readyAt };
+    const { collectedAt } = pickup;
+    return collectedAt === null
+        ? [ready]
+        : [ready, { step: TimelineStep.Collected, at: collectedAt }];
+}
 
 /**
  * The timeline's steps that happen, in order: only the answer for a declined order, and none at or
@@ -118,12 +151,7 @@ const isAccepted = (timeline: IOrderTimeline): boolean => timeline.declineReason
 export function stepsOf(timeline: IOrderTimeline): readonly ITimelineStep[] {
     const answer: ITimelineStep = { step: TimelineStep.Answer, at: timeline.answerAt };
     const all: readonly ITimelineStep[] = isAccepted(timeline)
-        ? [
-              answer,
-              { step: TimelineStep.DriverAssigned, at: timeline.driverAssignedAt },
-              { step: TimelineStep.PickedUp, at: timeline.pickedUpAt },
-              { step: TimelineStep.Delivered, at: timeline.deliveredAt },
-          ]
+        ? [answer, ...stepsAfterAcceptance(timeline)]
         : [answer];
     const { cancelledAt } = timeline;
     return cancelledAt === null ? all : all.filter((step) => step.at.isBefore(cancelledAt));
@@ -140,6 +168,10 @@ function statusAfter(timeline: IOrderTimeline, step: TimelineStep): OrderStatus 
             return OrderStatus.OnTheWay;
         case TimelineStep.Delivered:
             return OrderStatus.Delivered;
+        case TimelineStep.ReadyForPickup:
+            return OrderStatus.ReadyForPickup;
+        case TimelineStep.Collected:
+            return OrderStatus.Collected;
         default:
             return unreachable(step);
     }
@@ -180,6 +212,20 @@ export function nextStepOf(timeline: IOrderTimeline, now: Instant): ITimelineSte
 }
 
 /**
+ * The next moment after a moment at which the order changes: its next step, or a cancellation
+ * still to come, as when removing sold-out items is to leave it empty (U194); undefined for none.
+ */
+export function nextMomentOf(timeline: IOrderTimeline, now: Instant): Instant | undefined {
+    const step = nextStepOf(timeline, now)?.at;
+    const { cancelledAt } = timeline;
+    const cancelling = cancelledAt?.isAfter(now) === true ? cancelledAt : undefined;
+    if (step === undefined || cancelling === undefined) {
+        return step ?? cancelling;
+    }
+    return earlierOf(step, cancelling);
+}
+
+/**
  * The order's next step after a moment that changes its status: the next step, passing over a
  * driver's assignment, which has no status of its own. Undefined when no status is to come.
  */
@@ -207,6 +253,21 @@ function shifted(moment: Instant, now: Instant, next: Instant, by: Duration): In
     return moment.isAfter(now) ? now : moment;
 }
 
+/** A pickup order's times moved for an advance; a delivery's stay null. */
+function movedPickup(
+    pickup: IPickupTimes | null,
+    move: (moment: Instant) => Instant,
+): IPickupTimes | null {
+    if (pickup === null) {
+        return null;
+    }
+    const { collectedAt } = pickup;
+    return Object.freeze({
+        readyAt: move(pickup.readyAt),
+        collectedAt: collectedAt === null ? null : move(collectedAt),
+    });
+}
+
 /**
  * Moves the order to its next status now, as the Demo control does (FND-47): the next step that
  * changes the status comes now, with every step before it, such as a driver's assignment, and
@@ -231,6 +292,7 @@ export function advanceTimeline(
         driverAtRestaurantAt: move(timeline.driverAtRestaurantAt),
         pickedUpAt: move(timeline.pickedUpAt),
         deliveredAt: move(timeline.deliveredAt),
+        pickup: movedPickup(timeline.pickup, move),
     };
     const frozen = Object.freeze(advanced);
     return succeed(frozen);
@@ -262,16 +324,22 @@ export function cancelByCustomer(
     return succeed(cancelled);
 }
 
+/** Whether an order is accepted and not yet handed over: prepared, on its way, or ready. */
+const isAcceptedAndOpen = (status: OrderStatus): boolean =>
+    status === OrderStatus.Preparing ||
+    status === OrderStatus.OnTheWay ||
+    status === OrderStatus.ReadyForPickup;
+
 /**
- * Cancels an accepted order as support would, while it is prepared or on the way: "Cancelled by
- * support". Any other order is refused.
+ * Cancels an accepted order as support would, while it is prepared, on the way, or ready for
+ * pickup: "Cancelled by support". Any other order is refused.
  */
 export function cancelBySupport(
     timeline: IOrderTimeline,
     now: Instant,
 ): Result<IOrderTimeline, typeof OrderFailure.CannotCancel> {
     const status = statusAt(timeline, now);
-    if (status !== OrderStatus.Preparing && status !== OrderStatus.OnTheWay) {
+    if (!isAcceptedAndOpen(status)) {
         return fail(OrderFailure.CannotCancel);
     }
     const cancelled = cancelledTimeline(timeline, now, CancelledBy.Support);

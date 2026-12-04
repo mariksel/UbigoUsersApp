@@ -75,6 +75,21 @@ Serves [order tracking](../requirements.md#order-tracking).
     positions, so the driver jumps about every 2 seconds; the dotted route already travelled;
     and Demo's "Next step" button ([UI](../ui/README.md#demo-controls)). The cancel button is
     shown but does nothing until I03.
+- **A delivery from several restaurants**, Implemented in the fake for I02-E08-012 and
+  I02-E08-013; the screen comes in I03:
+  - The tracked order lists its stops: those on the route in the order the driver visits them,
+    then those dropped. Each stop has its restaurant, its place, its part's status (waiting,
+    preparing, picked up, declined or cancelled) and when its food is planned to be ready; an
+    order from one restaurant has one stop. A Ubigo warehouse stop has neither, `null`, as its
+    products ride with the delivery and only restaurant parts show statuses (U217)
+    ([FND-62](../decisions/project-foundation.md#fnd-62--tracking-a-combined-delivery)).
+  - The fake's driver rides to each stop in turn, waits at one only until its food is ready, then
+    rides to the address, with one arrival time
+    ([FND-56](../decisions/project-foundation.md#fnd-56--one-driver-collects-every-part-of-a-delivery),
+    [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)).
+    Updates come at every step of every stop, as for one restaurant.
+  - Demo's advancing and moving the driver on still follow an order's single-restaurant steps,
+    so they do not yet move a combined delivery's driver through its stops.
 
 ## Dependencies
 
@@ -99,7 +114,9 @@ abstract class TrackingApi {
     watchOrder(orderId: OrderId, listener: (tracked: TrackedOrder) => void): ISubscription;
 }
 // TrackedOrder: orderId, status, driver (first name and vehicle, or null), driverPhase,
-// driverPosition, restaurantPosition, deliveryPosition, routeAhead, estimatedArrivalAt, asOf.
+// driverPosition, restaurantPosition, deliveryPosition, routeAhead, stops (TrackedStop:
+// restaurantId, restaurantName, position, status, readyAt; status and readyAt are null for a
+// Ubigo warehouse stop), estimatedArrivalAt, asOf.
 // TrackOrderFailure = ReadOrderFailure.
 ```
 
@@ -107,8 +124,8 @@ abstract class TrackingApi {
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/domain/tracking/` | The tracked order: driver, vehicle, the driver's phase and position, estimated arrival | Implemented |
+| `src/domain/tracking/` | The tracked order: driver, vehicle, the driver's phase and position, its stops, estimated arrival | Implemented |
 | `src/application-core/tracking/` | The `TrackingApi` port and its failure code | Implemented |
 | `src/application/tracking/` | Use case: watch an order | Planned for I03 |
-| `src/infrastructure/tracking/` | `FakeTrackingApi`, the driver's route and movement rules, and `MapRidePlanner`, which serves the Orders fake's `RidePlanner` | Implemented |
+| `src/infrastructure/tracking/` | `FakeTrackingApi`, the driver's route and movement rules, the movement through several stops (`stop-movement.ts`, `tracked-stops.ts`), and `MapRidePlanner` and `MapRoutePlanner`, which serve the Orders fakes' `RidePlanner` and `RoutePlanner` | Implemented |
 | `src/ui/tracking/` | The tracking panel, `tracking-panel/`: status steps, the map with the driver, the arrival estimate, cancel and help; the order page under `src/ui/orders/order-page/` loads it through `OrderParts` | Implemented read-only; actions Planned for I03 |

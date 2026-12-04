@@ -40,10 +40,37 @@ describe('opening hours', () => {
         expect(hours).toMatchObject({ opensAt: 720, closesAt: 1410 });
     });
 
-    it('refuse to open and close at the same time', () => {
-        const making = (): OpeningHours => OpeningHours.between([9, 0], [9, 0]);
+    it('open and closing at the same time are open around the clock', () => {
+        const hours = OpeningHours.between([9, 0], [9, 0]);
 
-        expect(making).toThrow(RangeError);
+        const isAroundTheClock = hours.isAroundTheClock();
+
+        expect(isAroundTheClock).toBe(true);
+    });
+
+    it.each<[Instant]>([[december(0, 0)], [december(3, 30)], [december(23, 59)]])(
+        'around the clock are open at %s',
+        (moment) => {
+            const isOpen = OpeningHours.aroundTheClock.isOpenAt(moment);
+
+            expect(isOpen).toBe(true);
+        },
+    );
+
+    it('around the clock never close', () => {
+        const noon = december(12, 0);
+
+        const closesAt = OpeningHours.aroundTheClock.nextClosingAfter(noon);
+
+        expect(closesAt).toBeNull();
+    });
+
+    it('with different times are not around the clock', () => {
+        const hours = OpeningHours.between([11, 0], [23, 0]);
+
+        const isAroundTheClock = hours.isAroundTheClock();
+
+        expect(isAroundTheClock).toBe(false);
     });
 
     it.each<[readonly [number, number], readonly [number, number], boolean]>([

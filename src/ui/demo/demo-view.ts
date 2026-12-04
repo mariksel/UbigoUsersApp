@@ -7,6 +7,7 @@ import { OrderFailure } from '../../domain/orders/order-failure';
 import type { OrderId } from '../../domain/system/ids/order-id';
 import { orderNumberText } from '../orders/order-format';
 import { TEXT } from '../system/text/text';
+import { refusalSentence } from './refusal-sentence';
 
 /** A clock speed as the page offers it. */
 export interface ISpeedOption {
@@ -108,14 +109,18 @@ export function chosenAfter(
 
 /**
  * What the page says after a control acted: what it did, in its own words when it has them, or
- * why it failed.
+ * why it failed, in plain words with the failure code after them.
  */
 export function outcomeMessage(
     control: string,
     outcome: DemoOutcome,
     done: string = TEXT.demo.outcome.done(control),
 ): string {
-    return outcome.isOk ? done : TEXT.demo.outcome.failed(control, outcome.code);
+    if (outcome.isOk) {
+        return done;
+    }
+    const sentence = refusalSentence(outcome.code);
+    return TEXT.demo.outcome.failed(control, sentence, outcome.code);
 }
 
 /**

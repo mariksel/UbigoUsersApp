@@ -50,6 +50,7 @@ const GONE_LINE = OrderLine.create({
     price: toMoney(900),
     options: List(),
     quantity: ONE,
+    isAgeRestricted: false,
 });
 const TRUFFLE = testOption('extra-truffle', 400);
 const LOST_OPTION_LINE = OrderLine.create({
@@ -58,6 +59,7 @@ const LOST_OPTION_LINE = OrderLine.create({
     price: PEPPERONI.price,
     options: List([TRUFFLE]),
     quantity: ONE,
+    isAgeRestricted: false,
 });
 
 function pastOrder(lines: readonly OrderLine[]): Order {

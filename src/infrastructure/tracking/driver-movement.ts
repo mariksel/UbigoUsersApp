@@ -46,7 +46,7 @@ export function driverFor(orderNumber: OrderNumber): Driver {
  * How far along a ride planned from one moment to another the driver is: as far as the time
  * passed, so a ride moved by an advance still runs from its start to its end.
  */
-function riddenAlong(route: Route, from: Instant, to: Instant, now: Instant): IRouteSplit {
+export function riddenAlong(route: Route, from: Instant, to: Instant, now: Instant): IRouteSplit {
     const total = to.since(from).milliseconds;
     const done = now.since(from).milliseconds;
     const fraction = total === 0 ? 1 : Math.min(1, done / total);
@@ -55,18 +55,28 @@ function riddenAlong(route: Route, from: Instant, to: Instant, now: Instant): IR
     return route.split(distance);
 }
 
-const NO_ROUTE = List<GeoPoint>();
+/** No streets ahead. */
+export const NO_ROUTE = List<GeoPoint>();
 
-function at(phase: DriverPhase, position: GeoPoint | null, routeAhead = NO_ROUTE): IDriverAt {
+/** The driver in a phase at a position, or none shown, with the streets still to ride. */
+export function standingAt(
+    phase: DriverPhase,
+    position: GeoPoint | null,
+    routeAhead = NO_ROUTE,
+): IDriverAt {
     return Object.freeze({ phase, position, routeAhead });
 }
 
-function riding(phase: DriverPhase, split: IRouteSplit, then: List<GeoPoint>): IDriverAt {
+/**
+ * The driver part of the way along a ride, with the streets ahead: the rest of the ride, then
+ * the rides after it, whose first position is where this one ends.
+ */
+export function riding(phase: DriverPhase, split: IRouteSplit, then: List<GeoPoint>): IDriverAt {
     const first = split.remaining.first();
     const position = required(first, "the driver's position");
     const onward = then.skip(1);
     const ahead = split.remaining.concat(onward);
-    return at(phase, position, ahead);
+    return standingAt(phase, position, ahead);
 }
 
 /**
@@ -77,10 +87,10 @@ function riding(phase: DriverPhase, split: IRouteSplit, then: List<GeoPoint>): I
 export function driverAt(timeline: IOrderTimeline, route: IDriverRoute, now: Instant): IDriverAt {
     const status = statusAt(timeline, now);
     if (status === OrderStatus.Declined || status === OrderStatus.Cancelled) {
-        return at(DriverPhase.Off, null);
+        return standingAt(DriverPhase.Off, null);
     }
     if (!hasDriverAt(timeline, now)) {
-        return at(DriverPhase.NotAssigned, null);
+        return standingAt(DriverPhase.NotAssigned, null);
     }
     const { toRestaurant, toCustomer } = route;
     if (now.isBefore(timeline.driverAtRestaurantAt)) {
@@ -90,12 +100,12 @@ export function driverAt(timeline: IOrderTimeline, route: IDriverRoute, now: Ins
     }
     if (now.isBefore(timeline.pickedUpAt)) {
         const restaurant = toRestaurant.end();
-        return at(DriverPhase.AtRestaurant, restaurant, toCustomer.points);
+        return standingAt(DriverPhase.AtRestaurant, restaurant, toCustomer.points);
     }
     if (now.isBefore(timeline.deliveredAt)) {
         const split = riddenAlong(toCustomer, timeline.pickedUpAt, timeline.deliveredAt, now);
         return riding(DriverPhase.ToCustomer, split, NO_ROUTE);
     }
     const address = toCustomer.end();
-    return at(DriverPhase.Arrived, address);
+    return standingAt(DriverPhase.Arrived, address);
 }

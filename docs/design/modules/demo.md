@@ -5,7 +5,7 @@ the clock's speed.
 
 ## Version and status
 
-- **Design version:** `D0.2.2`.
+- **Design version:** `D0.2.5`.
 - **Status:** Implemented in I02
   ([I02-E04-013](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-013-developer-controls.md)):
   the port, its fake, the use cases and the demo page. Reset of the demo data is approved in
@@ -29,6 +29,9 @@ the clock's speed.
   settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
   approved them at the I02 stage gate
   ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
+- **Extended features:** the controls for the fakes of I02-E08 are Implemented in I02-E08-025,
+  with their port, fake, use cases and a section of the demo page; which controls there are is
+  the builder's call (Proposed) until the second I02 stage gate (I02-E09).
 
 ## Current and approved responsibilities
 
@@ -107,6 +110,39 @@ Serves [demo and fake backend](../requirements.md#demo-and-fake-backend).
   - The cart controls reach the cart kept on the device through `DemoCartHooks`, an abstract
     class in `src/infrastructure/demo/` that the composition root binds with `CartDemoHooks`
     (`src/composition/fakes/`), so Demo needs no Demo ──> Cart edge.
+- **Approved (FND-99)**: Demo reaches Payments, Credits, Promotions, Membership, Restaurants,
+  Group Orders and Problem Reports to drive their fakes
+  ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features),
+  U200). The controls for the extended features are Implemented in I02-E08-025, the builder's
+  call (Proposed) as the I02 controls were before the I02 stage gate: place a sample combined,
+  scheduled or pickup order; have a chosen part accepted or declined; make a delivery late;
+  find an item sold out; mark a pickup order collected; fail an order's ID check; write as the
+  driver; refuse the next card charge; start, end or renew a membership now; expire a credit
+  grant and grant goodwill; add a code to the wallet and a stamp to a card; list the sample
+  shops or not; set a warehouse's stock; reply to a review and hide one; act as a friend in a
+  group order (join, add an item, change its quantity, remove it); and approve a full or
+  partial problem refund. Making a card refund arrive now is **Approved (FND-100)**, U216
+  ([fake backend](../integrations/fake-backend.md#developer-controls)). Not built: moving a
+  combined delivery on stop by stop, since "Advance an order" and "Move the driver on" follow an
+  order's single-restaurant steps ([Tracking](tracking.md#key-business-rules)); and a control
+  that issues a gift card code, for which the sample gift cards stand in (FND-100, U226).
+- As built in I02-E08-025, the builder's call (Proposed):
+  - The controls are on the `DemoFeatureControls` port, a second port beside `DemoControls`, and
+    reach each module's fake through demo hooks in `src/infrastructure/demo/`, bound in
+    `src/composition/fakes/demo-features.providers.ts`. Each acts for the signed-in customer,
+    and none uses up the "fail the next call" switch.
+  - A control returns the module's own failure code, or Demo's own two: `demo.notInSampleData`
+    when given something the sample data lacks, such as a stamp card, and `demo.nothingToActOn`
+    when there is nothing to act on, such as no friend left to join.
+  - The page shows a refusal in plain words, a sentence for each failure code from the text
+    catalogue's `TEXT.demo.refusals`, with the code in brackets, such as "Start a membership
+    failed. Nobody is signed in, or the session has ended (session.ended)." This holds for every
+    control on the page. The sentences cover every code of the modules Demo acts on, which the
+    compiler checks (`src/ui/demo/refusal-sentence.ts`), and the codes only the fakes have; any
+    other code reads "The fake refused it".
+  - Each control has an accessible name, a 48 px touch target, and works from the keyboard,
+    which an end-to-end test checks at phone, tablet and desktop sizes. No automated
+    accessibility audit (axe) runs, since the project has no such package.
 
 ## Dependencies
 
@@ -115,7 +151,15 @@ From the [dependency graph](README.md#dependency-graph):
 - **Uses:** [Orders](orders.md) (advances an order, or cancels it as support would),
   [Tracking](tracking.md) (moves the driver on), [Support](support.md) (sends a support reply now),
   [Account](account.md) (shows the last SMS code, ends the session), and [System](system.md) (the
-  clock's speed, and reset through `FakeBackendData`).
+  clock's speed, and reset through `FakeBackendData`); with the extended features, also
+  [Payments](payments.md) (refuses the next card charge), [Credits](credits.md) (grants and
+  expires credits), [Promotions](promotions.md) (adds codes and stamps),
+  [Membership](membership.md) (starts and ends a membership), [Restaurants](restaurants.md)
+  (warehouse stock, review replies, sample shops), [Group Orders](group-orders.md) (a friend
+  joins and edits) and [Problem Reports](problem-reports.md) (reviews a report, grants goodwill),
+  **Approved (FND-99)**
+  ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features),
+  U200).
 - **Used by:** no other module.
 
 ## Ports
@@ -123,6 +167,7 @@ From the [dependency graph](README.md#dependency-graph):
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
 | `DemoControls` | The controls above, on the fakes | `FakeDemoControls`: calls the Orders, Tracking, Support and Account fakes, and System's simulated clock and `FakeBackendData` | None: the module exists only with the fakes |
+| `DemoFeatureControls` (Proposed name) | The extended features' controls | `FakeDemoFeatureControls`: calls the hooks of the extended features' fakes | None: the module exists only with the fakes |
 
 The port name and fake are **Approved (FND-44)**. The port's methods, as built in I02
 (Implemented):
@@ -150,14 +195,60 @@ abstract class DemoControls {
 // DemoOutcome = Result<undefined, FailureCode>: done, or the failure of the module acted on.
 ```
 
+The extended features' controls, as built in I02-E08-025 (Implemented, the builder's call):
+
+```ts
+abstract class DemoFeatureControls {
+    placeSampleOrderOf(kind: SampleOrderKind): Promise<DemoOutcome>; // combined, scheduled, pickup
+    answerPart(orderId: OrderId, restaurantId: RestaurantId, isAccepted: boolean): Promise<DemoOutcome>;
+    delayDelivery(orderId: OrderId, by: Duration): Promise<DemoOutcome>;
+    raiseSoldOut(orderId: OrderId, lineIndex: Count): Promise<DemoOutcome>;
+    markCollected(orderId: OrderId): Promise<DemoOutcome>;
+    failIdCheck(orderId: OrderId): Promise<DemoOutcome>;
+    parts(orderId: OrderId): Promise<readonly IDemoPart[]>;
+    sendDriverMessage(orderId: OrderId, text: string): Promise<DemoOutcome>;
+    refuseNextCharge(): Promise<DemoOutcome>;
+    refundsOnTheWay(): Promise<readonly CardRefund[]>;
+    arriveRefundNow(refundId: RefundId): Promise<DemoOutcome>; // payment.refundNotFound
+    membership(): Promise<IMembershipSnapshot | undefined>;
+    startMembership(): Promise<DemoOutcome>;
+    endMembership(): Promise<DemoOutcome>;
+    renewMembershipNow(): Promise<DemoOutcome>;
+    creditGrants(): Promise<readonly CreditGrant[]>;
+    expireCreditGrant(grantId: CreditGrantId): Promise<DemoOutcome>;
+    grantGoodwill(amount: Money): Promise<DemoOutcome>;
+    promoCodes(): readonly Promotion[];
+    stampCards(): readonly Promotion[];
+    addCodeToWallet(promotionId: PromotionId): Promise<DemoOutcome>;
+    addStamp(promotionId: PromotionId): Promise<DemoOutcome>;
+    areSampleShopsIncluded(): Promise<boolean>;
+    includeSampleShops(isIncluded: boolean): Promise<DemoOutcome>;
+    ubigoProducts(): readonly MenuItem[];
+    warehouses(): Promise<readonly IDemoWarehouse[]>;
+    setWarehouseStock(warehouseId: WarehouseId, productId: MenuItemId, quantity: Count): Promise<DemoOutcome>;
+    reviews(): Promise<readonly Review[]>;
+    replyToReview(reviewId: ReviewId, text: string): Promise<DemoOutcome>;
+    hideReview(reviewId: ReviewId): Promise<DemoOutcome>;
+    openGroupOrder(): Promise<GroupOrder | undefined>;
+    friendJoins(): Promise<DemoOutcome>;
+    friendAddsItem(): Promise<DemoOutcome>;
+    friendChangesQuantity(lineKey: string, quantity: Count): Promise<DemoOutcome>;
+    friendRemovesLine(lineKey: string): Promise<DemoOutcome>;
+    reportsToReview(): Promise<readonly ProblemReport[]>;
+    approveRefund(reportId: ProblemReportId, amount: Money): Promise<DemoOutcome>;
+}
+// Failure codes of Demo's own: demo.notInSampleData and demo.nothingToActOn.
+```
+
 ## Code map
 
 | Path | Purpose | Status |
 |---|---|---|
-| `src/application-core/demo/` | The `DemoControls` port and `DemoOutcome` | Implemented |
-| `src/application/demo/` | `DemoService`: each control's use case, including signing the demo customer in before the sample order when nobody is | Implemented |
-| `src/infrastructure/demo/` | `FakeDemoControls`, the demo hooks on the Orders, Tracking, Support and Account fakes, and `DemoCartHooks` for the cart on the device | Implemented |
+| `src/application-core/demo/` | The `DemoControls` and `DemoFeatureControls` ports, `DemoOutcome`, `DemoFailure` and `SampleOrderKind` | Implemented |
+| `src/application/demo/` | `DemoService`: each control's use case, including signing the demo customer in before the sample order when nobody is; `DemoFeatureService` for the extended features' controls | Implemented |
+| `src/infrastructure/demo/` | `FakeDemoControls`, `FakeDemoFeatureControls`, the demo hooks on the fakes of Orders, Tracking, Support, Account, Payments, Credits, Membership, Promotions, Restaurants, Group Orders and Problem Reports, and `DemoCartHooks` for the cart on the device | Implemented |
+| `src/composition/fakes/demo-features.providers.ts` | Binds the extended features' demo hooks and `DemoFeatureControls` | Implemented |
 | `src/composition/fakes/cart-demo-hooks.ts` | `CartDemoHooks`, which binds `DemoCartHooks` to the cart store | Implemented |
-| `src/ui/demo/` | The demo controls page at `/demo`, and the component gallery at `/demo/components` | Implemented |
+| `src/ui/demo/` | The demo controls page at `/demo`, with the extended features' section (`demo-features/`), and the component gallery at `/demo/components` | Implemented |
 | `src/ui/system/text/demo-text.ts` | The demo page's words, one of the text catalogue's per-module files ([UI](../ui/README.md#accessibility-and-text)) | Implemented |
 | `src/ui/shell/demo-badge/` | The shell's "Demo" badge | Implemented |

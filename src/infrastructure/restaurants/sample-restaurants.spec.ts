@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { FOOD_CATEGORIES } from '../../domain/restaurants/cuisine';
 import { ItemChoice } from '../../domain/restaurants/item-choice';
 import { Illustration } from '../../domain/restaurants/illustration';
+import { RestaurantKind } from '../../domain/restaurants/restaurant-kind';
 import type { MenuItem } from '../../domain/restaurants/menu-item';
 import { toMenuItemId } from '../../domain/restaurants/menu-item-id';
 import { toOptionId } from '../../domain/restaurants/option-id';
@@ -13,7 +14,13 @@ import { Instant } from '../../domain/system/time/instant';
 import { DEMO_PLACE, DURRES_PLACE, tiranaPlace } from './demo-place.testing';
 import { deliveryQuote } from './delivery-rules';
 import type { ISampleRestaurant } from './sample-restaurants';
-import { SAMPLE_RESTAURANTS, sampleRestaurant, SampleRestaurantId } from './sample-restaurants';
+import {
+    SAMPLE_RESTAURANTS,
+    SAMPLE_SHOPS,
+    sampleRestaurant,
+    SampleRestaurantId,
+    SampleShopId,
+} from './sample-restaurants';
 import { BYREKTORE_LULJA } from './sample-data/byrektore-lulja';
 import { sampleRestaurantOf } from './sample-restaurants';
 
@@ -296,4 +303,103 @@ describe('the sample restaurants', () => {
 
         expect(making).toThrow(RangeError);
     });
+});
+
+/** The sample restaurant or shop with an ID, which must exist. */
+function sampleOf(restaurantId: string): ISampleRestaurant {
+    const id = toRestaurantId(restaurantId);
+    const found = sampleRestaurant(id);
+    if (found === undefined) {
+        throw new Error(`No sample place has the ID ${restaurantId}.`);
+    }
+    return found;
+}
+
+/** The straight-line distance between two sample places, in whole metres. */
+function metresBetween(from: string, to: string): number {
+    const first = sampleOf(from).restaurant.position;
+    const second = sampleOf(to).restaurant.position;
+    const metres = first.straightLineMetresTo(second);
+    return Math.round(metres);
+}
+
+describe('the sample shops', () => {
+    it('are of each kind of shop FND-86 names, with no cuisine and no price level', () => {
+        const kinds = SAMPLE_SHOPS.map((sample) => sample.restaurant.kind);
+        const unpriced = SAMPLE_SHOPS.filter(
+            (sample) =>
+                sample.restaurant.cuisines.isEmpty() && sample.restaurant.priceLevel === null,
+        );
+
+        expect(kinds).toEqual([
+            RestaurantKind.Grocery,
+            RestaurantKind.Pharmacy,
+            RestaurantKind.Florist,
+            RestaurantKind.Electronics,
+        ]);
+        expect(unpriced).toHaveLength(SAMPLE_SHOPS.length);
+    });
+
+    it('lie on real Tirana streets, on the synthetic map of Tirana', () => {
+        const streets = SAMPLE_SHOPS.map((sample) => sample.restaurant.neighbourhood);
+        const fromCentre = SAMPLE_SHOPS.map((sample) =>
+            sample.restaurant.position.straightLineMetresTo(MAP_CENTRE),
+        );
+
+        expect(streets).toEqual([
+            'Rruga e Elbasanit',
+            'Rruga Sami Frashëri',
+            'Rruga Ismail Qemali',
+            'Rruga e Dibrës',
+        ]);
+        const farthest = Math.max(...fromCentre);
+        expect(farthest).toBeLessThan(2000);
+    });
+
+    it('put the florist within 2 km of every mockup restaurant, for a combined delivery', () => {
+        const distances = SAMPLE_RESTAURANTS.map((sample) =>
+            metresBetween(SampleShopId.LuletorjaZambak, sample.restaurant.id),
+        );
+
+        const farthest = Math.max(...distances);
+
+        expect(farthest).toBeLessThan(2000);
+    });
+
+    it('put the electronics shop more than 2 km from some places and within it of others', () => {
+        const shop = SampleShopId.ElektroShkendija;
+
+        const fromVesa = metresBetween(shop, SampleRestaurantId.PizzeriaVesa);
+        const fromHana = metresBetween(shop, SampleRestaurantId.HanaSushiBar);
+        const fromLulja = metresBetween(shop, SampleRestaurantId.ByrektoreLulja);
+
+        expect(fromVesa).toBeGreaterThan(2000);
+        expect(fromHana).toBeGreaterThan(2000);
+        expect(fromLulja).toBeLessThan(2000);
+    });
+
+    it('deliver the electronics shop to the demo address past 2 km, at one started km more', () => {
+        const shop = sampleOf(SampleShopId.ElektroShkendija);
+
+        const quote = deliveryQuote(shop, DEMO_PLACE);
+        const metres = shop.restaurant.position.straightLineMetresTo(DEMO_PLACE.position);
+
+        expect(metres).toBeGreaterThan(2000);
+        expect(quote?.fee).toBe(250);
+    });
+
+    it.each([SampleShopId.LuletorjaZambak, SampleShopId.ElektroShkendija])(
+        'give %s a menu of available products at fixed prices',
+        (shopId) => {
+            const { menu } = sampleOf(shopId);
+
+            const items = menu.allItems();
+            const unavailable = items.filter((item) => !item.isAvailable);
+            const optioned = items.filter((item) => item.optionGroups.size > 0);
+
+            expect(items.size).toBeGreaterThanOrEqual(5);
+            expect(unavailable.size).toBe(0);
+            expect(optioned.size).toBe(0);
+        },
+    );
 });

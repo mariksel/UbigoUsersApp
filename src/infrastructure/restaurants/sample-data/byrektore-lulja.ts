@@ -19,6 +19,7 @@ export const BYREKTORE_LULJA: ISampleRestaurantData = {
     closesAt: '22:00',
     preparationMinutes: 10,
     baseDeliveryFeeLek: 100,
+    priceLevel: 1,
     seededAverage: 4.8,
     seededRatingCount: 510,
     isAlwaysDeclining: false,

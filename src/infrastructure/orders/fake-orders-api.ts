@@ -21,14 +21,20 @@ import type { Scheduler } from '../../application-core/system/time/scheduler';
 import type { IWakeUp } from '../../application-core/system/time/wake-up';
 import type { CustomerId } from '../../domain/account/customer-id';
 import { DeclineReason } from '../../domain/orders/decline-reason';
-import { isActiveStatus } from '../../domain/orders/order-status';
+import type { OrderArrangements } from '../../domain/orders/order-arrangements';
+import { isActiveStatus, OrderStatus } from '../../domain/orders/order-status';
 import { toOrderNumber } from '../../domain/orders/numbers';
 import { Order } from '../../domain/orders/order';
 import { OrderFailure } from '../../domain/orders/order-failure';
 import { OrderQuote } from '../../domain/orders/order-quote';
 import type { OrderId } from '../../domain/system/ids/order-id';
-import type { Result } from '../../domain/system/results/result';
+import { toOrderId } from '../../domain/system/ids/order-id';
+import type { Money } from '../../domain/system/money/numbers';
+import type { FailureCode, Result } from '../../domain/system/results/result';
 import { fail, succeed } from '../../domain/system/results/result';
+import type { OrderNumber } from '../../domain/orders/numbers';
+import type { StoreChange } from '../system/fake-backend/store-change';
+import { Duration } from '../../domain/system/time/duration';
 import type { Instant } from '../../domain/system/time/instant';
 import { earlierOf } from '../../domain/system/time/instant';
 import type { IAccountDeletionHook } from '../account/account-deletion-hook';
@@ -36,23 +42,32 @@ import type { IPersistedAccount } from '../account/persisted-account';
 import { ACCOUNTS_STORE } from '../account/persisted-account';
 import type { ISampleRestaurant } from '../restaurants/sample-restaurants';
 import { sampleRestaurant } from '../restaurants/sample-restaurants';
+import { isUbigoStore } from '../restaurants/ubigo-store';
 import type { IndexedDbFakeBackendData } from '../system/fake-backend/indexed-db-fake-backend-data';
 import type { FakeStore } from '../system/fake-backend/fake-store';
 import { changesAfter, historyPage, snapshotAt } from './order-snapshots';
 import type { IOrderTimeline } from './order-timeline';
 import {
     advanceTimeline,
+    ANSWER_DELAY,
     cancelByCustomer,
     cancelBySupport,
-    nextStepOf,
+    nextMomentOf,
     planTimeline,
     statusAt,
 } from './order-timeline';
+import { hasRoomForAnotherOrder, isLimitedPlacing } from './order-limit';
+import { arrangementsOf, placingExtras, priceArranged } from './arranged-placing';
+import { ORDER_EXTRAS_STORE } from './order-extras-store';
+import type { IPersistedOrderExtras, IStoredOrderExtras } from './persisted-order-extras';
+import { orderExtrasOf, persistedOrderExtras } from './persisted-order-extras';
+import { planPickupTimeline } from './pickup-rules';
+import type { SampleLookup } from './sample-lookup';
+import { arrangedTimeline } from './scheduled-timeline';
 import { ORDERS_STORE } from './orders-store';
 import type { IPersistedOrder, IStoredOrder } from './persisted-order';
 import { persistedOrder, storedOrderOf } from './persisted-order';
 import type { IPricedOrder } from './quote-rules';
-import { priceOrder } from './quote-rules';
 import type { RidePlanner } from './ride-planner';
 
 /** Why Demo could not advance an order. */
@@ -61,6 +76,36 @@ export type AdvanceOrderFailure =
 
 /** Why Demo could not cancel an order as support. */
 export type SupportCancelFailure = typeof OrderFailure.NotFound | typeof OrderFailure.CannotCancel;
+
+/**
+ * A new or changed order that another part of the Orders fake works out, such as a delivery from
+ * several restaurants, with the records of its own stores that are written with it.
+ */
+export interface IOrderToStore {
+    /** The order to store. */
+    readonly stored: IStoredOrder;
+    /** The records written in the same transaction, in the fake backend's database. */
+    readonly alongside: readonly StoreChange[];
+}
+
+/** Why Demo could not make an order's delivery later. */
+export type DelayDeliveryFailure = typeof OrderFailure.NotFound | typeof OrderFailure.CannotDelay;
+
+/** How long Ubigo's warehouse takes to answer an order of its products alone: none (U204). */
+const CONFIRMED_AT_ONCE = Duration.ofSeconds(0);
+
+/** Whether the cash the customer will pay with does not cover the order. */
+function isPayWithTooLow(request: IPlaceOrderRequest, priced: IPricedOrder): boolean {
+    const { payWith } = request;
+    return payWith !== null && !priced.prices.canBePaidWith(payWith);
+}
+
+/** The ID, cash due and restaurant lookup the Checkout fake places an order with. */
+interface IChosenPlacing {
+    readonly orderId: OrderId;
+    readonly cashDue: Money;
+    readonly samples: SampleLookup;
+}
 
 /** An order's status changes not yet told to those watching. */
 interface IToTell {
@@ -87,6 +132,7 @@ type TimelineChange<TCode extends OrderFailure> = (
 export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
     private readonly store: FakeStore<IPersistedOrder>;
     private readonly accounts: FakeStore<IPersistedAccount>;
+    private readonly extras: FakeStore<IPersistedOrderExtras>;
     private listeners: readonly ((change: IOrderChange) => void)[] = [];
     private timelineListeners: readonly ((orderId: OrderId) => void)[] = [];
     private wakeUp: IWakeUp | undefined;
@@ -105,6 +151,7 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
         super();
         this.store = backend.store(ORDERS_STORE);
         this.accounts = backend.store(ACCOUNTS_STORE);
+        this.extras = backend.store(ORDER_EXTRAS_STORE);
         backend.afterReset(() => {
             this.isNextDeclined = false;
             this.hasAnnounced = false;
@@ -216,6 +263,20 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
         return persisted === undefined ? undefined : storedOrderOf(persisted);
     }
 
+    /**
+     * Whether a customer may place an order with its arrangements now (FND-64, FND-100, U152,
+     * U210): as soon as possible only with fewer than five in progress; for a slot, always.
+     */
+    async hasRoomFor(customerId: CustomerId, arrangements: OrderArrangements): Promise<boolean> {
+        if (!isLimitedPlacing(arrangements)) {
+            return true;
+        }
+        const all = await this.allOrders();
+        const scheduled = await this.scheduledOrderIds();
+        const now = this.clock.now();
+        return hasRoomForAnotherOrder(all, customerId, now, scheduled);
+    }
+
     /** Whether a customer has an order in progress, which stops their account being deleted. */
     async hasActiveOrder(customerId: CustomerId): Promise<boolean> {
         const all = await this.allOrders();
@@ -255,6 +316,86 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
         return this.serially(() => this.place(customerId, request));
     }
 
+    /**
+     * Places an order for a customer under an ID chosen beforehand, as `placeOrder` does but
+     * without the "fail the next call" switch: for the Checkout fake, which spends the credits
+     * and charges the card for the order before it is made. The cash due is what the driver or
+     * the counter collects as the bill says, for the handover checks: nothing on a card order.
+     * The lookup finds its restaurant: Ubigo's store at the warehouse serving it (U204), whose
+     * order is confirmed at once, with no acceptance step.
+     */
+    placeOrderAs(
+        orderId: OrderId,
+        customerId: CustomerId,
+        request: IPlaceOrderRequest,
+        cashDue: Money,
+        samples: SampleLookup = sampleRestaurant,
+    ): Promise<Result<IOrderSnapshot, PlaceOrderFailure>> {
+        const chosen: IChosenPlacing = { orderId, cashDue, samples };
+        return this.serially(() => this.place(customerId, request, chosen));
+    }
+
+    /**
+     * Demo's "make the delivery very late" (FND-100): moves an order in progress's arrival later
+     * by a duration, while its latest estimate stays where it was, so a very late delivery can
+     * be reported. It needs no session and leaves "fail the next call" alone; it is refused when
+     * the order is not found, or is delivered or has ended.
+     */
+    async delayDelivery(
+        orderId: OrderId,
+        by: Duration,
+    ): Promise<Result<IOrderSnapshot, DelayDeliveryFailure>> {
+        const revised = await this.reviseOrder(orderId, (stored, now) =>
+            this.delaying(stored, by, now),
+        );
+        if (!revised.isOk) {
+            return revised;
+        }
+        const now = this.clock.now();
+        const snapshot = snapshotAt(revised.value, now);
+        return succeed(snapshot);
+    }
+
+    /**
+     * An order's latest delivery estimate (FND-100): its planned arrival, revised as its plan
+     * changes, but not by a delay Demo made; undefined for no such order.
+     */
+    async latestEstimateOf(orderId: OrderId): Promise<Instant | undefined> {
+        const stored = await this.storedOrder(orderId);
+        if (stored === undefined) {
+            return undefined;
+        }
+        const record = await this.extras.get(orderId);
+        const extras = orderExtrasOf(record);
+        return stored.timeline.deliveredAt.minus(extras.deliveryDelay);
+    }
+
+    /**
+     * The orders placed for a slot, which count toward the limit of five only once their
+     * restaurant accepts them (FND-100, U152).
+     */
+    async scheduledOrderIds(): Promise<ReadonlySet<OrderId>> {
+        const all = await this.extras.getAll();
+        const ids = all
+            .filter((record) => orderExtrasOf(record).arrangements.slot !== null)
+            .map((record) => toOrderId(record.orderId));
+        return new Set(ids);
+    }
+
+    /** The customer the backend would answer for now, or undefined when no one is signed in. */
+    currentCustomer(): Promise<CustomerId | undefined> {
+        return this.signedInCustomer();
+    }
+
+    /**
+     * Cancels on the backend's side an order whose placing could not be finished, as the
+     * customer could while it awaits acceptance (FND-100): no session, and "fail the next call"
+     * is left alone. An order already accepted is refused.
+     */
+    withdrawUnaccepted(orderId: OrderId): Promise<Result<IOrderSnapshot, CancelOrderFailure>> {
+        return this.changeTimeline(orderId, cancelByCustomer);
+    }
+
     /** Demo's "cancel as support": cancels an accepted order, "Cancelled by support". */
     cancelAsSupport(orderId: OrderId): Promise<Result<IOrderSnapshot, SupportCancelFailure>> {
         return this.changeTimeline(orderId, cancelBySupport);
@@ -288,19 +429,81 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
         return this.isNextDeclined;
     }
 
-    private priced(request: IQuoteRequest): Result<IPricedOrder, QuoteFailure> {
-        const sample = sampleRestaurant(request.restaurantId);
+    /**
+     * Stores a new order that another part of the Orders fake builds, such as a delivery from
+     * several restaurants (docs/design/modules/orders.md): after every step queued before it,
+     * numbered next, and written with its own records in one transaction. A build that gives
+     * null stores nothing, as for a retried placing.
+     */
+    async addOrder<TCode extends FailureCode>(
+        build: (number: OrderNumber) => Promise<Result<IOrderToStore | null, TCode>>,
+    ): Promise<Result<IStoredOrder | null, TCode>> {
+        const result = await this.serially(async () => {
+            const all = await this.allOrders();
+            const number = toOrderNumber(all.length + 1);
+            const built = await build(number);
+            if (!built.isOk) {
+                return built;
+            }
+            if (built.value === null) {
+                return succeed(null);
+            }
+            await this.writeOrder(built.value);
+            return succeed(built.value.stored);
+        });
+        this.queue(() => this.scheduleNext());
+        return result;
+    }
+
+    /**
+     * Changes an order as another part of the Orders fake works it out, such as cancelling one
+     * restaurant's part, after every step queued before it, writing its own records in the same
+     * transaction; those tracking it hear at once. A change that gives null changes nothing.
+     */
+    async reviseOrder<TCode extends FailureCode>(
+        orderId: OrderId,
+        revise: (
+            stored: IStoredOrder,
+            now: Instant,
+        ) => Promise<Result<IOrderToStore | null, TCode>>,
+    ): Promise<Result<IStoredOrder, TCode | typeof OrderFailure.NotFound>> {
+        const result = await this.serially(async () => {
+            const stored = await this.storedOrder(orderId);
+            if (stored === undefined) {
+                return fail(OrderFailure.NotFound);
+            }
+            const now = this.clock.now();
+            const revised = await revise(stored, now);
+            if (!revised.isOk || revised.value === null) {
+                return revised.isOk ? succeed(stored) : revised;
+            }
+            await this.writeOrder(revised.value);
+            this.timelineListeners.forEach((listener) => {
+                listener(orderId);
+            });
+            return succeed(revised.value.stored);
+        });
+        this.queue(() => this.announce());
+        return result;
+    }
+
+    private priced(
+        request: IQuoteRequest,
+        chosen?: IChosenPlacing,
+    ): Result<IPricedOrder, QuoteFailure> {
+        const lookup = chosen?.samples ?? sampleRestaurant;
+        const sample = lookup(request.restaurantId);
         if (sample === undefined) {
             return fail(OrderFailure.RestaurantNotFound);
         }
-        const { position, city } = request.deliveryAddress;
         const now = this.clock.now();
-        return priceOrder(sample, request.items, { position, city }, now);
+        return priceArranged(sample, request, now);
     }
 
     private async place(
         customerId: CustomerId,
         request: IPlaceOrderRequest,
+        chosen?: IChosenPlacing,
     ): Promise<Result<IOrderSnapshot, PlaceOrderFailure>> {
         const all = await this.allOrders();
         const now = this.clock.now();
@@ -313,22 +516,35 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
             const snapshot = snapshotAt(placed, now);
             return succeed(snapshot);
         }
-        const priced = this.priced(request);
+        const scheduled = await this.scheduledOrderIds();
+        const arrangements = arrangementsOf(request);
+        const isLimited = isLimitedPlacing(arrangements);
+        if (isLimited && !hasRoomForAnotherOrder(all, customerId, now, scheduled)) {
+            return fail(OrderFailure.TooManyInProgress);
+        }
+        const priced = this.priced(request, chosen);
         if (!priced.isOk) {
             return priced;
         }
-        const { payWith } = request;
-        if (payWith !== null && !priced.value.prices.canBePaidWith(payWith)) {
+        if (isPayWithTooLow(request, priced.value)) {
             return fail(OrderFailure.PayWithTooLow);
         }
-        const stored = await this.newOrder(customerId, request, priced.value, all.length + 1);
-        await this.save(stored);
+        const cashDue = chosen?.cashDue ?? priced.value.prices.total;
+        const extras = placingExtras(request, priced.value, cashDue);
+        if (!extras.isOk) {
+            return extras;
+        }
+        const number = all.length + 1;
+        const orderId = chosen?.orderId;
+        const stored = await this.newOrder(orderId, customerId, request, priced.value, number);
+        await this.saveWithExtras(stored, extras.value);
         this.queue(() => this.scheduleNext());
         const snapshot = snapshotAt(stored, now);
         return succeed(snapshot);
     }
 
     private async newOrder(
+        chosenId: OrderId | undefined,
         customerId: CustomerId,
         request: IPlaceOrderRequest,
         priced: IPricedOrder,
@@ -336,17 +552,16 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
     ): Promise<IStoredOrder> {
         const { sample, lines, prices } = priced;
         const { restaurant } = sample;
-        const orderId: OrderId = this.random.newId('OrderId');
+        const orderId = chosenId ?? this.random.newId('OrderId');
         const placedAt = this.clock.now();
         const address = request.deliveryAddress;
-        const rides = await this.rides.plan(orderId, restaurant.position, address.position);
-        const timeline = planTimeline({
-            placedAt,
-            preparationTime: sample.preparationTime,
-            rideToRestaurant: rides.toRestaurant,
-            rideToCustomer: rides.toCustomer,
-            declineReason: this.declineReasonFor(sample),
-        });
+        const arrangements = arrangementsOf(request);
+        const declineReason = this.declineReasonFor(sample);
+        const { preparationTime } = sample;
+        const asSoonAsPossible = arrangements.isPickup()
+            ? planPickupTimeline({ placedAt, preparationTime, declineReason })
+            : await this.deliveryTimeline(orderId, priced, address, placedAt, declineReason);
+        const timeline = arrangedTimeline(asSoonAsPossible, arrangements.slot);
         const order = Order.create({
             id: orderId,
             number: toOrderNumber(number),
@@ -369,11 +584,35 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
         };
     }
 
+    /** A delivery's timeline as soon as possible, with the driver's rides on the map. */
+    private async deliveryTimeline(
+        orderId: OrderId,
+        priced: IPricedOrder,
+        address: IPlaceOrderRequest['deliveryAddress'],
+        placedAt: Instant,
+        declineReason: DeclineReason | null,
+    ): Promise<IOrderTimeline> {
+        const { sample } = priced;
+        const { position } = sample.restaurant;
+        const rides = await this.rides.plan(orderId, position, address.position);
+        return planTimeline({
+            placedAt,
+            preparationTime: sample.preparationTime,
+            rideToRestaurant: rides.toRestaurant,
+            rideToCustomer: rides.toCustomer,
+            declineReason,
+            answerDelay: isUbigoStore(sample) ? CONFIRMED_AT_ONCE : ANSWER_DELAY,
+        });
+    }
+
     /**
      * Why the restaurant will decline the order, or null when it will accept: Zgara e Agimit
      * declines every order, and Demo can have the next one declined.
      */
     private declineReasonFor(sample: ISampleRestaurant): DeclineReason | null {
+        if (isUbigoStore(sample)) {
+            return null;
+        }
         if (sample.isAlwaysDeclining) {
             return DeclineReason.KitchenBusy;
         }
@@ -427,6 +666,39 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
     private async allOrders(): Promise<readonly IStoredOrder[]> {
         const persisted = await this.store.getAll();
         return persisted.map(storedOrderOf);
+    }
+
+    private async writeOrder({ stored, alongside }: IOrderToStore): Promise<void> {
+        const record = persistedOrder(stored);
+        const put = this.store.putting(record);
+        await this.backend.write([put, ...alongside]);
+    }
+
+    /** An order in progress with its arrival later by a duration, and the delay kept. */
+    private async delaying(
+        stored: IStoredOrder,
+        by: Duration,
+        now: Instant,
+    ): Promise<Result<IOrderToStore, typeof OrderFailure.CannotDelay>> {
+        const status = statusAt(stored.timeline, now);
+        if (!isActiveStatus(status) || status === OrderStatus.Delivered) {
+            return fail(OrderFailure.CannotDelay);
+        }
+        const record = await this.extras.get(stored.order.id);
+        const extras = orderExtrasOf(record);
+        const deliveryDelay = extras.deliveryDelay.plus(by);
+        const deliveredAt = stored.timeline.deliveredAt.plus(by);
+        const timeline = { ...stored.timeline, deliveredAt };
+        const delayed = persistedOrderExtras(stored.order.id, { ...extras, deliveryDelay });
+        const alongside = [this.extras.putting(delayed)];
+        return succeed({ stored: { ...stored, timeline }, alongside });
+    }
+
+    /** Writes a new order with its extras, in one transaction. */
+    private async saveWithExtras(stored: IStoredOrder, extras: IStoredOrderExtras): Promise<void> {
+        const record = persistedOrderExtras(stored.order.id, extras);
+        const alongside = this.extras.putting(record);
+        await this.writeOrder({ stored, alongside: [alongside] });
     }
 
     private async save(stored: IStoredOrder): Promise<void> {
@@ -505,7 +777,7 @@ export class FakeOrdersApi extends OrdersApi implements IAccountDeletionHook {
         const now = this.clock.now();
         const all = await this.allOrders();
         const next = all
-            .map((stored) => nextStepOf(stored.timeline, now)?.at)
+            .map((stored) => nextMomentOf(stored.timeline, now))
             .filter((at): at is Instant => at !== undefined)
             .reduce<Instant | undefined>(
                 (soonest, at) => (soonest === undefined ? at : earlierOf(soonest, at)),

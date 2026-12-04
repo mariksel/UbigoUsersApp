@@ -30,6 +30,7 @@ export const MIRA_SWEETS: ISampleRestaurantData = {
     closesAt: '18:00',
     preparationMinutes: 15,
     baseDeliveryFeeLek: 150,
+    priceLevel: 2,
     seededAverage: 4.9,
     seededRatingCount: 410,
     isAlwaysDeclining: false,

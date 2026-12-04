@@ -1,5 +1,9 @@
 import { List } from 'immutable';
 
+import type { IDeliveryParts, IPartSnapshot } from '../../application-core/orders/delivery-parts';
+import { DeliveryPartsApi } from '../../application-core/orders/delivery-parts-api';
+import type { IOrderArrangementsDetails } from '../../application-core/orders/order-arrangements-details';
+import { OrderArrangementsApi } from '../../application-core/orders/order-arrangements-api';
 import type { IOrderChange } from '../../application-core/orders/order-change';
 import type { IOrderPage } from '../../application-core/orders/order-page';
 import type { IOrderSnapshot } from '../../application-core/orders/order-snapshot';
@@ -12,13 +16,21 @@ import type {
 import { OrdersApi } from '../../application-core/orders/orders-api';
 import type { ISubscription } from '../../application-core/system/subscription';
 import { MANUAL_CLOCK_START } from '../../application-core/system/time/manual-clock.testing';
+import { CancelledBy } from '../../domain/orders/cancelled-by';
 import { DeclineReason } from '../../domain/orders/decline-reason';
+import { IdCheck } from '../../domain/orders/id-check';
 import { Order } from '../../domain/orders/order';
+import { OrderArrangements } from '../../domain/orders/order-arrangements';
 import type { OrderQuote } from '../../domain/orders/order-quote';
 import { OrderStatus, isActiveStatus } from '../../domain/orders/order-status';
 import { OrderVersion } from '../../domain/orders/order-version';
+import { DeliveryPart } from '../../domain/orders/parts/delivery-part';
+import { PartStatus } from '../../domain/orders/parts/part-status';
+import { PartVersion } from '../../domain/orders/parts/part-version';
+import { Fulfilment } from '../../domain/orders/pricing/fulfilment';
 import type { IStatusChange } from '../../domain/orders/status-change';
 import type { OrderId } from '../../domain/system/ids/order-id';
+import type { RestaurantId } from '../../domain/system/ids/restaurant-id';
 import { toOrderId } from '../../domain/system/ids/order-id';
 import type { Result } from '../../domain/system/results/result';
 import { fail, succeed } from '../../domain/system/results/result';
@@ -164,5 +176,145 @@ export class StubOrdersApi extends OrdersApi {
         }
         const snapshot = this.snapshots.get(orderId);
         return snapshot === undefined ? fail('order.notFound') : succeed(snapshot);
+    }
+}
+
+/** One restaurant's part of a stub order: the restaurant, and where its part ended. */
+export interface IStubPart {
+    /** The restaurant the part is from. */
+    readonly restaurantId: RestaurantId;
+    /**
+     * Its status: picked up when it went ahead, or declined or cancelled; null for Ubigo's
+     * products, whose part has no status of its own (U217).
+     */
+    readonly status: PartStatus | null;
+}
+
+/** A part of an order as the backend gives it: the order's lines, from the stub's restaurant. */
+function partSnapshotOf(order: Order, stub: IStubPart): IPartSnapshot {
+    const { restaurantId, status } = stub;
+    const part = DeliveryPart.create({
+        restaurantId,
+        restaurantName: order.restaurantName,
+        position: order.deliveryAddress.position,
+        lines: order.lines,
+        addedAt: null,
+    });
+    if (status === null) {
+        return { part, version: null };
+    }
+    const isAccepted = status === PartStatus.Preparing || status === PartStatus.PickedUp;
+    const preparation = Duration.ofMinutes(PREPARATION_MINUTES);
+    const version = PartVersion.create({
+        restaurantId,
+        status,
+        preparationTime: isAccepted ? preparation : null,
+        declineReason: status === PartStatus.Declined ? DeclineReason.KitchenBusy : null,
+        cancelledBy: status === PartStatus.Cancelled ? CancelledBy.Customer : null,
+        readyAt: null,
+    });
+    return { part, version };
+}
+
+/**
+ * The deliveries backend for tests: an order's parts as a test sets them, or one picked-up part
+ * from the order's own restaurant, reading the order from the orders stub, whose failures it
+ * passes on. It does nothing else.
+ */
+export class StubDeliveryPartsApi extends DeliveryPartsApi {
+    private readonly parts = new Map<OrderId, readonly IStubPart[]>();
+
+    constructor(private readonly orders: OrdersApi) {
+        super();
+    }
+
+    /** Gives an order these parts from now on, in the order placed. */
+    hasParts(orderId: OrderId, parts: readonly IStubPart[]): this {
+        this.parts.set(orderId, parts);
+        return this;
+    }
+
+    placeDelivery(): Promise<never> {
+        return notUsed();
+    }
+
+    async getDeliveryParts(orderId: OrderId): Promise<Result<IDeliveryParts, ReadOrderFailure>> {
+        const lookup = await this.orders.getOrder(orderId);
+        if (!lookup.isOk) {
+            return lookup;
+        }
+        const { order } = lookup.value;
+        const own: IStubPart = { restaurantId: order.restaurantId, status: PartStatus.PickedUp };
+        const given = this.parts.get(orderId) ?? [own];
+        const parts = given.map((stub) => partSnapshotOf(order, stub));
+        return succeed({
+            orderId,
+            parts,
+            stopOrder: [],
+            prices: order.prices,
+            estimatedDeliveryAt: null,
+            asOf: MANUAL_CLOCK_START,
+        });
+    }
+
+    cancelPart(): Promise<never> {
+        return notUsed();
+    }
+
+    quoteAddOn(): Promise<never> {
+        return notUsed();
+    }
+
+    addToDelivery(): Promise<never> {
+        return notUsed();
+    }
+}
+
+/**
+ * The arrangements backend for tests: every order delivered as soon as possible, unless a test
+ * says it was picked up, reading the order from the orders stub, whose failures it passes on.
+ * It does nothing else.
+ */
+export class StubOrderArrangementsApi extends OrderArrangementsApi {
+    private readonly pickups = new Set<OrderId>();
+
+    constructor(private readonly orders: OrdersApi) {
+        super();
+    }
+
+    /** Makes an order one the customer picked up, from now on. */
+    pickedUp(orderId: OrderId): this {
+        this.pickups.add(orderId);
+        return this;
+    }
+
+    offeredSlots(): Promise<never> {
+        return notUsed();
+    }
+
+    leaveAtDoorDefault(): Promise<never> {
+        return notUsed();
+    }
+
+    async getArrangements(
+        orderId: OrderId,
+    ): Promise<Result<IOrderArrangementsDetails, ReadOrderFailure>> {
+        const lookup = await this.orders.getOrder(orderId);
+        if (!lookup.isOk) {
+            return lookup;
+        }
+        const fulfilment = this.pickups.has(orderId) ? Fulfilment.Pickup : Fulfilment.Delivery;
+        const arrangements = OrderArrangements.create({
+            fulfilment,
+            slot: null,
+            isLeftAtDoor: false,
+            isAgeConfirmed: false,
+        });
+        return succeed({
+            arrangements,
+            pickup: null,
+            idCheck: IdCheck.NotNeeded,
+            withheldLines: List(),
+        });
     }
 }

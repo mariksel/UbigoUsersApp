@@ -67,6 +67,7 @@ describe('the receipt', () => {
     it.each([
         [CancelledBy.Customer, 'Cancelled by you'],
         [CancelledBy.Support, 'Cancelled by support'],
+        [CancelledBy.SoldOut, 'Cancelled, sold out'],
     ])('says who cancelled an order: %s', (cancelledBy, text) => {
         const snapshot = testSnapshot({ statuses: [OrderStatus.Cancelled], cancelledBy });
 

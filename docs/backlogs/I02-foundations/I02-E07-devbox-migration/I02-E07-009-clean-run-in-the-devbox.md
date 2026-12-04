@@ -1,0 +1,47 @@
+# I02-E07-009 — Clean run in the devbox
+
+| Field | Value |
+| --- | --- |
+| ID | `I02-E07-009` |
+| Parent | [I02-E07 — Devbox migration](I02-E07-devbox-migration-backlog.md) |
+| Status | Proposed |
+| Priority | High |
+| Evidence | Approved; Planned |
+| Created | 2026-12-04 |
+| Last updated | 2026-12-04 |
+| Completed | Not completed |
+
+## Scope
+
+Proves the migration end to end: a clean clone, on Linux with no internet, installs, builds and
+passes every check under the devbox limits (FND-94). The project has been developed on Windows
+until now, so scripts must also work on Linux.
+
+## Acceptance criteria
+
+- On a clean clone in the devbox, following the README, `npm ci`, `npm run build`, `npm run check`
+  and a background mutation run all succeed with no network (FND-94).
+- Every npm script and helper script works on Linux: no Windows-only shell syntax, path separator
+  or line-ending assumption.
+- Each command's measured time is under 20 minutes and is recorded in this item's history (FND-94).
+- The app runs in Chrome from the dev server and from the production build.
+
+## Dependencies
+
+- [I02-E07-001 — Pinned stack that runs on Node 22.21](I02-E07-001-pinned-stack-that-runs-on-node-22-21.md)
+- [I02-E07-002 — Playwright 1.56.1 in Chromium only](I02-E07-002-playwright-1-56-1-in-chromium-only.md)
+- [I02-E07-003 — Everything offline](I02-E07-003-everything-offline.md)
+- [I02-E07-004 — Commands under 20 minutes, and Stryker in the background](I02-E07-004-commands-under-20-minutes-and-stryker-in-the-background.md)
+- [I02-E07-005 — MIT licence and dependency licence audit](I02-E07-005-mit-licence-and-dependency-licence-audit.md)
+- [I02-E07-006 — No secrets or real personal data](I02-E07-006-no-secrets-or-real-personal-data.md)
+- [I02-E07-007 — CLAUDE.md stays; no other agent or workflow files](I02-E07-007-claude-md-stays-no-other-agent-or-workflow-files.md)
+- [I02-E07-008 — README with the devbox setup steps](I02-E07-008-readme-with-the-devbox-setup-steps.md)
+
+## Sources and evidence
+
+- [Project foundation: FND-94](../../../design/decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)
+- [Project foundation: FND-96](../../../design/decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes)
+
+## Status history
+
+- 2026-12-04 — Created as Proposed.

@@ -89,6 +89,12 @@ Serves [delivery address](../requirements.md#delivery-address).
     shows only for a signed-in customer.
   - An address's floor is shown as the customer typed it, such as "2nd floor", after the label
     and the apartment.
+- Leave at the door remembers the last choice for each saved address, and an order to it starts
+  with that choice
+  ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U176,
+  U209). The address keeps no field for it: [Orders](orders.md)' `leaveAtDoorDefault(address)`
+  reads the choice of the latest delivery to the same place. Implemented in the fake; the
+  checkout using it is for I03.
 
 ## Dependencies
 

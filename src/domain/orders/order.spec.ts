@@ -25,6 +25,7 @@ const BYREK = OrderLine.create({
     price: toMoney(150),
     options: List(),
     quantity: toCount(2),
+    isAgeRestricted: false,
 });
 const FEE = toMoney(100);
 const PRICES = PriceBreakdown.create({

@@ -22,7 +22,14 @@ export class OrderLine {
                 `Order line for ${menuItemId} needs a name, a quantity and options apart.`,
             );
         }
-        return new OrderLine(menuItemId, name, fields.price, options, quantity);
+        return new OrderLine(
+            menuItemId,
+            name,
+            fields.price,
+            options,
+            quantity,
+            fields.isAgeRestricted,
+        );
     }
 
     /** A line for a choice of an item and its options, at the menu's current prices. */
@@ -34,6 +41,7 @@ export class OrderLine {
             price: item.price,
             options: choice.options,
             quantity,
+            isAgeRestricted: item.isAgeRestricted(),
         });
     }
 
@@ -50,6 +58,11 @@ export class OrderLine {
         readonly options: List<MenuOption>,
         /** How many, at least one. */
         readonly quantity: Count,
+        /**
+         * Whether the item is marked 18+, as alcohol and tobacco are, so the mark comes with it
+         * on the quote and the order as on the menu (FND-87).
+         */
+        readonly isAgeRestricted: boolean,
     ) {
         Object.freeze(this);
     }

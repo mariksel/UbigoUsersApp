@@ -1,3 +1,4 @@
+import { DietaryTag } from '../../../domain/restaurants/dietary-tag';
 import { Cuisine } from '../../../domain/restaurants/cuisine';
 import { Illustration } from '../../../domain/restaurants/illustration';
 import { itemWithOptions, plainItem } from './sample-items';
@@ -43,6 +44,7 @@ export const HANA_SUSHI_BAR: ISampleRestaurantData = {
     closesAt: '23:30',
     preparationMinutes: 30,
     baseDeliveryFeeLek: 250,
+    priceLevel: 3,
     seededAverage: 4.4,
     seededRatingCount: 140,
     isAlwaysDeclining: false,
@@ -77,6 +79,7 @@ export const HANA_SUSHI_BAR: ISampleRestaurantData = {
                         name: 'Spicy tuna roll',
                         description: 'Eight pieces of tuna, chilli, spring onion and cucumber.',
                         priceLek: 1050,
+                        dietaryTags: [DietaryTag.Spicy],
                         illustration: Illustration.Sushi,
                     },
                     ROLL_OPTIONS,
@@ -87,6 +90,7 @@ export const HANA_SUSHI_BAR: ISampleRestaurantData = {
                         name: 'Cucumber maki',
                         description: 'Six small rolls of cucumber and sesame.',
                         priceLek: 550,
+                        dietaryTags: [DietaryTag.Vegetarian, DietaryTag.Vegan],
                         illustration: Illustration.Sushi,
                     },
                     ROLL_OPTIONS,
@@ -142,6 +146,7 @@ export const HANA_SUSHI_BAR: ISampleRestaurantData = {
                     name: 'Green tea',
                     description: 'A pot of hot sencha.',
                     priceLek: 200,
+                    dietaryTags: [DietaryTag.Vegetarian, DietaryTag.Vegan, DietaryTag.GlutenFree],
                     illustration: Illustration.Drink,
                 }),
             ],

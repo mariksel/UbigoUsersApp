@@ -15,12 +15,18 @@ import { fail, succeed } from '../../domain/system/results/result';
 import type { Duration } from '../../domain/system/time/duration';
 import type { Instant } from '../../domain/system/time/instant';
 import { earlierOf } from '../../domain/system/time/instant';
+import type { Route } from '../../domain/maps/route';
+import { deliveryPartsAt } from '../orders/delivery-rules';
+import type { FakeDeliveryPartsApi } from '../orders/fake-delivery-parts-api';
 import type { AdvanceOrderFailure, FakeOrdersApi } from '../orders/fake-orders-api';
 import { nextStepOf } from '../orders/order-timeline';
 import type { IStoredOrder } from '../orders/persisted-order';
+import type { IStoredDelivery } from '../orders/stored-delivery';
 import type { IDriverRoute } from './driver-route';
 import { driverRouteOf } from './driver-route';
-import { hasTrackingEnded, trackedOrderAt } from './tracked-order-rules';
+import { stopRidesOf } from './stop-movement';
+import { hasTrackingEnded, trackedDeliveryAt, trackedOrderAt } from './tracked-order-rules';
+import { trackedStopsOf } from './tracked-stops';
 
 /** Why Demo could not move a driver on. */
 export type MoveDriverFailure = AdvanceOrderFailure | typeof TrackingFailure.NoDriverRiding;
@@ -34,6 +40,8 @@ const MOVABLE: readonly DriverPhase[] = [...RIDING, DriverPhase.AtRestaurant];
 interface ITracking {
     readonly stored: IStoredOrder;
     readonly tracked: TrackedOrder;
+    /** The moments its parts and route plan: the answers, the stops and the delivery. */
+    readonly moments: readonly Instant[];
 }
 
 /**
@@ -41,13 +49,17 @@ interface ITracking {
  * docs/design/integrations/fake-backend.md#driver-movement): it keeps nothing of its own, and
  * works the driver out from the Orders fake's timeline of the order and the driver's route on the
  * map. A watched order gets a new position at most every `positionInterval` of simulated time
- * while the driver rides, which the composition sets to 2 seconds of real time.
+ * while the driver rides, which the composition sets to 2 seconds of real time. A delivery with
+ * a route of its own through several stops, kept by `FakeDeliveryPartsApi`, is followed along
+ * that route (FND-56, FND-62); every order's stops show each part's status.
  */
 export class FakeTrackingApi extends TrackingApi {
     private readonly routes = new Map<OrderId, Promise<IDriverRoute>>();
+    private readonly stopRides = new Map<string, Promise<readonly Route[]>>();
 
     constructor(
         private readonly orders: FakeOrdersApi,
+        private readonly deliveries: FakeDeliveryPartsApi,
         private readonly maps: MapProvider,
         private readonly clock: Clock,
         private readonly scheduler: Scheduler,
@@ -74,9 +86,9 @@ export class FakeTrackingApi extends TrackingApi {
             if (isStopped || !found.isOk) {
                 return;
             }
-            const { stored, tracked } = await this.tracking(found.value);
-            listener(tracked);
-            const next = this.nextUpdateAt(stored, tracked);
+            const tracking = await this.tracking(found.value);
+            listener(tracking.tracked);
+            const next = this.nextUpdateAt(tracking);
             wakeUp =
                 next === undefined
                     ? undefined
@@ -122,10 +134,46 @@ export class FakeTrackingApi extends TrackingApi {
     }
 
     private async tracking(stored: IStoredOrder): Promise<ITracking> {
-        const route = await this.routeOf(stored);
+        const delivery = await this.deliveries.deliveryOf(stored);
+        const hasOwnRoute = await this.deliveries.hasOwnRoute(stored.order.id);
         const now = this.clock.now();
-        const tracked = trackedOrderAt(stored, route, now);
-        return { stored, tracked };
+        const parts = deliveryPartsAt(delivery, stored.timeline, now);
+        const stops = trackedStopsOf(parts);
+        if (!hasOwnRoute) {
+            const route = await this.routeOf(stored);
+            const tracked = trackedOrderAt(stored, route, stops, now);
+            return { stored, tracked, moments: [] };
+        }
+        const rides = await this.stopRidesOf(stored, delivery);
+        const tracked = trackedDeliveryAt(stored, delivery, rides, stops, now);
+        const { plan } = delivery;
+        const moments = [
+            ...delivery.parts.map((part) => part.answerAt),
+            plan.driverAssignedAt,
+            ...plan.stops.flatMap((stop) => [stop.arriveAt, stop.pickUpAt]),
+            plan.deliveredAt,
+        ];
+        return { stored, tracked, moments };
+    }
+
+    /**
+     * A delivery's rides through its stops, worked out once for each route: the same route
+     * always has the same rides, and a new plan makes a new route.
+     */
+    private stopRidesOf(
+        stored: IStoredOrder,
+        delivery: IStoredDelivery,
+    ): Promise<readonly Route[]> {
+        const stopIds = delivery.plan.stops.map((stop) => stop.restaurantId);
+        const key = [stored.order.id, ...stopIds].join('/');
+        const known = this.stopRides.get(key);
+        if (known !== undefined) {
+            return known;
+        }
+        const address = stored.order.deliveryAddress.position;
+        const rides = stopRidesOf(this.maps, delivery, address);
+        this.stopRides.set(key, rides);
+        return rides;
     }
 
     /** The driver's route for an order, worked out once: the same order always has the same. */
@@ -142,15 +190,21 @@ export class FakeTrackingApi extends TrackingApi {
     }
 
     /**
-     * When a watched order next changes: its next step, or sooner while the driver rides, at the
-     * position interval. Undefined once it has ended.
+     * When a watched order next changes: its next step, or the next moment its route plans, or
+     * sooner while the driver rides, at the position interval. Undefined once it has ended.
      */
-    private nextUpdateAt(stored: IStoredOrder, tracked: TrackedOrder): Instant | undefined {
+    private nextUpdateAt({ stored, tracked, moments }: ITracking): Instant | undefined {
         if (hasTrackingEnded(tracked)) {
             return undefined;
         }
         const { asOf } = tracked;
-        const step = nextStepOf(stored.timeline, asOf)?.at;
+        const steps = [nextStepOf(stored.timeline, asOf)?.at, ...moments];
+        const step = steps
+            .filter((at): at is Instant => at !== undefined && at.isAfter(asOf))
+            .reduce<Instant | undefined>(
+                (soonest, at) => (soonest === undefined ? at : earlierOf(soonest, at)),
+                undefined,
+            );
         if (!RIDING.includes(tracked.driverPhase)) {
             return step;
         }

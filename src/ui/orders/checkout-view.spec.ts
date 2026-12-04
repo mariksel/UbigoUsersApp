@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import type { QuoteFailure } from '../../application-core/orders/orders-api';
 import { Address } from '../../domain/addresses/address';
 import { OrderFailure } from '../../domain/orders/order-failure';
+import { PickupFailure } from '../../domain/orders/pickup-failure';
+import { ScheduleFailure } from '../../domain/orders/schedule-failure';
 import { City } from '../../domain/system/albania/city';
 import { GeoPoint } from '../../domain/system/places/geo-point';
 import { fail, succeed } from '../../domain/system/results/result';
@@ -155,6 +157,14 @@ describe('a quote failure', () => {
         ],
         [
             OrderFailure.RestaurantNotFound,
+            'The order could not be priced. Go back to the cart and try again.',
+        ],
+        [
+            ScheduleFailure.TooSoon,
+            'The order could not be priced. Go back to the cart and try again.',
+        ],
+        [
+            PickupFailure.OneRestaurantOnly,
             'The order could not be priced. Go back to the cart and try again.',
         ],
     ])('%s reads in words', (code, words) => {

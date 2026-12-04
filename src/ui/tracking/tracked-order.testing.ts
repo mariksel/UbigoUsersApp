@@ -45,6 +45,7 @@ export function testTracked(fields: ITestTrackedFields): TrackedOrder {
         restaurantPosition: RESTAURANT_POSITION,
         deliveryPosition: HOME_POSITION,
         routeAhead: hasDriver ? List([DRIVER_POSITION, HOME_POSITION]) : List(),
+        stops: List(),
         estimatedArrivalAt: fields.estimatedArrivalAt,
         asOf: fields.asOf,
     });

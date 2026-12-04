@@ -1,0 +1,4 @@
+{
+    "$comment": "Copyleft packages reviewed and accepted, each with its name, its licence as its package.json names it, and the reason. scripts/check-licences.mjs reads this list.",
+    "exceptions": []
+}

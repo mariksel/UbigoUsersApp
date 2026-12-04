@@ -1,10 +1,11 @@
 # Support
 
-Owns the only way a customer gets help: the in-app chat with Ubigo support.
+Owns the only way a customer gets help: the in-app chat with Ubigo support; and, for the
+extended features, the text chat with the driver.
 
 ## Version and status
 
-- **Design version:** `D0.2.1`.
+- **Design version:** `D0.4.3`.
 - **Status:** The port and its fake with auto-replies are Implemented in I02
   ([I02-E04-011](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-011-support-chat-fake-with-auto-replies.md));
   the chat screen, read-only, and the service that lists the customer's chats are Implemented in
@@ -21,12 +22,24 @@ Owns the only way a customer gets help: the in-app chat with Ubigo support.
   settled in the I02 code were the builder's call and are marked **Approved (FND-53)**: the user
   approved them at the I02 stage gate
   ([FND-53](../decisions/project-foundation.md#fnd-53--i02-stage-gate-passed)).
+- **Extended features:** the chat with the driver belongs to this module, **Approved (FND-99)**
+  ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
+  Its port and fake are Implemented in I02-E08 (I02-E08-023); its screens are Planned for
+  I03-E28
+  ([FND-96](../decisions/project-foundation.md#fnd-96--i02-reopens-for-the-devbox-migration-and-the-new-fakes),
+  [FND-98](../decisions/project-foundation.md#fnd-98--backlog-shape-for-the-extended-features)).
 
 ## Current and approved responsibilities
 
 Serves [support chat](../requirements.md#support-chat).
 
 - The chat with support, about an order or in general, built into the app.
+- The text chat with the driver, its fake Implemented in I02-E08 and its screen Planned for I03,
+  which reuses this module's chat as a second kind of conversation, tied to the order
+  ([FND-90](../decisions/project-foundation.md#fnd-90--chatting-with-the-driver),
+  [FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
+- It leaves problem reports to [Problem Reports](problem-reports.md); this module stays chat only
+  ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
 - It leaves the order to [Orders](orders.md) and the banner for a reply to
   [Notifications](notifications.md).
 
@@ -34,6 +47,17 @@ Serves [support chat](../requirements.md#support-chat).
 
 - Chat with support is the only way to get help: no call buttons, no driver contact, no restaurant
   contact ([FND-17](../decisions/project-foundation.md#fnd-17--contact-and-support)).
+  **Superseded** in part by
+  [FND-90](../decisions/project-foundation.md#fnd-90--chatting-with-the-driver), which adds a
+  text chat with the driver, from the driver's assignment to 1 hour after delivery
+  ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U177),
+  and
+  [FND-82](../decisions/project-foundation.md#fnd-82--reporting-a-problem-with-an-order-and-refunds),
+  which adds problem reports. The driver chat is in this module and problem reports in
+  [Problem Reports](problem-reports.md), **Approved (FND-99)**
+  ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features)).
+  There are no phone calls with the driver
+  ([FND-90](../decisions/project-foundation.md#fnd-90--chatting-with-the-driver)).
 - The chat is built into the app, and its messages go through Ubigo's own backend API; the fake
   provides that API until the backend builds it
   ([FND-17](../decisions/project-foundation.md#fnd-17--contact-and-support)).
@@ -73,6 +97,23 @@ Serves [support chat](../requirements.md#support-chat).
   - A signed-out customer sees Account's sign-in prompt
     ([Account](account.md#key-business-rules)) until the sign-in guard comes in I03.
 
+- The driver chat ([FND-90](../decisions/project-foundation.md#fnd-90--chatting-with-the-driver),
+  [FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need)):
+  - It opens when a driver is assigned, and the customer can write until 1 hour after delivery,
+    on the way or delivered; after that it stays readable in the order, and sending is refused
+    as `support.driverChatClosed` (U177, U225).
+  - Driver messages appear as in-app banners and in the notifications list, following the
+    order-updates setting (U192, U193); [Notifications](notifications.md) raises them,
+    Implemented in I02-E08.
+  - Implemented in the fake: an order that ended undelivered after a driver was assigned keeps its
+    chat readable; one that ended before keeps none. The failure codes
+    `support.driverNotAssigned` and `support.driverChatClosed` are added; the time a driver is
+    assigned comes from Orders' fakes.
+  - There is one chat for each delivery, combined or not, opening when its driver is assigned.
+    The fake driver writes On my way at the first pick-up and I am outside on arrival, and
+    answers OK, noted 20 seconds after each customer message; Demo can make the driver send any
+    text (U206). Implemented in the fake.
+
 ## Dependencies
 
 From the [dependency graph](README.md#dependency-graph):
@@ -99,7 +140,19 @@ abstract class SupportChatApi {
 }
 // ISendMessageRequest: conversationId, idempotencyKey, text.
 // IMessageArrival: conversationId, orderId (or null), message, isCatchUp.
+
+abstract class DriverChatApi {
+    openDriverConversation(orderId: OrderId): Promise<Result<IDriverConversation, OpenDriverConversationFailure>>;
+    sendDriverMessage(request: ISendMessageRequest): Promise<Result<IChatMessage, SendDriverMessageFailure>>;
+    watchDriverMessages(listener: (arrival: IMessageArrival) => void): ISubscription;
+}
+// IDriverConversation: conversation, isWritable.
 ```
+
+`FakeDriverChatApi` (Implemented in I02-E08) keeps driver chats in the `driver-chats` store,
+follows the fake driver's script from the delivery plan (`driver-chat-rules.ts`,
+`OrdersDriverAssignments`), wakes through the Scheduler for each line and reply, and has a hook
+for Demo, `addDriverMessage`, that stands for the driver writing any text.
 
 ## Code map
 
@@ -112,3 +165,5 @@ abstract class SupportChatApi {
 | `src/infrastructure/support/` | `FakeSupportChatApi`, the chat and auto-reply rules, the `chats` store and the persisted chat | Implemented |
 | `src/ui/support/` | The chat screen, read-only: the list of chats and a chat's messages. The chat bubble is a design-system component | Implemented read-only; sending Planned for I03 |
 | `src/ui/system/text/support-text.ts` | The chat screen's words, one of the text catalogue's per-module files | Implemented |
+| `src/domain/support/`, `src/application-core/support/`, `src/infrastructure/support/` | The driver chat as a second kind of conversation: its window, the `DriverChatApi` port, `FakeDriverChatApi` and the `driver-chats` store | Implemented |
+| `src/application/support/`, `src/ui/support/` | The driver chat's use cases and screen | Planned for I03-E28 |

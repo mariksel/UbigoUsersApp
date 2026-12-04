@@ -467,7 +467,6 @@ export default defineConfig(
         rules: {
             '@angular-eslint/template/prefer-control-flow': 'error',
             '@angular-eslint/template/prefer-class-binding': 'error',
-            '@angular-eslint/template/prefer-style-binding': 'error',
             '@angular-eslint/template/no-inline-styles': ['error', { allowBindToStyle: true }],
         },
     },

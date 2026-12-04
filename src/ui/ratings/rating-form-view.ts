@@ -51,13 +51,16 @@ export function starRowView(aspect: string, score: number | null): IStarRowView 
 
 /**
  * The rating of a delivered order (docs/design/modules/ratings.md): the form, with 1 to 5 stars
- * for the food and the delivery and a comment, until it is rated; the rating given after.
+ * for the food and the delivery and a comment, until it is rated; the rating given after. The
+ * form rates an order from one restaurant: its first food score is the food's; rating each
+ * restaurant of a combined delivery comes in I03 (FND-63).
  */
 export function ratingFormView(rating: Rating | undefined): IRatingFormView {
+    const foodScore = rating?.foodScores.first() ?? null;
     return {
         isRated: rating !== undefined,
         heading: rating === undefined ? WORDS.heading : WORDS.given,
-        food: starRowView(WORDS.food, rating?.foodScore ?? null),
+        food: starRowView(WORDS.food, foodScore),
         delivery: starRowView(WORDS.delivery, rating?.deliveryScore ?? null),
         comment: rating?.comment ?? '',
     };

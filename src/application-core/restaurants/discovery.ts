@@ -1,4 +1,5 @@
 import type { Cuisine } from '../../domain/restaurants/cuisine';
+import type { RestaurantKind } from '../../domain/restaurants/restaurant-kind';
 import type { IRestaurantListing } from './restaurant-listing';
 
 /**
@@ -13,4 +14,9 @@ export interface IDiscovery {
      * order, whatever the category asked for (REQ-DISC-4).
      */
     readonly categories: readonly Cuisine[];
+    /**
+     * The kinds of shop with a shop that delivers to the place, in the kinds' order, whatever the
+     * category asked for: they appear as categories too (FND-100).
+     */
+    readonly shopKinds: readonly RestaurantKind[];
 }

@@ -13,19 +13,20 @@ import { ButtonVariant } from '../../system/components/button/button-look';
 import { AppReload } from '../../system/app-reload';
 import { Chip } from '../../system/components/chip/chip';
 import { TEXT } from '../../system/text/text';
+import { DemoFeatures } from '../demo-features/demo-features';
 import { chosenAfter, demoView, outcomeMessage, sampleOrderMessage } from '../demo-view';
 
 /**
  * The demo controls of the fake backend, at `/demo` (docs/design/modules/demo.md,
  * docs/design/ui/README.md#demo-controls): reset the demo data, the clock's speed, the order
  * controls and a sample order, the support reply, signing the demo customer in, the last SMS code,
- * ending the session, filling and emptying the sample cart, and failing the next call. It exists
- * only while the fakes are bound.
+ * ending the session, filling and emptying the sample cart, failing the next call, and the
+ * controls for the extended features (`DemoFeatures`). It exists only while the fakes are bound.
  */
 @Component({
     selector: 'app-demo-page',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [Button, Chip],
+    imports: [Button, Chip, DemoFeatures],
     templateUrl: './demo-page.html',
     styleUrl: './demo-page.css',
 })
@@ -35,9 +36,11 @@ export class DemoPage implements OnInit {
     private readonly appReload = inject(AppReload);
     private readonly speed = signal<ClockSpeed>(ClockSpeed.One);
     private readonly orders = signal<readonly IOrderSnapshot[]>([]);
-    private readonly chosenOrderId = signal<OrderId | undefined>(undefined);
     private readonly smsCode = signal<SignInCode | null | undefined>(undefined);
     private readonly isNextCallFailing = signal(false);
+    protected readonly chosenOrderId = signal<OrderId | undefined>(undefined);
+    /** Counts the page's readings of the orders, so the feature controls read theirs again. */
+    protected readonly readings = signal(0);
     protected readonly heading = TEXT.pages.demo;
     protected readonly text = TEXT.demo;
     protected readonly secondary = ButtonVariant.Secondary;
@@ -81,6 +84,7 @@ export class DemoPage implements OnInit {
         const stillChosen = chosenAfter(orders, chosen);
         this.orders.set(orders);
         this.chosenOrderId.set(stillChosen);
+        this.readings.update((count) => count + 1);
     }
 
     protected async advanceOrder(): Promise<void> {
@@ -146,6 +150,7 @@ export class DemoPage implements OnInit {
 
     protected async endSession(): Promise<void> {
         await this.act(TEXT.demo.account.endSession, () => this.demo.endSession());
+        await this.refreshOrders();
     }
 
     protected showSmsCode(): void {

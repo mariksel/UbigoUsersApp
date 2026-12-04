@@ -5,7 +5,7 @@ signing out, and deleting the account.
 
 ## Version and status
 
-- **Design version:** `D0.2.1`.
+- **Design version:** `D0.2.2`.
 - **Status:** The ports and fakes are Implemented in I02
   ([I02-E04-004](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-004-account-fake.md));
   the sign-in screen and the profile are Implemented read-only in I02
@@ -65,6 +65,14 @@ Serves [sign-in and account](../requirements.md#sign-in-and-account) and
     the customer out and removes their profile, addresses and chat from the device
     ([requirements](../requirements.md#profile), REQ-PROF-7), and their ratings too; past orders
     stay as the restaurant's records.
+  - With the extended features, deleting is refused while an order is in progress, and the app
+    first warns that remaining credits and the membership will be lost. On deletion the
+    membership is cancelled at once and saved cards and credits are deleted; gift card codes
+    already bought stay valid for whoever holds them
+    ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U191). The
+    favourites, group orders, problem reports and driver chats are erased through their own
+    deletion hooks, as built in I02-E08; the hooks for credits, the membership and saved cards
+    are **Planned**.
   - The name can be changed; the phone number cannot (REQ-PROF-1, REQ-PROF-2).
   - The profile shows no language setting, since English is the only language
     ([FND-10](../decisions/project-foundation.md#fnd-10--languages)).

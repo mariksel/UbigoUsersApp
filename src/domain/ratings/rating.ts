@@ -1,3 +1,5 @@
+import type { OrderedMap } from 'immutable';
+
 import type { FieldsOf } from '../system/classes/fields-of';
 import type { OrderId } from '../system/ids/order-id';
 import type { RestaurantId } from '../system/ids/restaurant-id';
@@ -26,29 +28,40 @@ export function checkComment(
 }
 
 /**
- * A customer's rating of a delivered order: 1 to 5 stars for the food and for the delivery, and
- * an optional comment (REQ-AFT-6). It cannot be changed once sent. Its food score counts toward
- * the restaurant's public rating; the delivery score and the comment do not (FND-37).
+ * A customer's rating of a delivered order (REQ-AFT-6): 1 to 5 food stars for each restaurant
+ * it came from, one for most orders and one each for a combined delivery (FND-63), 1 to 5 stars
+ * for the delivery, none for a pickup order (FND-100), and an optional comment. It cannot be
+ * changed once sent. Each food score counts toward its restaurant's public rating; the delivery
+ * score does not (FND-37). The comment is posted as a public review only when the customer chose
+ * so and the review was posted (FND-85).
  */
 export class Rating {
-    /** A rating, whose scores must be 1 to 5 and whose comment is kept trimmed, up to 500. */
+    /**
+     * A rating, whose scores must be 1 to 5, with a food score at least, and whose comment is
+     * kept trimmed, up to 500, and is public only when there is one.
+     */
     static create(fields: FieldsOf<Rating>): Rating {
-        const { foodScore, deliveryScore, comment } = fields;
-        if (!isStarScore(foodScore) || !isStarScore(deliveryScore)) {
-            throw new RangeError(`Invalid scores: ${foodScore} and ${deliveryScore}.`);
+        const { foodScores, deliveryScore, comment } = fields;
+        const hasValidScores =
+            !foodScores.isEmpty() &&
+            foodScores.every(isStarScore) &&
+            (deliveryScore === null || isStarScore(deliveryScore));
+        if (!hasValidScores) {
+            throw new RangeError(`Invalid scores: ${foodScores.join()} and ${deliveryScore}.`);
         }
         const checked = checkComment(comment);
-        if (!checked.isOk || checked.value !== comment) {
+        const isPublicWithout = fields.isCommentPublic && comment === null;
+        if (!checked.isOk || checked.value !== comment || isPublicWithout) {
             throw new RangeError(
-                'A comment is kept trimmed, non-empty, and up to 500 characters.',
+                'A comment is kept trimmed, non-empty, up to 500 characters, and public if any.',
             );
         }
         return new Rating(
             fields.orderId,
-            fields.restaurantId,
-            foodScore,
+            foodScores,
             deliveryScore,
             comment,
+            fields.isCommentPublic,
             fields.ratedAt,
         );
     }
@@ -58,14 +71,17 @@ export class Rating {
     private constructor(
         /** The order rated. */
         readonly orderId: OrderId,
-        /** The restaurant that prepared it, whose public rating the food score counts toward. */
-        readonly restaurantId: RestaurantId,
-        /** Stars for the food. */
-        readonly foodScore: StarScore,
-        /** Stars for the delivery. */
-        readonly deliveryScore: StarScore,
-        /** What the customer wrote, trimmed; `null` when nothing. Not shown to other customers. */
+        /**
+         * Stars for the food of each restaurant it came from, in the order's order, each counting
+         * toward that restaurant's public rating.
+         */
+        readonly foodScores: OrderedMap<RestaurantId, StarScore>,
+        /** Stars for the delivery; `null` for a pickup order, which has none (FND-100). */
+        readonly deliveryScore: StarScore | null,
+        /** What the customer wrote, trimmed; `null` when nothing. */
         readonly comment: string | null,
+        /** Whether the comment was posted as a public review on the restaurant page (FND-85). */
+        readonly isCommentPublic: boolean,
         /** When it was sent. */
         readonly ratedAt: Instant,
     ) {

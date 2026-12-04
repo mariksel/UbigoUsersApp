@@ -5,7 +5,7 @@ and notes, kept on the device.
 
 ## Version and status
 
-- **Design version:** `D0.2.1`.
+- **Design version:** `D0.2.3`.
 - **Status:** The cart's domain, its store and the cart page, read-only, are Implemented in I02
   ([FND-50](../decisions/project-foundation.md#fnd-50--read-only-key-screens-in-the-foundations),
   [I02-E06-002](../../backlogs/I02-foundations/I02-E06-read-only-key-screens/I02-E06-002-cart-and-checkout-screens.md));
@@ -33,6 +33,13 @@ Serves [cart](../requirements.md#cart).
 - One restaurant per cart
   ([P-1](../decisions/project-foundation.md#p-1--customer-journey-for-the-first-release) step 5,
   approved in [FND-7](../decisions/project-foundation.md#fnd-7--first-release-scope)).
+  **Superseded** by
+  [FND-55](../decisions/project-foundation.md#fnd-55--building-a-delivery-from-several-restaurants)
+  and [FND-57](../decisions/project-foundation.md#fnd-57--at-most-three-restaurants-close-together):
+  a cart holds up to three restaurants or shops within 2 km, and Ubigo products. The cart's code
+  keeps the one-restaurant rule until I03-E13 changes it, while the fakes of I02-E08 already
+  place a delivery from several; the module's new shape is in the
+  [module map](README.md#modules), **Approved (FND-99)**.
 - The cart can be filled without signing in
   ([FND-14](../decisions/project-foundation.md#fnd-14--when-sign-in-is-required)).
 - **Approved (FND-44):** the cart is on the device only; it is not sent
@@ -50,7 +57,7 @@ Serves [cart](../requirements.md#cart).
   ([UI](../ui/README.md#delivery-place)).
 - **Approved (FND-44):**
   - Adding an item from another restaurant asks whether to empty the cart and start a new one
-    (REQ-CART-2).
+    (REQ-CART-2). **Superseded** by FND-55, as above.
   - The cart is kept on the device without sign-in and survives closing the app (REQ-CART-6).
   - The same item with the same options is one line with a quantity; different options make
     separate lines.

@@ -1,4 +1,7 @@
+import type { HandoverChoiceFailure } from '../../domain/orders/handover-failure';
 import type { OrderFailure } from '../../domain/orders/order-failure';
+import type { PickupFailure } from '../../domain/orders/pickup-failure';
+import type { ScheduleFailure } from '../../domain/orders/schedule-failure';
 import type { AccountFailure } from '../account/account-failure';
 import type { OrderQuote } from '../../domain/orders/order-quote';
 import type { OrderId } from '../../domain/system/ids/order-id';
@@ -17,11 +20,18 @@ export type QuoteFailure =
     | typeof OrderFailure.RestaurantClosed
     | typeof OrderFailure.OutOfRange
     | typeof OrderFailure.ItemUnavailable
+    | ScheduleFailure
+    | typeof PickupFailure.OneRestaurantOnly
+    | typeof PickupFailure.NotOffered
     | NetworkFailure;
 
 /** Why an order could not be placed. */
 export type PlaceOrderFailure =
-    QuoteFailure | typeof AccountFailure.SessionEnded | typeof OrderFailure.PayWithTooLow;
+    | QuoteFailure
+    | typeof AccountFailure.SessionEnded
+    | typeof OrderFailure.PayWithTooLow
+    | typeof OrderFailure.TooManyInProgress
+    | HandoverChoiceFailure;
 
 /** Why an order, or the history, could not be read. */
 export type ReadOrderFailure =

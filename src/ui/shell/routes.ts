@@ -14,7 +14,7 @@ const title = TEXT.app.pageTitle;
  * The profile's sections from Addresses and Notifications, which Account may not use, in the
  * order the profile shows them, each loaded with its own chunk when the profile opens.
  */
-const PROFILE_SECTION_LOADERS: readonly ProfileSectionLoader[] = [
+export const PROFILE_SECTION_LOADERS: readonly ProfileSectionLoader[] = [
     (): Promise<Type<unknown>> =>
         import('../addresses/profile-addresses/profile-addresses').then(
             (section) => section.ProfileAddresses,
@@ -29,7 +29,7 @@ const PROFILE_SECTION_LOADERS: readonly ProfileSectionLoader[] = [
  * The parts of an order's screen that Tracking and Ratings draw, which Orders may not use, each
  * loaded with its own chunk when first shown.
  */
-const ORDER_PARTS: OrderParts = {
+export const ORDER_PARTS: OrderParts = {
     load: (part: OrderPart): Promise<Type<unknown>> =>
         part === OrderPart.Tracking
             ? import('../tracking/tracking-panel/tracking-panel').then(

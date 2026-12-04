@@ -57,6 +57,7 @@ export const PIZZERIA_VESA: ISampleRestaurantData = {
     closesAt: '23:00',
     preparationMinutes: 20,
     baseDeliveryFeeLek: 150,
+    priceLevel: 2,
     seededAverage: 4.7,
     seededRatingCount: 320,
     isAlwaysDeclining: false,

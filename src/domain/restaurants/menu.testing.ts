@@ -1,6 +1,7 @@
 import { List } from 'immutable';
 
 import { City } from '../system/albania/city';
+import type { FieldsOf } from '../system/classes/fields-of';
 import { toRestaurantId } from '../system/ids/restaurant-id';
 import { toCount } from '../system/math/math';
 import { toMoney } from '../system/money/numbers';
@@ -17,7 +18,9 @@ import { OpeningHours } from './opening-hours';
 import { OptionGroup } from './option-group';
 import { toOptionGroupId } from './option-group-id';
 import { toOptionId } from './option-id';
+import { toPriceLevel } from './numbers';
 import { Restaurant } from './restaurant';
+import { RestaurantKind } from './restaurant-kind';
 
 /** The mockups' prices and limits, in whole lek. */
 const MOCKUP = {
@@ -81,7 +84,18 @@ export function testItem(
     groups: readonly OptionGroup[] = [],
     isAvailable = true,
 ): MenuItem {
-    return MenuItem.create({
+    const fields = testItemFields(id, priceLek, groups, isAvailable);
+    return MenuItem.create(fields);
+}
+
+/** The fields of a test item, to change one before making it. */
+export function testItemFields(
+    id: string,
+    priceLek: number,
+    groups: readonly OptionGroup[] = [],
+    isAvailable = true,
+): FieldsOf<MenuItem> {
+    return {
         id: toMenuItemId(id),
         name: id,
         description: `${id}, for tests.`,
@@ -89,7 +103,9 @@ export function testItem(
         illustration: Illustration.Pizza,
         optionGroups: List(groups),
         isAvailable,
-    });
+        dietaryTags: List(),
+        restrictedGoods: null,
+    };
 }
 
 /** The mockups' pepperoni pizza, at 950 ALL with sizes and extras. */
@@ -110,14 +126,25 @@ export const TEST_MENU = Menu.create({
 
 /** A restaurant for tests, open from 11:00 to 23:00 in Tirana. */
 export function testRestaurant(id = 'pizzeria-vesa', name = 'Pizzeria Vesa'): Restaurant {
-    return Restaurant.create({
+    const fields = testRestaurantFields(id, name);
+    return Restaurant.create(fields);
+}
+
+/** The fields of a test restaurant, to change one before making it. */
+export function testRestaurantFields(
+    id = 'pizzeria-vesa',
+    name = 'Pizzeria Vesa',
+): FieldsOf<Restaurant> {
+    return {
         id: toRestaurantId(id),
         name,
+        kind: RestaurantKind.Restaurant,
         cuisines: List([Cuisine.Pizza, Cuisine.Italian]),
+        priceLevel: toPriceLevel(2),
         illustration: Illustration.Pizza,
         neighbourhood: 'Rruga e Kavajës',
         city: City.Tirana,
         position: GeoPoint.at(MOCKUP.latitude, MOCKUP.longitude),
         openingHours: OpeningHours.between([MOCKUP.opensHour, 0], [MOCKUP.closesHour, 0]),
-    });
+    };
 }

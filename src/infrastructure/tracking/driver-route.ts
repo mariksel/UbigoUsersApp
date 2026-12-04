@@ -80,7 +80,11 @@ export function straightRoute(from: GeoPoint, to: GeoPoint): Route {
     return Route.create({ points, rideTime });
 }
 
-async function rideAlongStreets(maps: MapProvider, from: GeoPoint, to: GeoPoint): Promise<Route> {
+/**
+ * The ride from one position to another along the map's streets, or straight when the map has
+ * no route between them.
+ */
+export async function rideAlong(maps: MapProvider, from: GeoPoint, to: GeoPoint): Promise<Route> {
     const route = await maps.route(from, to);
     return route.isOk ? route.value : straightRoute(from, to);
 }
@@ -97,7 +101,7 @@ export async function driverRouteOf(
     address: GeoPoint,
 ): Promise<IDriverRoute> {
     const start = driverStartOf(orderId, restaurant);
-    const toRestaurant = await rideAlongStreets(maps, start, restaurant);
-    const toCustomer = await rideAlongStreets(maps, restaurant, address);
+    const toRestaurant = await rideAlong(maps, start, restaurant);
+    const toCustomer = await rideAlong(maps, restaurant, address);
     return Object.freeze({ toRestaurant, toCustomer });
 }

@@ -23,8 +23,10 @@ import {
     testItem,
     testOption,
     testRestaurant,
+    testRestaurantFields,
 } from './menu.testing';
 import { OptionGroup } from './option-group';
+import { RestaurantKind } from './restaurant-kind';
 import { toOptionGroupId } from './option-group-id';
 import { toOptionId } from './option-id';
 import type { OptionId } from './option-id';
@@ -181,18 +183,22 @@ describe('a restaurant', () => {
         [
             'no cuisine',
             (): unknown => {
-                const { id, name, illustration, neighbourhood, city, position, openingHours } =
-                    testRestaurant();
-                return Restaurant.create({
-                    id,
-                    name,
-                    cuisines: List(),
-                    illustration,
-                    neighbourhood,
-                    city,
-                    position,
-                    openingHours,
-                });
+                const fields = testRestaurantFields();
+                return Restaurant.create({ ...fields, cuisines: List() });
+            },
+        ],
+        [
+            'no price level',
+            (): unknown => {
+                const fields = testRestaurantFields();
+                return Restaurant.create({ ...fields, priceLevel: null });
+            },
+        ],
+        [
+            'a shop with a price level (U219)',
+            (): unknown => {
+                const fields = testRestaurantFields();
+                return Restaurant.create({ ...fields, kind: RestaurantKind.Grocery });
             },
         ],
     ])('refuses %s', (_case, making) => {

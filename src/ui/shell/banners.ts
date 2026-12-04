@@ -1,6 +1,5 @@
 import type { ISmsMessage } from '../../application-core/account/sms-message';
 import type { Notification } from '../../domain/notifications/notification';
-import { NotificationEvent } from '../../domain/notifications/notification-event';
 import type { NotificationTarget } from '../../domain/notifications/notification-target';
 import {
     chatTarget,
@@ -11,13 +10,13 @@ import { toConversationId } from '../../domain/support/conversation-id';
 import { isWellFormedId } from '../../domain/system/ids/branded-id';
 import { toOrderId } from '../../domain/system/ids/order-id';
 import { unreachable } from '../../domain/system/validation/unreachable';
+import { notificationWords } from '../notifications/notification-words';
 import { BannerTone } from '../system/components/notification-banner/banner';
 import type { IBanner } from '../system/components/notification-banner/banner';
 import { TEXT } from '../system/text/text';
 import { conversationLink, orderLink } from './paths';
 import type { IShellBanner } from './shell-slots';
 
-const MS_PER_MINUTE = 60_000;
 /** An order's screen, `/orders/<id>`, and a conversation's, `/support/<id>`. */
 const ORDER_URL = /^\/orders\/([^/?#]+)/;
 const CONVERSATION_URL = /^\/support\/([^/?#]+)/;
@@ -31,57 +30,26 @@ const fromUbigo = (title: string, text: string, tone: BannerTone): IBanner => ({
     tone,
 });
 
-/** An accepted order's banner, with how long it takes to prepare. */
-function acceptedBanner(notification: Notification, restaurant: string): IBanner {
-    const milliseconds = notification.preparationTime?.milliseconds ?? 0;
-    const minutes = Math.round(milliseconds / MS_PER_MINUTE);
-    const title = TEXT.notifications.accepted(restaurant);
-    const text = TEXT.notifications.acceptedText(minutes);
-    return fromUbigo(title, text, BannerTone.Normal);
-}
-
-/** A declined order's banner, red, with the reason. */
-function declinedBanner(notification: Notification, restaurant: string): IBanner {
-    const reason = notification.reason;
-    const reasonText = reason === null ? '' : TEXT.orders.declineReason[reason];
-    const title = TEXT.notifications.declined(restaurant);
-    const text = TEXT.notifications.declinedText(reasonText);
-    return fromUbigo(title, text, BannerTone.Error);
-}
-
-/** The words of a notification's banner, by its event, from the text catalogue. */
+/** The banner of a notification, in its words from the text catalogue. */
 function bannerOf(notification: Notification): IBanner {
-    const words = TEXT.notifications;
-    const restaurant = notification.restaurantName ?? words.theRestaurant;
-    switch (notification.event) {
-        case NotificationEvent.OrderAccepted:
-            return acceptedBanner(notification, restaurant);
-        case NotificationEvent.OrderDeclined:
-            return declinedBanner(notification, restaurant);
-        case NotificationEvent.OrderOnTheWay: {
-            const text = words.onTheWayText(restaurant);
-            return fromUbigo(words.onTheWay, text, BannerTone.Normal);
-        }
-        case NotificationEvent.OrderDelivered: {
-            const text = words.deliveredText(restaurant);
-            return fromUbigo(words.delivered, text, BannerTone.Normal);
-        }
-        case NotificationEvent.SupportReply: {
-            const text = notification.message ?? '';
-            return fromUbigo(words.supportReply, text, BannerTone.Normal);
-        }
-        default:
-            return unreachable(notification.event);
-    }
+    const words = notificationWords(notification);
+    return fromUbigo(words.title, words.text, words.tone);
 }
 
-/** The link to what a notification opens: its order, or its chat. */
+/**
+ * The link to what a notification opens: its order, or its chat. The wallet, the membership and
+ * a group order have no screen until I03 builds them, so their notifications open nothing yet.
+ */
 export function targetLink(target: NotificationTarget): string {
     switch (target.kind) {
         case TargetKind.Order:
             return orderLink(target.orderId);
         case TargetKind.Chat:
             return conversationLink(target.conversationId);
+        case TargetKind.Wallet:
+        case TargetKind.Membership:
+        case TargetKind.GroupOrder:
+            return '';
         default:
             return unreachable(target);
     }

@@ -4,8 +4,10 @@ import { NotificationListStore } from '../../application-core/notifications/noti
 import { addToList } from '../../application-core/notifications/notification-list';
 import { Notification } from '../../domain/notifications/notification';
 import { toNotificationId } from '../../domain/notifications/notification-id';
+import { toGroupOrderId } from '../../domain/group-orders/group-order-id';
 import { toConversationId } from '../../domain/support/conversation-id';
 import { toOrderId } from '../../domain/system/ids/order-id';
+import { toMoney } from '../../domain/system/money/numbers';
 import { Duration } from '../../domain/system/time/duration';
 import type { FakeStore } from '../system/fake-backend/fake-store';
 import type { IndexedDbFakeBackendData } from '../system/fake-backend/indexed-db-fake-backend-data';
@@ -16,8 +18,10 @@ import type { IPersistedNotification } from './persisted-notification';
 import {
     eventOf,
     isPersistedNotification,
+    NOTIFICATION_MIGRATIONS,
     NOTIFICATION_SCHEMA_VERSION,
     reasonOf,
+    refundMethodOf,
 } from './persisted-notification';
 
 /**
@@ -31,7 +35,7 @@ export const NOTIFICATIONS_STORE: IStoreDefinition<IPersistedNotification> = {
     seedVersion: 1,
     keyOf: (record) => record.id,
     seed: () => [],
-    migrations: [],
+    migrations: NOTIFICATION_MIGRATIONS,
     isRecord: isPersistedNotification,
 };
 
@@ -48,13 +52,19 @@ export function toPersistedNotification(notification: Notification): IPersistedN
         preparationMilliseconds: notification.preparationTime?.milliseconds ?? null,
         reason: notification.reason,
         message: notification.message,
+        amount: notification.amount,
+        dueAt: notification.dueAt === null ? null : toIsoTime(notification.dueAt),
+        personName: notification.personName,
+        groupOrderId: notification.groupOrderId,
+        refundMethod: notification.refundMethod,
         isRead: notification.isRead,
     };
 }
 
 /** A kept notification as the domain's. */
 export function fromPersistedNotification(record: IPersistedNotification): Notification {
-    const { orderId, conversationId, preparationMilliseconds } = record;
+    const { orderId, conversationId, preparationMilliseconds, amount, dueAt, groupOrderId } =
+        record;
     const reason = reasonOf(record.reason);
     return Notification.create({
         id: toNotificationId(record.id),
@@ -69,6 +79,11 @@ export function fromPersistedNotification(record: IPersistedNotification): Notif
                 : Duration.ofMilliseconds(preparationMilliseconds),
         reason,
         message: record.message,
+        amount: amount === null ? null : toMoney(amount),
+        dueAt: dueAt === null ? null : fromIsoTime(dueAt),
+        personName: record.personName,
+        groupOrderId: groupOrderId === null ? null : toGroupOrderId(groupOrderId),
+        refundMethod: refundMethodOf(record.refundMethod),
         isRead: record.isRead,
     });
 }

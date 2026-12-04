@@ -29,7 +29,7 @@ afterEach(async () => {
 });
 
 describe('the notification settings on the device', () => {
-    it('are both on until changed', async () => {
+    it('are all on until changed', async () => {
         const { backend } = opened();
         const store = new IndexedDbNotificationSettingsStore(backend);
 
@@ -41,10 +41,10 @@ describe('the notification settings on the device', () => {
     it('keep a change across a restart', async () => {
         const first = opened();
         const store = new IndexedDbNotificationSettingsStore(first.backend);
-        const changed = NotificationSettings.defaults.withKind(
-            NotificationKind.OrderUpdates,
-            false,
-        );
+        const changed = NotificationSettings.defaults
+            .withKind(NotificationKind.OrderUpdates, false)
+            .withKind(NotificationKind.MoneyAndMembership, false)
+            .withKind(NotificationKind.GroupOrders, false);
         await store.save(changed);
         await first.backend.close();
 

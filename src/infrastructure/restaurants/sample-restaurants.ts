@@ -9,6 +9,7 @@ import { toMoney } from '../../domain/system/money/numbers';
 import { GeoPoint } from '../../domain/system/places/geo-point';
 import { Duration } from '../../domain/system/time/duration';
 import { Menu } from '../../domain/restaurants/menu';
+import { toPriceLevel } from '../../domain/restaurants/numbers';
 import { MenuCategory } from '../../domain/restaurants/menu-category';
 import { toMenuCategoryId } from '../../domain/restaurants/menu-category-id';
 import { MenuItem } from '../../domain/restaurants/menu-item';
@@ -20,11 +21,16 @@ import { toOptionGroupId } from '../../domain/restaurants/option-group-id';
 import { toOptionId } from '../../domain/restaurants/option-id';
 import { RatingTally } from '../../domain/restaurants/rating-tally';
 import { Restaurant } from '../../domain/restaurants/restaurant';
+import { RestaurantKind } from '../../domain/restaurants/restaurant-kind';
 import { BOWL_AND_LEAF } from './sample-data/bowl-and-leaf';
 import { BYREKTORE_LULJA } from './sample-data/byrektore-lulja';
+import { ELEKTRO_SHKENDIJA } from './sample-data/elektro-shkendija';
+import { FARMACIA_KAMOMIL } from './sample-data/farmacia-kamomil';
 import { HANA_SUSHI_BAR } from './sample-data/hana-sushi-bar';
 import { KAFE_DRITA } from './sample-data/kafe-drita';
 import { KODRA_BURGER_CO } from './sample-data/kodra-burger-co';
+import { LULETORJA_ZAMBAK } from './sample-data/luletorja-zambak';
+import { MARKET_FIKU } from './sample-data/market-fiku';
 import { MIRA_SWEETS } from './sample-data/mira-sweets';
 import { PIZZERIA_VESA } from './sample-data/pizzeria-vesa';
 import type {
@@ -35,6 +41,7 @@ import type {
     ISampleRestaurantData,
 } from './sample-data/sample-restaurant-data';
 import { ZGARA_E_AGIMIT } from './sample-data/zgara-e-agimit';
+import { UBIGO_STORE_DATA } from './ubigo-store-data';
 
 /**
  * A sample restaurant as the fake backend holds it: what customers see, its menu, and what the
@@ -90,6 +97,7 @@ function itemOf(data: ISampleItemData): MenuItem {
     const price = toMoney(data.priceLek);
     const groupList = data.optionGroups.map(optionGroupOf);
     const optionGroups = List(groupList);
+    const dietaryTags = List(data.dietaryTags ?? []);
     return MenuItem.create({
         id,
         name: data.name,
@@ -98,6 +106,8 @@ function itemOf(data: ISampleItemData): MenuItem {
         illustration: data.illustration,
         optionGroups,
         isAvailable: data.isAvailable,
+        dietaryTags,
+        restrictedGoods: data.restrictedGoods ?? null,
     });
 }
 
@@ -115,10 +125,13 @@ function restaurantOf(data: ISampleRestaurantData): Restaurant {
     const opens = hoursAndMinutes(data.opensAt);
     const closes = hoursAndMinutes(data.closesAt);
     const openingHours = OpeningHours.between(opens, closes);
+    const priceLevel = data.priceLevel === null ? null : toPriceLevel(data.priceLevel);
     return Restaurant.create({
         id,
         name: data.name,
+        kind: data.kind ?? RestaurantKind.Restaurant,
         cuisines,
+        priceLevel,
         illustration: data.illustration,
         neighbourhood: data.neighbourhood,
         city: City.Tirana,
@@ -127,12 +140,17 @@ function restaurantOf(data: ISampleRestaurantData): Restaurant {
     });
 }
 
+/** A menu built from its categories' plain data. */
+export function sampleMenuOf(data: readonly ISampleCategoryData[]): Menu {
+    const categoryList = data.map(categoryOf);
+    const categories = List(categoryList);
+    return Menu.create({ categories });
+}
+
 /** A sample restaurant built from its plain data. */
 export function sampleRestaurantOf(data: ISampleRestaurantData): ISampleRestaurant {
     const restaurant = restaurantOf(data);
-    const categoryList = data.menu.map(categoryOf);
-    const categories = List(categoryList);
-    const menu = Menu.create({ categories });
+    const menu = sampleMenuOf(data.menu);
     const ratingCount = toCount(data.seededRatingCount);
     const sample: ISampleRestaurant = {
         restaurant,
@@ -166,9 +184,41 @@ const BUILT = SAMPLE_DATA.map(sampleRestaurantOf);
  */
 export const SAMPLE_RESTAURANTS: readonly ISampleRestaurant[] = Object.freeze(BUILT);
 
-/** The sample restaurant with an ID, or `undefined` when there is none. */
+const BUILT_SHOPS = [MARKET_FIKU, FARMACIA_KAMOMIL, LULETORJA_ZAMBAK, ELEKTRO_SHKENDIJA].map(
+    sampleRestaurantOf,
+);
+
+/**
+ * Sample shops of each kind FND-86 names, a grocery, a pharmacy, a florist and an electronics
+ * shop (FND-86, FND-87, FND-88), served by the same calls as the restaurants when Demo's "include
+ * the sample shops" switch is on (I02-E08-026). They are not in {@link SAMPLE_RESTAURANTS}, so
+ * the mockups' screens list the mockups' eight until then; the Orders fake orders from them as
+ * from any restaurant. The electronics shop lies more than 2 km from some restaurants, so the
+ * 2 km limit of a combined delivery can be shown (FND-57).
+ */
+export const SAMPLE_SHOPS: readonly ISampleRestaurant[] = Object.freeze(BUILT_SHOPS);
+
+/** The mockups' restaurants and the sample shops, the catalogue Demo's switch lists. */
+export const SAMPLE_RESTAURANTS_AND_SHOPS: readonly ISampleRestaurant[] = Object.freeze([
+    ...SAMPLE_RESTAURANTS,
+    ...SAMPLE_SHOPS,
+]);
+
+/**
+ * Ubigo's own store (FND-97, U197), at its first warehouse until an order chooses one
+ * (`ubigo-store.ts`).
+ */
+export const UBIGO_STORE: ISampleRestaurant = sampleRestaurantOf(UBIGO_STORE_DATA);
+
+const ORDERABLE: readonly ISampleRestaurant[] = [...SAMPLE_RESTAURANTS_AND_SHOPS, UBIGO_STORE];
+
+/**
+ * The sample restaurant or shop with an ID, Ubigo's store included, or `undefined` when there is
+ * none. The shops are found whether or not Demo's switch lists them, so an order from one goes
+ * through.
+ */
 export const sampleRestaurant = (restaurantId: RestaurantId): ISampleRestaurant | undefined =>
-    SAMPLE_RESTAURANTS.find((sample) => sample.restaurant.id === restaurantId);
+    ORDERABLE.find((sample) => sample.restaurant.id === restaurantId);
 
 /** The sample restaurants' IDs, by name, for the other fakes' sample data and for tests. */
 export const SampleRestaurantId = {
@@ -180,4 +230,12 @@ export const SampleRestaurantId = {
     BowlAndLeaf: toRestaurantId(BOWL_AND_LEAF.id),
     KafeDrita: toRestaurantId(KAFE_DRITA.id),
     MiraSweets: toRestaurantId(MIRA_SWEETS.id),
+} as const;
+
+/** The sample shops' IDs, by name, for tests. */
+export const SampleShopId = {
+    MarketFiku: toRestaurantId(MARKET_FIKU.id),
+    FarmaciaKamomil: toRestaurantId(FARMACIA_KAMOMIL.id),
+    LuletorjaZambak: toRestaurantId(LULETORJA_ZAMBAK.id),
+    ElektroShkendija: toRestaurantId(ELEKTRO_SHKENDIJA.id),
 } as const;

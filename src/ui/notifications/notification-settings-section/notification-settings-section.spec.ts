@@ -20,13 +20,18 @@ async function rendered(settings: NotificationSettings): Promise<HTMLButtonEleme
 }
 
 describe('the notification settings', () => {
-    it('show both settings, inactive', async () => {
+    it('show every setting, inactive', async () => {
         const switches = await rendered(NotificationSettings.defaults);
 
         const names = switches.map((button) => button.getAttribute('aria-label'));
         const isDisabled = switches.map((button) => button.disabled);
-        expect(names).toEqual(['Order updates', 'Support messages']);
-        expect(isDisabled).toEqual([true, true]);
+        expect(names).toEqual([
+            'Order updates',
+            'Support messages',
+            'Money and membership',
+            'Group orders',
+        ]);
+        expect(isDisabled).toEqual([true, true, true, true]);
     });
 
     it('show which are on, as kept on the device', async () => {
@@ -38,6 +43,6 @@ describe('the notification settings', () => {
         const switches = await rendered(settings);
 
         const states = switches.map((button) => button.getAttribute('aria-checked'));
-        expect(states).toEqual(['false', 'true']);
+        expect(states).toEqual(['false', 'true', 'true', 'true']);
     });
 });

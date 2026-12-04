@@ -10,6 +10,9 @@ import { RandomSource } from '../application-core/system/randomness/random-sourc
 import { Clock } from '../application-core/system/time/clock';
 import { Scheduler } from '../application-core/system/time/scheduler';
 import { DemoService } from '../application/demo/demo-service';
+import { FakeCheckoutApi } from '../infrastructure/orders/fake-checkout-api';
+import { FakeCardPaymentsApi } from '../infrastructure/payments/fake-card-payments-api';
+import { FakeOfferFeed } from '../infrastructure/promotions/fake-offer-feed';
 import { NotificationCentre } from '../application/notifications/notification-centre';
 import { FakeAuthApi } from '../infrastructure/account/fake-auth-api';
 import { AccountDemoHooks } from '../infrastructure/demo/account-demo-hooks';
@@ -36,9 +39,21 @@ import { ACCOUNT_PROVIDERS } from './fakes/account.providers';
 import { CartDemoHooks } from './fakes/cart-demo-hooks';
 import { ADDRESSES_PROVIDERS } from './fakes/addresses.providers';
 import { CART_PROVIDERS } from './fakes/cart.providers';
+import { DELIVERY_PARTS_PROVIDERS } from './fakes/delivery-parts.providers';
+import { DEMO_FEATURE_PROVIDERS } from './fakes/demo-features.providers';
+import { CHECKOUT_PROVIDERS } from './fakes/checkout.providers';
+import { CREDITS_PROVIDERS } from './fakes/credits.providers';
+import { GIFT_CARDS_PROVIDERS } from './fakes/gift-cards.providers';
+import { GROUP_ORDERS_PROVIDERS } from './fakes/group-orders.providers';
+import { MEMBERSHIP_PROVIDERS } from './fakes/membership.providers';
+import { PAYMENTS_PROVIDERS } from './fakes/payments.providers';
+import { FAVOURITES_PROVIDERS } from './fakes/favourites.providers';
 import { MAPS_PROVIDERS } from './fakes/maps.providers';
 import { NOTIFICATIONS_PROVIDERS } from './fakes/notifications.providers';
 import { ORDERS_PROVIDERS } from './fakes/orders.providers';
+import { ORDER_ARRANGEMENTS_PROVIDERS } from './fakes/order-arrangements.providers';
+import { PROBLEM_REPORTS_PROVIDERS } from './fakes/problem-reports.providers';
+import { PROMOTIONS_PROVIDERS } from './fakes/promotions.providers';
 import { RATINGS_PROVIDERS } from './fakes/ratings.providers';
 import { RESTAURANTS_PROVIDERS } from './fakes/restaurants.providers';
 import { SUPPORT_PROVIDERS } from './fakes/support.providers';
@@ -154,19 +169,29 @@ const DEMO_PROVIDERS: readonly Provider[] = [
 /**
  * As the app starts, in order: reads the simulated clock's stored anchor first, so the time goes
  * on from where it was; shows the shell's Demo badge with the clock's speed, kept up to date; then
- * starts the notification centre, which loads the list kept on the device and starts receiving, so
- * changes made while the app was closed are listed without banners.
+ * marks the card refunds whose 5 days are over as arrived and has the Scheduler wake the Payments
+ * fake at the next (U216); then settles the money of orders that changed while the app was
+ * closed (refunds, cashback) and has the Scheduler wake the Checkout fake at each order's next
+ * step; then feeds the restaurants' offer summaries from the promotions running, kept in step;
+ * then starts the notification centre, which loads the list kept on the device and starts
+ * receiving, so changes made while the app was closed are listed without banners.
  */
 async function startFakeBackend(): Promise<void> {
     const clock = inject(SimulatedClock);
     const slots = inject(ShellSlots);
     const centre = inject(NotificationCentre);
+    const payments = inject(FakeCardPaymentsApi);
+    const checkout = inject(FakeCheckoutApi);
+    const offers = inject(FakeOfferFeed);
     const showSpeed = (): void => {
         slots.demo.set({ clockSpeed: clock.speed });
     };
     await clock.load();
     showSpeed();
     clock.onChange(showSpeed);
+    await payments.start();
+    await checkout.start();
+    await offers.start();
     await centre.start();
 }
 
@@ -183,11 +208,23 @@ export const FAKE_BACKEND_PROVIDERS: readonly (Provider | EnvironmentProviders)[
     ...ADDRESSES_PROVIDERS,
     ...RESTAURANTS_PROVIDERS,
     ...CART_PROVIDERS,
+    ...PAYMENTS_PROVIDERS,
+    ...MEMBERSHIP_PROVIDERS,
+    ...CREDITS_PROVIDERS,
+    ...GIFT_CARDS_PROVIDERS,
+    ...PROMOTIONS_PROVIDERS,
     ...ORDERS_PROVIDERS,
+    ...ORDER_ARRANGEMENTS_PROVIDERS,
+    ...DELIVERY_PARTS_PROVIDERS,
+    ...CHECKOUT_PROVIDERS,
     ...TRACKING_PROVIDERS,
     ...RATINGS_PROVIDERS,
+    ...GROUP_ORDERS_PROVIDERS,
+    ...PROBLEM_REPORTS_PROVIDERS,
     ...SUPPORT_PROVIDERS,
+    ...FAVOURITES_PROVIDERS,
     ...NOTIFICATIONS_PROVIDERS,
     ...DEMO_PROVIDERS,
+    ...DEMO_FEATURE_PROVIDERS,
     provideAppInitializer(startFakeBackend),
 ];

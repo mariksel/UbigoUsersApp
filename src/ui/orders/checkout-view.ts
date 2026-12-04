@@ -3,6 +3,8 @@ import type { Address } from '../../domain/addresses/address';
 import type { Cart } from '../../domain/cart/cart';
 import { OrderFailure } from '../../domain/orders/order-failure';
 import type { OrderQuote } from '../../domain/orders/order-quote';
+import { PickupFailure } from '../../domain/orders/pickup-failure';
+import { ScheduleFailure } from '../../domain/orders/schedule-failure';
 import type { Money } from '../../domain/system/money/numbers';
 import type { Result } from '../../domain/system/results/result';
 import type { Duration } from '../../domain/system/time/duration';
@@ -91,9 +93,31 @@ export function addressView(address: Address): IAddressView {
     };
 }
 
+/** Why a scheduled or pickup order could not be priced. */
+type ScheduleOrPickupFailure =
+    ScheduleFailure | typeof PickupFailure.OneRestaurantOnly | typeof PickupFailure.NotOffered;
+
+const SCHEDULE_OR_PICKUP_FAILURES: ReadonlySet<QuoteFailure> = new Set<QuoteFailure>([
+    ScheduleFailure.NotToday,
+    ScheduleFailure.TooSoon,
+    ScheduleFailure.OutsideOpeningHours,
+    PickupFailure.OneRestaurantOnly,
+    PickupFailure.NotOffered,
+]);
+
+/**
+ * Whether a quote failed for a slot or for pickup. Today's checkout neither schedules nor picks
+ * up, so no quote it asks for fails so; their words come with those screens in I03.
+ */
+const isScheduleOrPickupFailure = (code: QuoteFailure): code is ScheduleOrPickupFailure =>
+    SCHEDULE_OR_PICKUP_FAILURES.has(code);
+
 /** Why a quote failed, in words. */
 export function quoteFailureText(code: QuoteFailure): string {
     const words = TEXT.checkout.quoteFailure;
+    if (isScheduleOrPickupFailure(code)) {
+        return words.other;
+    }
     switch (code) {
         case OrderFailure.RestaurantClosed:
             return words.closed;

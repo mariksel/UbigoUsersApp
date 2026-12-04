@@ -114,6 +114,8 @@ const MINUTES_TO: Readonly<Record<OrderStatus, number>> = {
     [OrderStatus.Delivered]: 40,
     [OrderStatus.Declined]: 2,
     [OrderStatus.Cancelled]: 1,
+    [OrderStatus.ReadyForPickup]: 26,
+    [OrderStatus.Collected]: 40,
 };
 
 /** How a test order has gone. */

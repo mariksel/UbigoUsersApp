@@ -1,4 +1,5 @@
 import { Cuisine } from '../../../domain/restaurants/cuisine';
+import { DietaryTag } from '../../../domain/restaurants/dietary-tag';
 import { Illustration } from '../../../domain/restaurants/illustration';
 import { itemWithOptions, plainItem } from './sample-items';
 import type { ISampleOptionGroupData, ISampleRestaurantData } from './sample-restaurant-data';
@@ -44,6 +45,7 @@ export const BOWL_AND_LEAF: ISampleRestaurantData = {
     closesAt: '21:00',
     preparationMinutes: 15,
     baseDeliveryFeeLek: 150,
+    priceLevel: 2,
     seededAverage: 4.6,
     seededRatingCount: 90,
     isAlwaysDeclining: false,
@@ -58,6 +60,7 @@ export const BOWL_AND_LEAF: ISampleRestaurantData = {
                         name: 'Chicken bowl',
                         description: 'Grilled chicken, roasted vegetables, hummus and tahini.',
                         priceLek: 850,
+                        dietaryTags: [DietaryTag.GlutenFree, DietaryTag.Halal],
                         illustration: Illustration.Bowl,
                     },
                     BOWL_OPTIONS,
@@ -69,6 +72,7 @@ export const BOWL_AND_LEAF: ISampleRestaurantData = {
                         description: 'Falafel, pickled red cabbage, cucumber and yogurt sauce.',
                         priceLek: 750,
                         illustration: Illustration.Bowl,
+                        dietaryTags: [DietaryTag.Vegetarian],
                     },
                     BOWL_OPTIONS,
                 ),
@@ -94,6 +98,7 @@ export const BOWL_AND_LEAF: ISampleRestaurantData = {
                     description: 'Leaves, cherry tomatoes, cucumber, seeds and lemon dressing.',
                     priceLek: 550,
                     illustration: Illustration.Salad,
+                    dietaryTags: [DietaryTag.Vegetarian, DietaryTag.Vegan, DietaryTag.GlutenFree],
                 }),
             ],
         },
@@ -106,6 +111,7 @@ export const BOWL_AND_LEAF: ISampleRestaurantData = {
                     name: 'Green smoothie',
                     description: 'Spinach, apple, banana and ginger. 0.4 L.',
                     priceLek: 400,
+                    dietaryTags: [DietaryTag.Vegetarian, DietaryTag.Vegan, DietaryTag.GlutenFree],
                     illustration: Illustration.Drink,
                 }),
                 plainItem({
@@ -113,6 +119,7 @@ export const BOWL_AND_LEAF: ISampleRestaurantData = {
                     name: 'Fresh orange juice',
                     description: 'Squeezed to order. 0.3 L.',
                     priceLek: 300,
+                    dietaryTags: [DietaryTag.Vegetarian, DietaryTag.Vegan, DietaryTag.GlutenFree],
                     illustration: Illustration.Drink,
                 }),
             ],

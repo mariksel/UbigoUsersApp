@@ -10,7 +10,9 @@ import type { ISearchResults } from '../../application-core/restaurants/search-r
 import { Clock } from '../../application-core/system/time/clock';
 import { Cuisine } from '../../domain/restaurants/cuisine';
 import { TEST_MENU, testRestaurant } from '../../domain/restaurants/menu.testing';
+import { OfferSummary } from '../../domain/restaurants/offer-summary';
 import { PublicRating } from '../../domain/restaurants/public-rating';
+import type { RestaurantKind } from '../../domain/restaurants/restaurant-kind';
 import { toAverageScore } from '../../domain/restaurants/numbers';
 import { City } from '../../domain/system/albania/city';
 import { toCount } from '../../domain/system/math/math';
@@ -112,7 +114,7 @@ export function testListing(
 ): IRestaurantListing {
     const restaurant = testRestaurant(id, id);
     const delivery = testQuote(DATA.feeLek, earliestMinutes);
-    return { restaurant, openness, rating: RATING, delivery };
+    return { restaurant, openness, rating: RATING, delivery, offers: OfferSummary.none };
 }
 
 /** Discovery with three restaurants, one closed. */
@@ -123,6 +125,7 @@ export const DISCOVERY: IDiscovery = {
         testListing('kafe-drita', CLOSED, DATA.quickestMinutes),
     ],
     categories: [Cuisine.Pizza, Cuisine.Burgers],
+    shopKinds: [],
 };
 
 /** Pizzeria Vesa's page with the test menu. */
@@ -162,11 +165,11 @@ export class StubRestaurantsApi extends RestaurantsApi {
     discovery: Result<IDiscovery, NetworkFailure> = succeed(DISCOVERY);
     results: Result<ISearchResults, NetworkFailure> = SEARCH_RESULTS;
     page: Result<IRestaurantPage, RestaurantFailure | NetworkFailure> = succeed(PAGE);
-    readonly categories: (Cuisine | null)[] = [];
+    readonly categories: (Cuisine | RestaurantKind | null)[] = [];
 
     discover(
         _place: IDeliveryPlace,
-        category: Cuisine | null,
+        category: Cuisine | RestaurantKind | null,
     ): Promise<Result<IDiscovery, NetworkFailure>> {
         this.categories.push(category);
         return Promise.resolve(this.discovery);
@@ -184,6 +187,18 @@ export class StubRestaurantsApi extends RestaurantsApi {
     ): Promise<Result<IRestaurantPage, RestaurantFailure | NetworkFailure>> {
         const isKnown = restaurantId === PAGE.restaurant.id;
         return Promise.resolve(isKnown ? this.page : FAILURES.notFound);
+    }
+
+    /** Not used by the screens yet: public reviews are shown from I03. */
+    reviews(): Promise<never> {
+        const error = new Error('Not used by these screens.');
+        return Promise.reject(error);
+    }
+
+    /** Not used by the screens yet: Ubigo's suggestions are shown from I03. */
+    ubigoSuggestions(): Promise<never> {
+        const error = new Error('Not used by these screens.');
+        return Promise.reject(error);
     }
 }
 

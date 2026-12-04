@@ -8,12 +8,13 @@ import type { IPersistedNotificationSettings } from './persisted-notification-se
 import {
     isPersistedNotificationSettings,
     SETTINGS_KEY,
+    SETTINGS_MIGRATIONS,
     SETTINGS_SCHEMA_VERSION,
 } from './persisted-notification-settings';
 
 /**
- * The device's `notification-settings` store: empty, meaning both on, until the customer changes
- * a setting, and again after a reset.
+ * The device's `notification-settings` store: empty, meaning every kind on, until the customer
+ * changes a setting, and again after a reset.
  */
 export const NOTIFICATION_SETTINGS_STORE: IStoreDefinition<IPersistedNotificationSettings> = {
     database: StorageDatabase.Device,
@@ -22,11 +23,11 @@ export const NOTIFICATION_SETTINGS_STORE: IStoreDefinition<IPersistedNotificatio
     seedVersion: 1,
     keyOf: (record) => record.key,
     seed: () => [],
-    migrations: [],
+    migrations: SETTINGS_MIGRATIONS,
     isRecord: isPersistedNotificationSettings,
 };
 
-/** Keeps the two notification settings on the device, in `ubigo-device`. */
+/** Keeps the notification settings on the device, in `ubigo-device`. */
 export class IndexedDbNotificationSettingsStore extends NotificationSettingsStore {
     private readonly store: FakeStore<IPersistedNotificationSettings>;
 
@@ -43,6 +44,8 @@ export class IndexedDbNotificationSettingsStore extends NotificationSettingsStor
         return NotificationSettings.create({
             isOrderUpdatesOn: record.isOrderUpdatesOn,
             isSupportMessagesOn: record.isSupportMessagesOn,
+            isMoneyAndMembershipOn: record.isMoneyAndMembershipOn,
+            isGroupOrdersOn: record.isGroupOrdersOn,
         });
     }
 
@@ -52,6 +55,8 @@ export class IndexedDbNotificationSettingsStore extends NotificationSettingsStor
             key: SETTINGS_KEY,
             isOrderUpdatesOn: settings.isOrderUpdatesOn,
             isSupportMessagesOn: settings.isSupportMessagesOn,
+            isMoneyAndMembershipOn: settings.isMoneyAndMembershipOn,
+            isGroupOrdersOn: settings.isGroupOrdersOn,
         });
     }
 }

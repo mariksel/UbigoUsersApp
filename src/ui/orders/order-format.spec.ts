@@ -47,6 +47,8 @@ describe("an order's words", () => {
         [OrderStatus.Preparing, BadgeTone.Soft],
         [OrderStatus.OnTheWay, BadgeTone.Soft],
         [OrderStatus.Delivered, BadgeTone.Neutral],
+        [OrderStatus.ReadyForPickup, BadgeTone.Soft],
+        [OrderStatus.Collected, BadgeTone.Neutral],
         [OrderStatus.Declined, BadgeTone.Error],
         [OrderStatus.Cancelled, BadgeTone.Error],
     ])('colour a %s badge %s', (status, tone) => {

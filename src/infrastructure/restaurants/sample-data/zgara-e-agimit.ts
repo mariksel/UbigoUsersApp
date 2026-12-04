@@ -1,3 +1,4 @@
+import { DietaryTag } from '../../../domain/restaurants/dietary-tag';
 import { Cuisine } from '../../../domain/restaurants/cuisine';
 import { Illustration } from '../../../domain/restaurants/illustration';
 import { itemWithOptions, plainItem } from './sample-items';
@@ -47,6 +48,7 @@ export const ZGARA_E_AGIMIT: ISampleRestaurantData = {
     closesAt: '23:00',
     preparationMinutes: 25,
     baseDeliveryFeeLek: 200,
+    priceLevel: 2,
     seededAverage: 4.6,
     seededRatingCount: 280,
     isAlwaysDeclining: true,
@@ -59,8 +61,10 @@ export const ZGARA_E_AGIMIT: ISampleRestaurantData = {
                     {
                         id: 'agimi-qofte',
                         name: 'Qofte',
-                        description: 'Eight grilled meatballs of beef and lamb, with onion.',
+                        description:
+                            'Eight grilled meatballs of beef and lamb, with onion and chilli.',
                         priceLek: 650,
+                        dietaryTags: [DietaryTag.Halal, DietaryTag.Spicy],
                         illustration: Illustration.Grill,
                     },
                     GRILL_OPTIONS,
@@ -69,8 +73,10 @@ export const ZGARA_E_AGIMIT: ISampleRestaurantData = {
                     {
                         id: 'agimi-chicken-skewers',
                         name: 'Chicken skewers',
-                        description: 'Two skewers of marinated chicken thigh, peppers and onion.',
+                        description:
+                            'Two skewers of chicken thigh in chilli and paprika, peppers and onion.',
                         priceLek: 700,
+                        dietaryTags: [DietaryTag.Halal, DietaryTag.Spicy],
                         illustration: Illustration.Grill,
                     },
                     GRILL_OPTIONS,
@@ -81,6 +87,7 @@ export const ZGARA_E_AGIMIT: ISampleRestaurantData = {
                         name: 'Lamb chops',
                         description: 'Four lamb chops with rosemary and sea salt.',
                         priceLek: 1300,
+                        dietaryTags: [DietaryTag.Halal, DietaryTag.GlutenFree],
                         illustration: Illustration.Grill,
                     },
                     GRILL_OPTIONS,
@@ -103,6 +110,7 @@ export const ZGARA_E_AGIMIT: ISampleRestaurantData = {
                     name: 'Tavë kosi',
                     description: 'Baked lamb and rice under a set yogurt and egg crust.',
                     priceLek: 750,
+                    dietaryTags: [DietaryTag.Halal],
                     illustration: Illustration.Stew,
                 }),
                 plainItem({
@@ -110,6 +118,7 @@ export const ZGARA_E_AGIMIT: ISampleRestaurantData = {
                     name: 'Fërgesë',
                     description: 'Peppers, tomato and gjizë cheese, baked in a clay dish.',
                     priceLek: 550,
+                    dietaryTags: [DietaryTag.Vegetarian, DietaryTag.Spicy],
                     illustration: Illustration.Stew,
                 }),
                 plainItem({

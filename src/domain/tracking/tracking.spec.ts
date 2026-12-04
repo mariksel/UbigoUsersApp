@@ -25,6 +25,7 @@ function tracked(driver: Driver | null, position: GeoPoint | null): TrackedOrder
         restaurantPosition: RESTAURANT,
         deliveryPosition: ADDRESS,
         routeAhead: List(),
+        stops: List(),
         estimatedArrivalAt: NOW,
         asOf: NOW,
     });

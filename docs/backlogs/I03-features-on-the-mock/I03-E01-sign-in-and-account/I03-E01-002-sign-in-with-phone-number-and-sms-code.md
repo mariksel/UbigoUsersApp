@@ -8,7 +8,7 @@
 | Priority | High |
 | Evidence | Approved; Planned |
 | Created | 2026-12-03 |
-| Last updated | 2026-12-03 |
+| Last updated | 2026-12-04 |
 | Completed | Not completed |
 
 ## Scope
@@ -23,6 +23,11 @@ number with no account creates one and asks for the name once.
 - A new number creates an account and asks for the first and last name.
 - A new code can be asked for after 30 seconds, counted down on screen as in the mockup
   (REQ-SIGN-8, FND-44).
+- Loading and error states are shown, and empty states where a list can be empty; when a call
+  fails, as the fake's "fail the next call" switch makes it, the customer is told and can try again
+  (FND-54).
+- The screens work at the phone and tablet sizes, meet WCAG 2.2 AA, give every control an
+  accessible name (REQ-PLAT-13), and take their words from the text catalogue.
 
 ## Dependencies
 
@@ -35,8 +40,11 @@ number with no account creates one and asks for the name once.
 - [Project foundation: FND-11](../../../design/decisions/project-foundation.md#fnd-11--launch-market)
 - [Project foundation: FND-27](../../../design/decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)
 - [Project foundation: FND-44](../../../design/decisions/project-foundation.md#fnd-44--builders-proposals-approved-at-the-i01-gate)
+- [Project foundation: FND-54](../../../design/decisions/project-foundation.md#fnd-54--the-finished-app-has-more-features-all-production-ready)
 - [Requirements: Sign-in and account](../../../design/requirements.md#sign-in-and-account)
+- [Requirements: Platforms and layout](../../../design/requirements.md#platforms-and-layout)
 
 ## Status history
 
 - 2026-12-03 — Created as Proposed.
+- 2026-12-04 — Scope updated for FND-54 (FND-98).

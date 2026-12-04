@@ -11,6 +11,14 @@
         "!src/**/*.spec.ts",
         "!src/**/*.testing.ts"
     ],
+    "ignorePatterns": [
+        "/docs",
+        "/dist",
+        "/coverage",
+        "/test-results",
+        "/playwright-report",
+        "/.playwright-mcp"
+    ],
     "reporters": ["clear-text", "progress", "html"],
     "htmlReporter": { "fileName": "reports/mutation/index.html" },
     "tempDirName": ".stryker-tmp"

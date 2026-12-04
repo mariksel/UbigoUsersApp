@@ -9,6 +9,15 @@ export const RatingFailure = {
     AlreadyRated: 'rating.alreadyRated',
     /** The comment is longer than 500 characters. */
     CommentTooLong: 'rating.commentTooLong',
+    /**
+     * The food scores are not one for each restaurant the order came from: one is missing, given
+     * twice, or for a restaurant the order is not from (FND-63).
+     */
+    RestaurantsMismatch: 'rating.restaurantsMismatch',
+    /** A delivered order's rating has no delivery score. */
+    DeliveryScoreMissing: 'rating.deliveryScoreMissing',
+    /** A pickup order's rating has a delivery score, which it cannot have (FND-100). */
+    DeliveryScoreNotAllowed: 'rating.deliveryScoreNotAllowed',
 } as const;
 
 /** One of the values of {@link RatingFailure}. */

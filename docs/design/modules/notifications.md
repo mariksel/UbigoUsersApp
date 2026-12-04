@@ -6,7 +6,7 @@ behind the home bell.
 
 ## Version and status
 
-- **Design version:** `D0.2.1`.
+- **Design version:** `D0.2.3`.
 - **Status:** The ports, the fake, the list's store and the notification centre are Implemented in
   I02
   ([I02-E04-012](../../backlogs/I02-foundations/I02-E04-fake-backend/I02-E04-012-notifications-as-in-app-banners.md));
@@ -68,6 +68,32 @@ Serves [notifications](../requirements.md#notifications).
   - The fake grants notification permission. Asking the device for it is added with the real
     provider in I05
     ([FND-35](../decisions/project-foundation.md#fnd-35--real-providers-are-chosen-in-i05)).
+- The extended features' events
+  ([FND-100](../decisions/project-foundation.md#fnd-100--rules-the-extended-features-need), U192, U193;
+  [REQ-NOT-7 and REQ-NOT-8](../requirements.md#notifications)), Implemented in the fake in
+  I02-E08; the two new switches' screen is Planned for I03:
+  - Each notifies with an in-app banner and an entry in the list: the sold-out prompt, a
+    restaurant's part declined, ready for pickup, a scheduled order accepted and a driver
+    message, which follow the order-updates setting; a problem report's outcome or refund,
+    credits received, credits expiring 30 and 7 days before, the trial ending in 2 days, a
+    renewal charged and a renewal refused, which follow a new Money and membership setting; and a
+    friend joining a group order and the host placing it, which follow a new Group orders
+    setting.
+  - For them Notifications also uses Problem Reports, Group Orders, Credits and Membership,
+    **Approved (FND-99)**
+    ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features),
+    U199).
+  - As built, the builder's call (Proposed): the order and driver events come from the Orders
+    and Support fakes, as the I02 events do. The fakes of Credits, Membership, Problem Reports
+    and Group Orders tell no one of their changes, so `FakeNewsFeed` reads their state every 5
+    seconds on the clock for the signed-in customer, over the time since it last read, kept per
+    customer in the fake backend's `news-cursors` store, so each piece of news is told once. A
+    customer's first read only starts the cursor, so the sample data's past is not told; what
+    came while no one watched is listed without a banner. A problem report notifies when its
+    refund is given; the trial reminder is not sent once the member has cancelled (U212).
+  - The settings hold four switches, the record moving to schema version 2, whose new two are
+    on by default; the notifications list's records are at schema version 2 too
+    ([persistence](../data/persistence.md#data-ownership)).
 - The notifications list
   ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list),
   [REQ-NOT-6](../requirements.md#notifications)):
@@ -110,8 +136,14 @@ Serves [notifications](../requirements.md#notifications).
 
 From the [dependency graph](README.md#dependency-graph):
 
-- **Uses:** [Orders](orders.md) (order status changes), [Support](support.md) (support replies),
-  and [System](system.md).
+- **Uses:** [Orders](orders.md) (order status changes), [Support](support.md) (support replies
+  and driver messages), and [System](system.md); with the extended features, also
+  [Problem Reports](problem-reports.md) (report outcomes and refunds),
+  [Group Orders](group-orders.md) (friends joining and the host placing),
+  [Credits](credits.md) (credits received and expiring) and [Membership](membership.md) (trial
+  ending and renewals), **Approved (FND-99)**
+  ([FND-99](../decisions/project-foundation.md#fnd-99--module-map-for-the-extended-features),
+  U199).
 - **Used by:** no other module. The banner area is part of the [UI
   shell](../ui/README.md#notification-banners).
 
@@ -119,8 +151,8 @@ From the [dependency graph](README.md#dependency-graph):
 
 | Port | What it stands for | Fake now | Real adapter |
 |---|---|---|---|
-| `PushNotifications` | The device receiving push notifications: permission, and notifications as they arrive; registering the device with the backend is added with the real provider in I05 | `FakePushNotifications`: watches the Orders and Support fakes and raises a notification for each change listed above ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)) | Decided in I05 ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now), [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)); the backend sends pushes through FCM today ([O-3](../decisions/project-foundation.md#o-3--backend-api-conventions)) |
-| `NotificationSettingsStore` | The two notification settings, on the device | `IndexedDbNotificationSettingsStore` | The same; it is device data |
+| `PushNotifications` | The device receiving push notifications: permission, and notifications as they arrive; registering the device with the backend is added with the real provider in I05 | `FakePushNotifications`: watches the Orders and Support fakes, and reads the extended features' news through `FakeNewsFeed`, and raises a notification for each change listed above ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now)) | Decided in I05 ([FND-27](../decisions/project-foundation.md#fnd-27--outside-services-are-fakes-for-now), [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)); the backend sends pushes through FCM today ([O-3](../decisions/project-foundation.md#o-3--backend-api-conventions)) |
+| `NotificationSettingsStore` | The notification settings, on the device: two in I02, four with the extended features | `IndexedDbNotificationSettingsStore` | The same; it is device data |
 | `NotificationListStore` | The list of past notifications and which are unread, on the device ([FND-40](../decisions/project-foundation.md#fnd-40--notifications-list)) | `IndexedDbNotificationListStore` | The same; it is device data |
 
 The port names and fakes are **Approved (FND-44)**. The SMS code banner
@@ -173,7 +205,7 @@ class NotificationCentre {
 | `src/domain/notifications/` | A notification, its kind and event, what it opens, whether it is read, and the settings | Implemented |
 | `src/application-core/notifications/` | The `PushNotifications`, `NotificationSettingsStore` and `NotificationListStore` ports, and the banner queue and list as pure steps | Implemented |
 | `src/application/notifications/` | `NotificationCentre`: receives notifications, decides which to show, and keeps the list | Implemented |
-| `src/infrastructure/notifications/` | `FakePushNotifications` and its rules, `IndexedDbNotificationSettingsStore`, `IndexedDbNotificationListStore`, and their persisted records | Implemented |
+| `src/infrastructure/notifications/` | `FakePushNotifications` and its rules, `FakeNewsFeed` with its rules and the `news-cursors` store, `IndexedDbNotificationSettingsStore`, `IndexedDbNotificationListStore`, and their persisted records | Implemented |
 | `src/ui/system/components/notification-banner/` | The banner, with swipe to dismiss | Implemented |
 | `src/ui/notifications/` | Read-only: the notifications list behind the bell at `/notifications`, and the profile's notification settings section | Implemented read-only; marking read and changing settings Planned for I03 |
 | `src/ui/system/text/notification-list-text.ts` | The notifications list's words, one of the text catalogue's per-module files | Implemented |

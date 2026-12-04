@@ -22,7 +22,7 @@ describe("Home's view", () => {
     });
 
     it('says when no restaurant delivers', () => {
-        const discovery = { restaurants: [], categories: [] };
+        const discovery = { restaurants: [], categories: [], shopKinds: [] };
 
         const view = homeView(discovery, null, NOW);
 
@@ -30,7 +30,11 @@ describe("Home's view", () => {
     });
 
     it('counts one restaurant in the singular', () => {
-        const discovery = { restaurants: [DISCOVERY.restaurants[0]!], categories: [] };
+        const discovery = {
+            restaurants: [DISCOVERY.restaurants[0]!],
+            categories: [],
+            shopKinds: [],
+        };
 
         const view = homeView(discovery, null, NOW);
 

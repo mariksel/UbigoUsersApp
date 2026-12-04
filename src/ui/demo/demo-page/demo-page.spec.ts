@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -15,7 +16,22 @@ import type { OrderId } from '../../../domain/system/ids/order-id';
 import { toOrderId } from '../../../domain/system/ids/order-id';
 import { fail, succeed } from '../../../domain/system/results/result';
 import { AppReload } from '../../system/app-reload';
+import { Button } from '../../system/components/button/button';
+import { Chip } from '../../system/components/chip/chip';
 import { DemoPage } from './demo-page';
+
+/** The controls for the extended features, left out: they have their own tests. */
+@Component({
+    selector: 'app-demo-features',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: '',
+})
+class NoDemoFeatures {
+    readonly orderId = input<OrderId | undefined>(undefined);
+    readonly revision = input(0);
+    readonly orderChanged = output();
+    readonly said = output<string>();
+}
 
 /** A reload that only counts itself, as the browser's would end the test. */
 class CountingReload extends AppReload {
@@ -113,6 +129,7 @@ async function renderPage(): Promise<{
             { provide: AppReload, useClass: CountingReload },
         ],
     });
+    TestBed.overrideComponent(DemoPage, { set: { imports: [Button, Chip, NoDemoFeatures] } });
     const fixture = TestBed.createComponent(DemoPage);
     await settled(fixture);
     const element = fixture.nativeElement as HTMLElement;

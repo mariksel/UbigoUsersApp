@@ -68,6 +68,10 @@ function statusWords(status: OrderStatus): string {
             return 'declined';
         case OrderStatus.Cancelled:
             return 'cancelled';
+        case OrderStatus.ReadyForPickup:
+            return 'ready for pickup';
+        case OrderStatus.Collected:
+            return 'collected';
         default:
             return unreachable(status);
     }

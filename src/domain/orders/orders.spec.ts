@@ -29,6 +29,8 @@ describe("an order's status", () => {
         [OrderStatus.Delivered, false],
         [OrderStatus.Declined, false],
         [OrderStatus.Cancelled, false],
+        [OrderStatus.ReadyForPickup, true],
+        [OrderStatus.Collected, false],
     ])('%s is active: %s', (status, isExpected) => {
         const isActive = isActiveStatus(status);
 
@@ -37,7 +39,7 @@ describe("an order's status", () => {
         expect(isEnding).toBe(!isExpected);
     });
 
-    it('has six codes, as the requirements label them', () => {
+    it('has the six codes the requirements label, then the two of pickup', () => {
         const codes = ORDER_STATUSES;
 
         expect(codes).toEqual([
@@ -47,6 +49,8 @@ describe("an order's status", () => {
             'delivered',
             'declined',
             'cancelled',
+            'readyForPickup',
+            'collected',
         ]);
     });
 
@@ -168,6 +172,7 @@ describe('an order line', () => {
             price: lek(950),
             options: List([MEDIUM, OLIVES]),
             quantity: toCount(2),
+            isAgeRestricted: false,
         });
 
         const prices = [line.unitPrice(), line.linePrice()];
@@ -186,6 +191,7 @@ describe('an order line', () => {
             price: lek(950),
             options: List(options),
             quantity: toCount(quantity),
+            isAgeRestricted: false,
         };
 
         const making = (): OrderLine => OrderLine.create(fields);

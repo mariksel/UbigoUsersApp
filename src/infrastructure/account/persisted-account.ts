@@ -49,6 +49,36 @@ const DEMO_ACCOUNT: IPersistedAccount = {
     sessionIds: [],
 };
 
+/**
+ * The demo customer's sample friends (I02-E08-026), each with an account, as a friend needs to
+ * join a group order (FND-75): Demo's controls have them join and add items, and one of them
+ * bought the sample gift cards. Their names and numbers are obviously dummy (FND-94).
+ */
+export const SampleFriendId = {
+    Ana: toCustomerId('sample-friend-ana'),
+    Besnik: toCustomerId('sample-friend-besnik'),
+} as const;
+
+/** A sample friend's account, made with the demo customer's, with no session. */
+const friendAccount = (
+    customerId: CustomerId,
+    firstName: string,
+    phone: string,
+): IPersistedAccount => ({
+    schemaVersion: ACCOUNT_SCHEMA_VERSION,
+    customerId,
+    phoneNumber: phone,
+    firstName,
+    lastName: 'Demo',
+    createdAt: '2026-11-01T09:00:00.000Z',
+    sessionIds: [],
+});
+
+const SAMPLE_FRIENDS: readonly IPersistedAccount[] = [
+    friendAccount(SampleFriendId.Ana, 'Ana', '+355690000002'),
+    friendAccount(SampleFriendId.Besnik, 'Besnik', '+355690000003'),
+];
+
 const isText = (value: unknown): value is string => typeof value === 'string';
 
 /** Whether a stored name is a name, or null, as the profile takes it. */
@@ -77,15 +107,15 @@ function isPersistedAccount(value: unknown): value is IPersistedAccount {
 
 /**
  * The fake backend's `accounts` store (docs/design/data/persistence.md#data-ownership): each
- * customer's account and profile, seeded with the demo customer.
+ * customer's account and profile, seeded with the demo customer and the sample friends.
  */
 export const ACCOUNTS_STORE: IStoreDefinition<IPersistedAccount> = {
     database: StorageDatabase.FakeBackend,
     name: 'accounts',
     schemaVersion: ACCOUNT_SCHEMA_VERSION,
-    seedVersion: 1,
+    seedVersion: 2,
     keyOf: (account) => account.customerId,
-    seed: () => [DEMO_ACCOUNT],
+    seed: () => [DEMO_ACCOUNT, ...SAMPLE_FRIENDS],
     migrations: [],
     isRecord: isPersistedAccount,
 };

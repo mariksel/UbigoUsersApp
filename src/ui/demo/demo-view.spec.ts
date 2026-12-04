@@ -102,7 +102,10 @@ describe('the order chosen after the list changes', () => {
 describe('the message after a control', () => {
     it.each([
         [succeed(undefined), 'Done: Advance.'],
-        [fail('order.notFound'), 'Advance failed (order.notFound).'],
+        [
+            fail('order.notFound'),
+            'Advance failed. There is no such order for the signed-in customer (order.notFound).',
+        ],
     ])('says what %o came to', (outcome, message) => {
         const said = outcomeMessage('Advance', outcome);
 
@@ -111,7 +114,7 @@ describe('the message after a control', () => {
 
     it.each([
         [succeed(undefined), 'The cart is empty.'],
-        [fail('storage.full'), 'Empty the cart failed (storage.full).'],
+        [fail('storage.full'), 'Empty the cart failed. The fake refused it (storage.full).'],
     ])('says what %o came to in the control’s own words', (outcome, message) => {
         const said = outcomeMessage('Empty the cart', outcome, 'The cart is empty.');
 
@@ -129,7 +132,10 @@ describe('the message after placing the sample order', () => {
             fail('restaurant.closed'),
             'Pizzeria Vesa is closed now, so no sample order was placed. Try again while it is open.',
         ],
-        [fail('network.unavailable'), 'Place a sample order failed (network.unavailable).'],
+        [
+            fail('network.unavailable'),
+            'Place a sample order failed. The fake backend could not be reached (network.unavailable).',
+        ],
     ])('says what %o came to', (outcome, message) => {
         const said = sampleOrderMessage(outcome);
 

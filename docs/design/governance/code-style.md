@@ -215,15 +215,29 @@ I02 gate onward, every stage gate needs it to pass
 | Step | Script | What it runs |
 | --- | --- | --- |
 | 1. Public-safety scan | `check:public-safety` | `scripts/check-public-safety.mjs`, on every file git would publish |
-| 2. Format check | `check:format` | Prettier: `prettier --check .` |
-| 3. Style lint | `check:styles` | Stylelint on `src/**/*.css` |
-| 4. Lint | `lint` | ESLint: `eslint .` |
-| 5. Architecture checks | `check:architecture` | dependency-cruiser, then the framework-free core type check: `tsc -p tsconfig.core.json` |
-| 6. Type check | `check:types` | The Angular compiler's type check: `ngc -p tsconfig.spec.json --noEmit` |
-| 7. Unit tests with coverage | `test:coverage` | Vitest's core, UI and tools projects, failing below 95% of lines, 90% of branches or 90% of functions |
-| 8. End-to-end tests | `test:e2e` | Playwright in Chromium at 390 × 844, 1366 × 1024 and 1440 × 900, against a production build |
+| 2. Offline scan | `check:offline` | `scripts/check-offline.mjs`, failing on a remote URL in `src/`, `public/`, `e2e/`, `index.html` or the build and test configs; it allows loopback addresses, XML namespace names, licence texts and comments ([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)) |
+| 3. Licence audit | `check:licences` | `scripts/check-licences.mjs`, failing on a GPL, LGPL, AGPL, EPL, EUPL, CDDL, CC-BY-SA or SSPL licence in any installed package, with reviewed exceptions in `scripts/licence-exceptions.json`; it reports bundled fonts apart ([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)) |
+| 4. Format check | `check:format` | Prettier: `prettier --check .` |
+| 5. Style lint | `check:styles` | Stylelint on `src/**/*.css` |
+| 6. Lint | `lint` | ESLint: `eslint .` |
+| 7. Architecture checks | `check:architecture` | dependency-cruiser, then the framework-free core type check: `tsc -p tsconfig.core.json` |
+| 8. Type check | `check:types` | The Angular compiler's type check: `ngc -p tsconfig.spec.json --noEmit` |
+| 9. Unit tests with coverage | `test:coverage` | Vitest's core, UI and tools projects, failing below 95% of lines, 90% of branches or 90% of functions |
+| 10. End-to-end tests | `test:e2e` | Playwright in Chromium at 390 × 844, 1366 × 1024 and 1440 × 900, against a production build |
 
-Mutation testing is not part of it: `npm run test:mutation` runs Stryker on demand.
+Mutation testing is not part of it: `npm run test:mutation` runs Stryker on demand, and
+`npm run test:mutation:background` starts it detached, for a run longer than the devbox's 20
+minutes a command; `npm run test:mutation:status` reports on it. The repository's
+[README](../../../README.md#long-jobs) describes both.
+
+Nor is the version report, since it needs the npm registry: `npm run report:versions` runs
+`scripts/report-versions.mjs`. It lists each direct dependency, or with `--all` each installed
+version, with its publish date and `engines.node` range. It fails when a range leaves out Node
+22.21.0, a direct dependency is not pinned exactly, or a version was published less than 21 days
+before the date it was pinned
+([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment),
+[FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)). The
+[README](../../../README.md#checking-the-pinned-versions) gives its options.
 
 ## Considered and not adopted
 

@@ -6,10 +6,12 @@ overview](../system/overview.md) and the [requirements](../requirements.md).
 
 ## Version and status
 
-- **Architecture version:** `A0.2.1`.
+- **Architecture version:** `A0.2.3`.
 - **Status:** Approved for the stack and style in
   [FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style) and
-  [FND-31](../decisions/project-foundation.md#fnd-31--package-versions), for the platforms in
+  [FND-31](../decisions/project-foundation.md#fnd-31--package-versions), with the devbox
+  versions of [FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)
+  until I03 is complete, for the platforms in
   [FND-1](../decisions/project-foundation.md#fnd-1--product-and-platforms),
   [FND-32](../decisions/project-foundation.md#fnd-32--supported-browsers-and-devices-for-now) and
   [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative),
@@ -38,21 +40,28 @@ map](../modules/README.md).
 
 ## Stack
 
-Versions are pinned exactly, matching DeliveriesSimulator
-([FND-31](../decisions/project-foundation.md#fnd-31--package-versions)). Upgrades come later.
+Versions are pinned exactly. They matched DeliveriesSimulator
+([FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) until the devbox required
+Node 22.21 and packages at least three weeks old
+([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment)).
+Until I03 is complete the project uses the devbox set
+([FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)), which
+amends FND-31: Angular 21 in place of 22, with the older TypeScript, Vitest, jsdom, Playwright and
+lint plugins that go with it. The lockfile is generated under Node 22.21. The return to Angular 22
+comes after I03.
 
 | Part | Choice | Version | Status |
 |---|---|---|---|
-| Language | TypeScript | 6.0.3 | Approved ([FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
-| Runtime for tools | Node | 26 or later, as DeliveriesSimulator's `engines` field | Approved ([FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
-| Framework | Angular: standalone components, OnPush, signals, `inject()`, built-in control flow, zoneless | 22.2.4 | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
-| Components | Angular CDK only, no Angular Material; hand-written components | 22.2.6 | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
+| Language | TypeScript | 5.9.3 | Approved ([FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox), amending [FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
+| Runtime for tools | Node | 22.21 or later: `engines` is `>=22.21.0`, and `.nvmrc` names 22.21.0 | Approved ([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment), [FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)) |
+| Framework | Angular: standalone components, OnPush, signals, `inject()`, built-in control flow, zoneless | 21.2.26, with `@angular/build` 21.2.30 | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)) |
+| Components | Angular CDK only, no Angular Material; hand-written components | 21.2.14 | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)) |
 | Data and streams | Immutable.js and RxJS; no NgRx or other state library | 5.1.9 and 7.8.2 | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
 | Build | Vite with the Analog Angular plugin, not the Angular CLI | Vite 8.3.5, `@analogjs/vite-plugin-angular` 2.9.5 | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
-| Unit and component tests | Vitest, with jsdom for components; coverage 95/90/90 as DeliveriesSimulator | 5.1.0 | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
-| End-to-end tests | Playwright, Chromium only, at phone, tablet and desktop sizes | 1.64.1 | Approved ([FND-31](../decisions/project-foundation.md#fnd-31--package-versions), [FND-32](../decisions/project-foundation.md#fnd-32--supported-browsers-and-devices-for-now)) |
+| Unit and component tests | Vitest, with jsdom for components; coverage 95/90/90 as DeliveriesSimulator | Vitest and its coverage 4.1.12, jsdom 29.1.1 | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)) |
+| End-to-end tests | Playwright, Chromium only, at phone, tablet and desktop sizes, driving the Chrome installed on the machine (the `chrome` channel), since the devbox has no internet (U171) | 1.56.1 | Approved ([FND-94](../decisions/project-foundation.md#fnd-94--the-software-must-be-developable-in-the-devbox-environment), [FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox), [FND-32](../decisions/project-foundation.md#fnd-32--supported-browsers-and-devices-for-now)) |
 | Mutation tests | Stryker, on the pure core, on demand | 10.1.1 | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
-| Checks | Prettier, Stylelint, ESLint with functional, jsdoc and Angular rules, dependency-cruiser, the core type check, the public-safety check | As DeliveriesSimulator | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
+| Checks | Prettier, Stylelint, ESLint with functional, jsdoc and Angular rules, dependency-cruiser, the core type check, the public-safety check | As DeliveriesSimulator, except angular-eslint 21.4.0, eslint-plugin-jsdoc 63.3.3 and `@vitest/eslint-plugin` 1.6.27; without the `prefer-style-binding` rule, which angular-eslint 21 lacks | Approved ([FND-2](../decisions/project-foundation.md#fnd-2--stack-and-architecture-style), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions), [FND-101](../decisions/project-foundation.md#fnd-101--package-versions-for-the-devbox)) |
 | Storage | IndexedDB, tested with `fake-indexeddb` | 6.2.6 for the test package | Approved ([FND-30](../decisions/project-foundation.md#fnd-30--fake-backend-state-is-kept-on-the-device), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions)) |
 | Native shell | Capacitor, with Android and iOS projects for `io.ubigo.app`, store name "Ubigo" | 9.0.0 | Planned for I05 ([FND-24](../decisions/project-foundation.md#fnd-24--app-identity), [FND-31](../decisions/project-foundation.md#fnd-31--package-versions), [FND-33](../decisions/project-foundation.md#fnd-33--native-work-moves-to-the-release-initiative)) |
 

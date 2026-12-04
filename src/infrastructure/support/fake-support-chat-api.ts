@@ -17,10 +17,9 @@ import type { Scheduler } from '../../application-core/system/time/scheduler';
 import type { IWakeUp } from '../../application-core/system/time/wake-up';
 import type { CustomerId } from '../../domain/account/customer-id';
 import type { IChatMessage } from '../../domain/support/chat-message';
-import { Conversation } from '../../domain/support/conversation';
+import type { Conversation } from '../../domain/support/conversation';
 import type { ConversationId } from '../../domain/support/conversation-id';
 import { MessageAuthor } from '../../domain/support/message-author';
-import type { IOutgoingMessage } from '../../domain/support/outgoing-message';
 import type { MessageId } from '../../domain/support/message-id';
 import { checkMessageText } from '../../domain/support/message-text';
 import { SupportFailure } from '../../domain/support/support-failure';
@@ -38,6 +37,7 @@ import type { IOrderContext } from './auto-reply-rules';
 import { autoReplyTo } from './auto-reply-rules';
 import type { IChat } from './chat';
 import {
+    conversationOf,
     hasCustomerWritten,
     isChatAbout,
     messageWithKey,
@@ -50,18 +50,6 @@ import {
 } from './chat-rules';
 import { CHATS_STORE, fromPersistedChat, toPersistedChat } from './chats-store';
 import type { IPersistedChat } from './persisted-chat';
-
-/** A conversation as the app sees it, its messages oldest first. */
-function conversationOf(chat: IChat): Conversation {
-    const messages = chat.messages.sortBy((message) => message.sentAt.epochMilliseconds);
-    const outbox = List<IOutgoingMessage>();
-    return Conversation.create({
-        id: chat.conversationId,
-        orderId: chat.orderId,
-        messages,
-        outbox,
-    });
-}
 
 /** The replies one chat sent, and whose chat it is. */
 interface ISentReplies {

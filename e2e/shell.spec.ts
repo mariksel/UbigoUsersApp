@@ -128,6 +128,10 @@ test.describe('on a tablet or the web', () => {
         await page.setViewportSize({ width: 1920, height: 1080 });
         await page.goto('/');
 
+        // Until Angular starts the app, its empty host element is inline and has no size; the
+        // side navigation shows once the shell is drawn.
+        const nav = mainNav(page);
+        await expect(nav).toBeVisible();
         const shell = page.locator('app-root');
         const box = await shell.boundingBox();
         expect(box!.width).toBe(CONTENT_MAX);

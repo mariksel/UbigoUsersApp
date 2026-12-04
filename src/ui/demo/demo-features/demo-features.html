@@ -1,0 +1,486 @@
+<section class="group" aria-labelledby="demo-sample-orders">
+    <h2 class="group-title" id="demo-sample-orders">{{ text.sampleOrdersHeading }}</h2>
+    <div class="row">
+        @for (kind of sampleOrderKinds; track kind) {
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="isBusy()"
+            (click)="placeSampleOrderOf(kind)"
+        >
+            {{ text.placeSampleOrderOf[kind] }}
+        </button>
+        }
+    </div>
+    <p class="note">{{ text.sampleOrdersNote }}</p>
+</section>
+
+<section class="group" aria-labelledby="demo-chosen-order">
+    <h2 class="group-title" id="demo-chosen-order">{{ text.orderHeading }}</h2>
+    <p class="note">{{ text.orderNote }}</p>
+    @if (hasOrder()) {
+    <p class="note">{{ partsLine() }}</p>
+    @if (partRows().length > 1) {
+    <ul class="list">
+        @for (part of partRows(); track part.restaurantId) {
+        <li class="item">
+            <span class="item-text">{{ part.restaurantName }}</span>
+            <div class="row">
+                <button
+                    type="button"
+                    appButton
+                    [variant]="secondary"
+                    [disabled]="isBusy()"
+                    [attr.aria-label]="text.acceptPartLabel(part.restaurantName)"
+                    (click)="answerPart(part.restaurantId, true)"
+                >
+                    {{ text.acceptPart }}
+                </button>
+                <button
+                    type="button"
+                    appButton
+                    [variant]="outline"
+                    [disabled]="isBusy()"
+                    [attr.aria-label]="text.declinePartLabel(part.restaurantName)"
+                    (click)="answerPart(part.restaurantId, false)"
+                >
+                    {{ text.declinePart }}
+                </button>
+            </div>
+        </li>
+        }
+    </ul>
+    } }
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="!hasOrder() || isBusy()"
+            (click)="delayDelivery()"
+        >
+            {{ text.delayDelivery }}
+        </button>
+    </div>
+    <div class="row">
+        <app-text-field
+            class="field"
+            [label]="text.soldOutLine"
+            [help]="text.soldOutLineHelp"
+            [value]="soldOutLine()"
+            (valueChange)="soldOutLine.set($event)"
+        />
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="!hasOrder() || !isLineValid() || isBusy()"
+            (click)="raiseSoldOut()"
+        >
+            {{ text.raiseSoldOut }}
+        </button>
+    </div>
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="!hasOrder() || isBusy()"
+            (click)="markCollected()"
+        >
+            {{ text.markCollected }}
+        </button>
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="!hasOrder() || isBusy()"
+            (click)="failIdCheck()"
+        >
+            {{ text.failIdCheck }}
+        </button>
+    </div>
+    <div class="row">
+        <app-text-field
+            class="field is-wide"
+            [label]="text.driverText"
+            [value]="driverText()"
+            (valueChange)="driverText.set($event)"
+        />
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="!hasOrder() || isBusy()"
+            (click)="sendDriverMessage()"
+        >
+            {{ text.sendDriverMessage }}
+        </button>
+    </div>
+</section>
+
+<section class="group" aria-labelledby="demo-money">
+    <h2 class="group-title" id="demo-money">{{ text.moneyHeading }}</h2>
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="isBusy()"
+            (click)="refuseNextCharge()"
+        >
+            {{ text.refuseNextCharge }}
+        </button>
+    </div>
+    @if (refundRows().length === 0) {
+    <p class="note">{{ text.noRefunds }}</p>
+    } @else {
+    <ul class="list">
+        @for (refund of refundRows(); track refund.id) {
+        <li class="item">
+            <span class="item-text">{{ refund.label }}</span>
+            <button
+                type="button"
+                appButton
+                [variant]="secondary"
+                [disabled]="isBusy()"
+                [attr.aria-label]="text.arriveRefundLabel(refund.label)"
+                (click)="arriveRefundNow(refund.id)"
+            >
+                {{ text.arriveRefund }}
+            </button>
+        </li>
+        }
+    </ul>
+    }
+    <p class="note">{{ membershipLine() }}</p>
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="isBusy()"
+            (click)="startMembership()"
+        >
+            {{ text.startMembership }}
+        </button>
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="isBusy()"
+            (click)="renewMembershipNow()"
+        >
+            {{ text.renewMembershipNow }}
+        </button>
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="isBusy()"
+            (click)="endMembership()"
+        >
+            {{ text.endMembership }}
+        </button>
+    </div>
+</section>
+
+<section class="group" aria-labelledby="demo-credits">
+    <h2 class="group-title" id="demo-credits">{{ text.creditsHeading }}</h2>
+    @if (grantRows().length === 0) {
+    <p class="note">{{ text.noGrants }}</p>
+    } @else {
+    <ul class="list">
+        @for (grant of grantRows(); track grant.id) {
+        <li class="item">
+            <span class="item-text">{{ grant.label }}</span>
+            <button
+                type="button"
+                appButton
+                [variant]="outline"
+                [disabled]="isBusy()"
+                [attr.aria-label]="text.expireGrantLabel(grant.label)"
+                (click)="expireGrant(grant.id)"
+            >
+                {{ text.expireGrant }}
+            </button>
+        </li>
+        }
+    </ul>
+    }
+    <div class="row">
+        <app-text-field
+            class="field"
+            [label]="text.goodwillAmount"
+            [value]="goodwillAmount()"
+            [error]="isAmountValid() ? '' : text.amountInvalid"
+            (valueChange)="goodwillAmount.set($event)"
+        />
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="!isAmountValid() || isBusy()"
+            (click)="grantGoodwill()"
+        >
+            {{ text.grantGoodwill }}
+        </button>
+    </div>
+</section>
+
+<section class="group" aria-labelledby="demo-promotions">
+    <h2 class="group-title" id="demo-promotions">{{ text.promotionsHeading }}</h2>
+    <div class="row">
+        <label class="select">
+            <span class="select-label">{{ text.promoCode }}</span>
+            <select class="control" (change)="chooseCode($event)">
+                @for (code of codes; track code.value) {
+                <option [value]="code.value" [selected]="code.value === chosenCode()">
+                    {{ code.label }}
+                </option>
+                }
+            </select>
+        </label>
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="isBusy()"
+            (click)="addCodeToWallet()"
+        >
+            {{ text.addCodeToWallet }}
+        </button>
+    </div>
+    <div class="row">
+        <label class="select">
+            <span class="select-label">{{ text.stampCard }}</span>
+            <select class="control" (change)="chooseStampCard($event)">
+                @for (card of stampCards; track card.value) {
+                <option [value]="card.value" [selected]="card.value === chosenStampCard()">
+                    {{ card.label }}
+                </option>
+                }
+            </select>
+        </label>
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="isBusy()"
+            (click)="addStamp()"
+        >
+            {{ text.addStamp }}
+        </button>
+    </div>
+</section>
+
+<section class="group" aria-labelledby="demo-restaurants">
+    <h2 class="group-title" id="demo-restaurants">{{ text.restaurantsHeading }}</h2>
+    <div class="row is-centred">
+        <button
+            type="button"
+            appSwitch
+            [isOn]="areShopsIncluded()"
+            [disabled]="isBusy()"
+            [attr.aria-label]="text.includeShops"
+            (click)="includeShops()"
+        ></button>
+        <span aria-hidden="true">{{ text.includeShops }}</span>
+    </div>
+    <p class="note">{{ text.shopsNote }}</p>
+    <div class="row">
+        <label class="select">
+            <span class="select-label">{{ text.warehouse }}</span>
+            <select class="control" (change)="chooseWarehouse($event)">
+                @for (warehouse of warehouseChoices(); track warehouse.value) {
+                <option
+                    [value]="warehouse.value"
+                    [selected]="warehouse.value === chosenWarehouse()"
+                >
+                    {{ warehouse.label }}
+                </option>
+                }
+            </select>
+        </label>
+        <label class="select">
+            <span class="select-label">{{ text.product }}</span>
+            <select class="control" (change)="chooseProduct($event)">
+                @for (product of products; track product.value) {
+                <option [value]="product.value" [selected]="product.value === chosenProduct()">
+                    {{ product.label }}
+                </option>
+                }
+            </select>
+        </label>
+    </div>
+    <p class="note">{{ stockLine() }}</p>
+    <div class="row">
+        <app-text-field
+            class="field"
+            [label]="text.quantity"
+            [value]="quantity()"
+            [error]="isQuantityValid() ? '' : text.quantityInvalid"
+            (valueChange)="quantity.set($event)"
+        />
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="!isQuantityValid() || isBusy()"
+            (click)="setStock()"
+        >
+            {{ text.setStock }}
+        </button>
+        <button
+            type="button"
+            appButton
+            [variant]="outline"
+            [disabled]="isBusy()"
+            (click)="emptyStock()"
+        >
+            {{ text.emptyStock }}
+        </button>
+    </div>
+    <h3 class="subgroup-title">{{ text.reviewsHeading }}</h3>
+    @if (reviewRows().length === 0) {
+    <p class="note">{{ text.noReviews }}</p>
+    } @else {
+    <ul class="list">
+        @for (review of reviewRows(); track review.id) {
+        <li class="item is-stacked">
+            <span class="item-text">{{ review.label }}</span>
+            @if (review.replyLine !== '') {
+            <span class="note">{{ review.replyLine }}</span>
+            }
+            <div class="row">
+                <app-text-field
+                    class="field is-wide"
+                    [label]="text.replyText"
+                    [value]="replyTo(review.id)"
+                    (valueChange)="writeReply(review.id, $event)"
+                />
+                <button
+                    type="button"
+                    appButton
+                    [variant]="secondary"
+                    [disabled]="isBusy()"
+                    [attr.aria-label]="text.replyLabel(review.label)"
+                    (click)="reply(review.id)"
+                >
+                    {{ text.reply }}
+                </button>
+                <button
+                    type="button"
+                    appButton
+                    [variant]="outline"
+                    [disabled]="isBusy()"
+                    [attr.aria-label]="text.hideLabel(review.label)"
+                    (click)="hide(review.id)"
+                >
+                    {{ text.hide }}
+                </button>
+            </div>
+        </li>
+        }
+    </ul>
+    }
+</section>
+
+<section class="group" aria-labelledby="demo-group">
+    <h2 class="group-title" id="demo-group">{{ text.groupHeading }}</h2>
+    <p class="note">{{ groupOrderLine() }}</p>
+    <div class="row">
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="!hasGroupOrder() || isBusy()"
+            (click)="friendJoins()"
+        >
+            {{ text.friendJoins }}
+        </button>
+        <button
+            type="button"
+            appButton
+            [variant]="secondary"
+            [disabled]="!hasGroupOrder() || isBusy()"
+            (click)="friendAddsItem()"
+        >
+            {{ text.friendAddsItem }}
+        </button>
+    </div>
+    <h3 class="subgroup-title">{{ text.friendLinesHeading }}</h3>
+    @if (friendLineRows().length === 0) {
+    <p class="note">{{ text.noFriendLines }}</p>
+    } @else {
+    <ul class="list">
+        @for (line of friendLineRows(); track line.key) {
+        <li class="item is-stacked">
+            <span class="item-text">{{ line.label }}</span>
+            <div class="row">
+                <app-text-field
+                    class="field"
+                    [label]="text.lineQuantityLabel(line.label)"
+                    [value]="quantityOf(line.key, line.quantity)"
+                    (valueChange)="writeQuantity(line.key, $event)"
+                />
+                <button
+                    type="button"
+                    appButton
+                    [variant]="secondary"
+                    [disabled]="isBusy()"
+                    [attr.aria-label]="text.changeQuantityLabel(line.label)"
+                    (click)="friendChangesQuantity(line.key, line.quantity)"
+                >
+                    {{ text.changeQuantity }}
+                </button>
+                <button
+                    type="button"
+                    appButton
+                    [variant]="outline"
+                    [disabled]="isBusy()"
+                    [attr.aria-label]="text.removeLineLabel(line.label)"
+                    (click)="friendRemovesLine(line.key)"
+                >
+                    {{ text.removeLine }}
+                </button>
+            </div>
+        </li>
+        }
+    </ul>
+    }
+</section>
+
+<section class="group" aria-labelledby="demo-reports">
+    <h2 class="group-title" id="demo-reports">{{ text.reportsHeading }}</h2>
+    @if (reportRows().length === 0) {
+    <p class="note">{{ text.noReports }}</p>
+    } @else {
+    <ul class="list">
+        @for (report of reportRows(); track report.id) {
+        <li class="item is-stacked">
+            <span class="item-text">{{ report.label }}</span>
+            <div class="row">
+                <app-text-field
+                    class="field"
+                    [label]="text.refundAmount"
+                    [value]="refundFor(report.id, report.fullRefund)"
+                    (valueChange)="writeRefund(report.id, $event)"
+                />
+                <button
+                    type="button"
+                    appButton
+                    [variant]="secondary"
+                    [disabled]="isBusy()"
+                    [attr.aria-label]="text.approveRefundLabel(report.label)"
+                    (click)="approveRefund(report.id, report.fullRefund)"
+                >
+                    {{ text.approveRefund }}
+                </button>
+            </div>
+        </li>
+        }
+    </ul>
+    }
+</section>

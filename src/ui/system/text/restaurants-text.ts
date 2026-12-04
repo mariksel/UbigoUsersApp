@@ -24,6 +24,7 @@ export const RESTAURANTS_TEXT = {
     separator: ' · ',
     openness: {
         openUntil: (time: string): string => `Open until ${time}`,
+        openAroundTheClock: 'Open 24 hours',
         opensAt: (time: string): string => `Opens at ${time}`,
         opensTomorrowAt: (time: string): string => `Opens tomorrow at ${time}`,
         closedUntil: (opening: string): string => `Closed · ${opening}`,

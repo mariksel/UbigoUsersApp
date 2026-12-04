@@ -45,6 +45,8 @@ const STEP_OF: Readonly<Record<OrderStatus, number>> = {
     [OrderStatus.Delivered]: 5,
     [OrderStatus.Declined]: 1,
     [OrderStatus.Cancelled]: 1,
+    [OrderStatus.ReadyForPickup]: 3,
+    [OrderStatus.Collected]: 5,
 };
 
 function stateOf(index: number, current: number): StepState {

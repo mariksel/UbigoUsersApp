@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { toStars } from '../../domain/restaurants/numbers';
-import { RatingTally } from '../../domain/restaurants/rating-tally';
+import { RatingChanges } from '../../domain/restaurants/rating-changes';
 import type { ITestFakeBackend } from '../system/fake-backend/fake-backend.testing';
 import { testFakeBackend } from '../system/fake-backend/fake-backend.testing';
-import { FakeRatingTallies } from './fake-rating-tallies';
+import { FakeRatingTallies, RATING_TALLIES_STORE } from './fake-rating-tallies';
 import { isPersistedRatingTally } from './persisted-rating-tally';
+import { upgradedRecord } from '../system/fake-backend/record-upgrade';
 import { SampleRestaurantId } from './sample-restaurants';
 
 const VESA = SampleRestaurantId.PizzeriaVesa;
@@ -34,7 +35,7 @@ describe('the rating tallies', () => {
         const vesa = await tallies.tallyOf(VESA);
         const all = await tallies.allTallies();
 
-        expect(vesa).toBe(RatingTally.none);
+        expect(vesa).toBe(RatingChanges.none);
         expect(all.size).toBe(0);
     });
 
@@ -51,10 +52,10 @@ describe('the rating tallies', () => {
 
         const vesa = await tallies.tallyOf(VESA);
         const all = await tallies.allTallies();
-        expect(afterTwo).toMatchObject({ ratingCount: 2, starSum: 7 });
-        expect(vesa).toMatchObject({ ratingCount: 2, starSum: 7 });
+        expect(afterTwo.added).toMatchObject({ ratingCount: 2, starSum: 7 });
+        expect(vesa.added).toMatchObject({ ratingCount: 2, starSum: 7 });
         const lulja = all.get(LULJA);
-        expect(lulja).toMatchObject({ ratingCount: 1, starSum: 4 });
+        expect(lulja?.added).toMatchObject({ ratingCount: 1, starSum: 4 });
     });
 
     it('survive reloading the app, and go on a reset', async () => {
@@ -70,32 +71,61 @@ describe('the rating tallies', () => {
         await second.backend.reset();
         const afterReset = await reloaded.tallyOf(VESA);
 
-        expect(kept).toMatchObject({ ratingCount: 1, starSum: 5 });
-        expect(afterReset).toBe(RatingTally.none);
+        expect(kept.added).toMatchObject({ ratingCount: 1, starSum: 5 });
+        expect(afterReset).toBe(RatingChanges.none);
+    });
+
+    it('take back an old score and add a new one, as a review changes its stars (U221)', async () => {
+        const { backend } = backendFor();
+        const tallies = new FakeRatingTallies(backend);
+        const five = toStars(5);
+        const two = toStars(2);
+        await tallies.addFoodScore(VESA, five);
+
+        const changed = await tallies.changeFoodScore(VESA, five, two);
+        const withdrawn = await tallies.withdrawFoodScore(VESA, two);
+
+        expect(changed.added).toMatchObject({ ratingCount: 2, starSum: 7 });
+        expect(changed.withdrawn).toMatchObject({ ratingCount: 1, starSum: 5 });
+        expect(withdrawn.withdrawn).toMatchObject({ ratingCount: 2, starSum: 7 });
+    });
+});
+
+/** A stored tally, with any fields changed. */
+const stored = (changes: Readonly<Record<string, unknown>>): Record<string, unknown> => ({
+    schemaVersion: 2,
+    restaurantId: 'kafe-drita',
+    ratingCount: 2,
+    starSum: 9,
+    withdrawnCount: 1,
+    withdrawnStarSum: 4,
+    ...changes,
+});
+
+describe('a stored tally', () => {
+    it('reads a version 1 tally as one with no scores taken back (U221)', () => {
+        const versionOne = {
+            schemaVersion: 1,
+            restaurantId: 'kafe-drita',
+            ratingCount: 2,
+            starSum: 9,
+        };
+
+        const upgraded = upgradedRecord(versionOne, RATING_TALLIES_STORE);
+
+        const expected = stored({ withdrawnCount: 0, withdrawnStarSum: 0 });
+        expect(upgraded).toEqual({ record: expected, wasMigrated: true });
     });
 
     it.each<[string, unknown, boolean]>([
-        [
-            'a tally',
-            { schemaVersion: 1, restaurantId: 'kafe-drita', ratingCount: 2, starSum: 9 },
-            true,
-        ],
-        [
-            'a later version',
-            { schemaVersion: 2, restaurantId: 'kafe-drita', ratingCount: 2, starSum: 9 },
-            false,
-        ],
-        ['no restaurant', { schemaVersion: 1, ratingCount: 2, starSum: 9 }, false],
-        [
-            'a negative count',
-            { schemaVersion: 1, restaurantId: 'kafe-drita', ratingCount: -1, starSum: 9 },
-            false,
-        ],
-        [
-            'a fractional sum',
-            { schemaVersion: 1, restaurantId: 'kafe-drita', ratingCount: 2, starSum: 8.5 },
-            false,
-        ],
+        ['a tally', stored({}), true],
+        ['an earlier version', stored({ schemaVersion: 1 }), false],
+        ['a later version', stored({ schemaVersion: 3 }), false],
+        ['no restaurant', stored({ restaurantId: undefined }), false],
+        ['a negative count', stored({ ratingCount: -1 }), false],
+        ['a fractional sum', stored({ starSum: 8.5 }), false],
+        ['no scores taken back', stored({ withdrawnCount: undefined }), false],
+        ['a negative sum taken back', stored({ withdrawnStarSum: -4 }), false],
         ['no object', 'kafe-drita', false],
     ])('read %s as a stored tally: %s', (_case, value, isExpected) => {
         const isTally = isPersistedRatingTally(value);

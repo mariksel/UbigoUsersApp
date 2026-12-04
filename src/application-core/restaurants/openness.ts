@@ -4,8 +4,8 @@ import type { Instant } from '../../domain/system/time/instant';
 export interface IOpenNow {
     /** Always true: it is open. */
     readonly isOpen: true;
-    /** When it next closes. */
-    readonly closesAt: Instant;
+    /** When it next closes, or null when it is open around the clock (U197). */
+    readonly closesAt: Instant | null;
 }
 
 /**

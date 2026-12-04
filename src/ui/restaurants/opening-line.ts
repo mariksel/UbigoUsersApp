@@ -27,9 +27,15 @@ export function nextOpening(opensAt: Instant, now: Instant): string {
         : TEXT.restaurants.openness.opensTomorrowAt(time);
 }
 
-/** Whether a restaurant is open, as its page says it: `Open until 23:00`, or closed until when. */
+/**
+ * Whether a restaurant is open, as its page says it: `Open until 23:00`, `Open 24 hours` for a
+ * place that never closes, or closed until when.
+ */
 export function openingLine(openness: Openness, now: Instant): string {
     if (openness.isOpen) {
+        if (openness.closesAt === null) {
+            return TEXT.restaurants.openness.openAroundTheClock;
+        }
         const time = clockTime(openness.closesAt);
         return TEXT.restaurants.openness.openUntil(time);
     }
