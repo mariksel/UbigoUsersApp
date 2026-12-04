@@ -22,8 +22,8 @@ export interface IPersistedReportedItem {
 }
 
 /**
- * A problem report as the fake backend stores it, in the `problem-reports` store, keyed by its
- * ID, with the key it was sent with, so sending it again makes one report (O-3).
+ * The record the fake backend stores for an order problem, in the `problem-reports` store, keyed
+ * by its ID, with the idempotency key it came with, so sending it again keeps one record (O-3).
  */
 export interface IPersistedProblemReport extends IPersistedRecord {
     /** Its ID, which is the record's key. */

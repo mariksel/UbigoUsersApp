@@ -44,7 +44,7 @@ function jpeg(width: number, height: number, frameMarker = 0xc0): ReportPhoto {
     return photoOf(bytes, 'jpeg');
 }
 
-describe("a problem report's photo, as the fake backend checks it (U209)", () => {
+describe('the photo sent with an order problem, as the fake backend validates it (U209)', () => {
     it.each<[string, ReportPhoto]>([
         ['a PNG of one pixel', PHOTO],
         ['a PNG of 1600 by 1200 px', png(1600, 1200)],

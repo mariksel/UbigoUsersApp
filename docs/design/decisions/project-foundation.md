@@ -1539,7 +1539,7 @@ repository):
 | U213 | Are the builder's readings for repricing, refunds and Ubigo orders approved? | I02-E08 wave 3 needed rules no record gave | Answered 2026-12-04 — approved; FND-100 |
 | U214 | How are a free dish's required choices handled? | U189 adds a dish at 0 ALL; some dishes need choices | Answered 2026-12-04 — the customer picks; the base price is free and paid extras are charged; FND-100 |
 | U215 | Are the builder's readings for rewards, mixed cancels and route timing approved? | I02-E08 wave 4 needed rules no record gave | Answered 2026-12-04 — approved; FND-100 |
-| U216 | When does a card refund count as arrived in the fake? | U209 says card refunds arrive in 5 to 10 days; item I02-E08-008 asks for arrival on the clock | Answered 2026-12-04 — after 5 days, with a Demo control to make it arrive now; FND-100 |
+| U216 | When does the fake treat a card refund as arrived? | U209 says card refunds arrive in 5 to 10 days; item I02-E08-008 asks for arrival on the clock | Answered 2026-12-04 — after 5 days, with a Demo control to make it arrive now; FND-100 |
 | U217 | Does the warehouse part show a status? | the fake gives the warehouse part Preparing | Answered 2026-12-04 — no status of its own; FND-100 |
 | U218 | Can the price filter take one level or several? | the fake takes one level; I03-E25-004 says levels | Answered 2026-12-04 — several; FND-100 |
 | U219 | Do shops get a price level? | U179 allows one; the shop data says none | Answered 2026-12-04 — no price level; FND-100 |

@@ -6,10 +6,9 @@ written and maintained is described in [document governance](document-governance
 ## Version and status
 
 - **Design version:** `D0.1.0`.
-- **Status:** Approved for the `D` and `A` labels and the change policy, adopted from
-  DeliveriesSimulator in
-  [FND-20](../decisions/project-foundation.md#fnd-20--docs-and-backlog-system). The app release
-  label is **Approved (FND-44)**.
+- **Status:** The `D` and `A` labels and the change policy come from DeliveriesSimulator
+  ([FND-20](../decisions/project-foundation.md#fnd-20--docs-and-backlog-system)). The app
+  release label was settled in FND-44.
 
 ## Version types are independent
 

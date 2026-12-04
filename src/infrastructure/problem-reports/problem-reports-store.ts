@@ -26,7 +26,7 @@ import {
     isPersistedProblemReport,
 } from './persisted-problem-report';
 
-/** A problem report as the fake keeps it: the report, and the key it was sent with (O-3). */
+/** What the fake stores for one order problem: the problem, and its idempotency key (O-3). */
 export interface IStoredProblemReport {
     /** The report. */
     readonly report: ProblemReport;

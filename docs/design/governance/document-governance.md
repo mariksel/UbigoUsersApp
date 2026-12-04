@@ -73,11 +73,10 @@ has a dependency, add a link at the point it matters and a reciprocal link when
 it improves navigation. Keep links relative and test them when adding or moving
 pages.
 
-When code changes materially, update the related page and the relevant
-version label and status. Pages in this graph
-summarize a plan and link to the authoritative plan or decision record
-instead of repeating it in full. A decision counts as approved only when its
-source says so.
+When code changes materially, the related page and its version label and
+status change with it. Pages in this graph summarize a plan and link to the
+plan or decision record that owns it. A decision's status on a page follows
+its source.
 
 Project-specific architecture, design constraints, and business rules belong
 in the appropriate design, module, integration, decision, or plan document, not

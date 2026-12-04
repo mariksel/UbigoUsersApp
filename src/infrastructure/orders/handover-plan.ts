@@ -18,8 +18,9 @@ export const NO_ID_CHECK: IHandoverPlan = Object.freeze({
 });
 
 /**
- * The plan with one line's 18+ mark set as it now stands, as when an approved substitute takes
- * its place (FND-87, U230): its place added when the line is 18+, taken out when it is not.
+ * The plan with one line's 18+ mark set as it now stands, as when a substitute the customer
+ * accepted takes its place (FND-87, U230): its place added when the line is 18+, taken out
+ * when it is not.
  */
 export function withLineMark(
     plan: IHandoverPlan,
